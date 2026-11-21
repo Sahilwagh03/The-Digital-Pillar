@@ -13,6 +13,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: serviceData.metaTitle,
     description: serviceData.metaDescription,
+    alternates: {
+      canonical: `/services/${slug}`,
+    },
     openGraph: {
       title: serviceData.metaTitle,
       description: serviceData.metaDescription,

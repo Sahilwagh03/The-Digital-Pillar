@@ -14,13 +14,16 @@ import {
 } from "@/constants/services";
 
 export const metadata: Metadata = {
-  title: "Our Services & Capabilities | The Digital Pillar",
+  title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
   description:
-    "Explore our full suite of services: Performance Marketing, Content Creation, Social Media Marketing, UGC Videos / AI UGC, Web Design, Content Strategy, Creator Management, Meta & Google Ads, and AI Automations.",
+    "Explore our full suite of services in Pune & Mumbai: Performance Marketing, Content Creation, Social Media Marketing, UGC Videos, Web Design, Meta & Google Ads, and AI Automations.",
+  alternates: {
+    canonical: "/services",
+  },
   openGraph: {
-    title: "Our Services & Capabilities | The Digital Pillar",
+    title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
     description:
-      "Explore our 9 core marketing and growth pillars engineered to scale ambitious brands.",
+      "Explore our core marketing and growth pillars engineered to scale ambitious brands.",
     images: [
       {
         url: "/images/service-template/hero-discs.jpg",

@@ -4,11 +4,14 @@ import { ServiceFramework } from "@/components/service-template/service-framewor
 import { ABOUT_FRAMEWORK_DATA } from "@/constants/about";
 
 export const metadata: Metadata = {
-  title: "About Us | The Digital Pillar - Growth Agency",
+  title: "About Us | The Digital Pillar - Growth Agency in Pune",
   description:
-    "We build brands that people can't ignore. From branding and design to digital marketing and technology, we bring strategy, creativity, and execution together.",
+    "We build brands that people can't ignore. Based in Pune, Maharashtra, we bring strategy, creativity, performance marketing, and technology together for ambitious companies.",
+  alternates: {
+    canonical: "/about",
+  },
   openGraph: {
-    title: "About Us | The Digital Pillar - Growth Agency",
+    title: "About Us | The Digital Pillar - Growth Agency in Pune",
     description:
       "We build brands that people can't ignore. Learn how we engineer scalable online growth through collaboration, pleasure, and measurable results.",
     images: [

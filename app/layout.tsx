@@ -6,6 +6,7 @@ import Footer from "@/components/sections/footer";
 import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { CustomCursor } from "@/components/common/custom-cursor";
 import { WhatsAppButton } from "@/components/common/whatsapp-button";
+import { LocalBusinessJsonLd } from "@/components/seo/json-ld";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -33,8 +34,73 @@ const getBaseUrl = () => {
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
-  title: "The Digital Pillar",
-  description: "The Digital Pillar",
+  title: {
+    default:
+      "The Digital Pillar | Premier Digital Marketing & Growth Agency in Pune",
+    template: "%s | The Digital Pillar",
+  },
+  description:
+    "Top-rated digital marketing, performance ads, personal branding, video production, and AI automation agency based in Karvenagar, Pune, Maharashtra. Scaling brands across Pune & Mumbai.",
+  keywords: [
+    "Digital Marketing Agency in Pune",
+    "Performance Marketing Agency Pune",
+    "Meta Ads Agency Pune",
+    "Google Ads Management Pune",
+    "Personal Branding Agency Pune",
+    "Social Media Marketing Pune",
+    "Video Production House Pune",
+    "Real Estate Marketing Agency Pune",
+    "Restaurant Marketing Pune",
+    "AI Automation Agency Pune",
+    "Growth Marketing Pune",
+    "The Digital Pillar",
+    "Karvenagar Pune Marketing Agency",
+  ],
+  authors: [{ name: "The Digital Pillar", url: "https://thedigitalpillar.com" }],
+  creator: "The Digital Pillar",
+  publisher: "The Digital Pillar",
+  formatDetection: {
+    email: false,
+    address: true,
+    telephone: true,
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title:
+      "The Digital Pillar | Premier Digital Marketing & Growth Agency in Pune",
+    description:
+      "Premier digital marketing, performance ads, personal branding, video production, and AI automation agency in Pune, Maharashtra. Driving high-ROAS growth.",
+    url: "https://thedigitalpillar.com",
+    siteName: "The Digital Pillar",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/why-choose-us.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Digital Pillar - Growth Agency in Pune",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Digital Pillar | Digital Marketing & Growth Agency in Pune",
+    description:
+      "Top digital marketing, performance ads, and video production agency in Pune, Maharashtra.",
+    images: ["/why-choose-us.jpg"],
+  },
+  verification: {
+    google: "googlea8e267ae05bded5f",
+  },
+  other: {
+    "geo.region": "IN-MH",
+    "geo.placename": "Pune, Maharashtra, India",
+    "geo.position": "18.4891;73.8184",
+    ICBM: "18.4891, 73.8184",
+  },
 };
 
 export default function RootLayout({
@@ -48,6 +114,8 @@ export default function RootLayout({
       className={`${interTight.variable} ${inter.variable} antialiased dark`}
     >
       <body className="min-h-full flex flex-col font-primary bg-[#07080d] text-white relative">
+        {/* LocalBusiness Schema JSON-LD for Local Search & Maps Rankings */}
+        <LocalBusinessJsonLd />
         {/* Global Uniform Atmospheric Background (Fixed across entire site) */}
         <div
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
