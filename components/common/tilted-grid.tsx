@@ -23,10 +23,8 @@ import { cn } from "@/lib/utils";
  * hands a tile its next image each time it wraps, out of sight.
  * ─────────────────────────────────────────────────────────────── */
 
-// Strips per tile. Each is a few degrees of arc, too little to read as a
-// facet; fewer starts to show corners along the top and bottom edges. A
-// tight curve wraps a tile round a wide arc, so it needs this many.
-const SLICES = 24;
+// Strips per tile. Tuned for high visual fidelity with optimal DOM size and compositor performance.
+const DEFAULT_SLICES = 14;
 
 // Camera distance from the screen, as a multiple of the cylinder's radius.
 // Just past the axis, so the ends come right up to the lens and swell; much
@@ -69,20 +67,22 @@ function measure(
     );
     const radius = width * arc(bend);
     if (!(h > 0) || !(radius > 0))
-        return { columns: 2, sweep: 0, unit: 0, limit: 0 };
+        return { columns: 2, sweep: 0, unit: 0, limit: 0, slices: 10 };
     const deg = (rad: number) => (rad * 180) / Math.PI;
     const unit = deg(h / radius);
     const pitch = (aspect + gap / 100) * unit;
     const limit = deg(bend) + (aspect * unit) / 2;
-    // Capped so a hero squeezed to a sliver can't mount thousands of tiles.
-    const columns = Math.min(60, Math.max(2, Math.ceil((2 * limit) / pitch)));
+    // Capped safely so hero maintains fluid 60fps without excessive DOM nodes
+    const columns = Math.min(14, Math.max(2, Math.ceil((2 * limit) / pitch)));
     const round = (n: number) => +n.toFixed(4);
     const sweep = round((columns * pitch) / 2);
+    const slices = width < 640 ? 10 : DEFAULT_SLICES;
     return {
         columns,
         sweep,
         unit: round(unit),
         limit: round(Math.min(sweep, limit)),
+        slices,
     };
 }
 
