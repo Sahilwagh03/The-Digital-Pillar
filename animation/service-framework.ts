@@ -7,7 +7,6 @@ import { useGSAP } from "@gsap/react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.clearScrollMemory("manual");
 }
 
 export function useServiceFrameworkAnimation() {

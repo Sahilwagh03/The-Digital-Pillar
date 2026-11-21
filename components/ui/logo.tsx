@@ -16,7 +16,7 @@ export interface LogoProps {
   href?: string | null;
   showText?: boolean;
   theme?: NavTheme;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLElement>) => void;
 }
 
 export const Logo: FC<LogoProps> = ({

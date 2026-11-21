@@ -58,6 +58,11 @@ export function FeaturedWorkCardsInline({
       <Container size="lg" className="relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 sm:pb-8 lg:pb-12 border-b border-white/[0.06]">
           <div className="max-w-2xl">
+            {featuredWork.tag && (
+              <span className="block text-[11px] sm:text-xs font-semibold tracking-widest text-[#fdbb11] uppercase font-primary mb-3 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
+                {featuredWork.tag}
+              </span>
+            )}
             <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold text-white tracking-tight leading-[1.14] font-primary pb-1">
               {headline}
             </h2>
@@ -143,6 +148,11 @@ export function FeaturedWorkCardsInline({
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fdbb11]/15 border border-[#fdbb11]/35 text-[#fdbb11] text-xs font-mono font-semibold backdrop-blur-md shadow-[0_0_12px_rgba(253,187,17,0.25)]">
                     <TrendingUp className="w-3.5 h-3.5" />
                     <span>{item.metric}</span>
+                    {item.metricLabel && (
+                      <span className="text-[10px] text-neutral-300 font-normal ml-0.5">
+                        &bull; {item.metricLabel}
+                      </span>
+                    )}
                   </div>
                 )}
               </div>

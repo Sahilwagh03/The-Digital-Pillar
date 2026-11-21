@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
-import { useLenis } from "lenis/react";
 import { ServiceData } from "@/constants/services";
 import { ServiceHero } from "./service-hero";
 import { ServiceMarquee } from "./service-marquee";
@@ -15,40 +13,6 @@ interface ServicePageViewProps {
 }
 
 export function ServicePageView({ data }: ServicePageViewProps) {
-  const lenis = useLenis();
-
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    }
-  }, [lenis, data.slug]);
-
-  useEffect(() => {
-    const scrollToTop = () => {
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true });
-      }
-    };
-
-    scrollToTop();
-
-    const rafId = requestAnimationFrame(scrollToTop);
-    const timerId = setTimeout(scrollToTop, 60);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      clearTimeout(timerId);
-    };
-  }, [lenis, data.slug]);
-
   return (
     <main className="min-h-screen flex flex-col bg-transparent">
       <ServiceHero hero={data.hero} />
@@ -60,3 +24,5 @@ export function ServicePageView({ data }: ServicePageViewProps) {
     </main>
   );
 }
+
+export default ServicePageView;

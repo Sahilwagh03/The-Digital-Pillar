@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import { Menu, X } from "lucide-react";
 import { Container } from "../ui/container";
 import Logo from "../ui/logo";
@@ -13,12 +15,27 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const { theme } = useNavTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const lenis = useLenis();
 
   // When menu is open, force dark theme so logo & buttons are white on the dark curtain
   const effectiveTheme = isMenuOpen ? "dark" : theme;
 
   const toggleMenu = () => {
     setIsMenuOpen((prev) => !prev);
+  };
+
+  const handleLogoClick = (e?: React.MouseEvent<HTMLElement>) => {
+    if (isMenuOpen) setIsMenuOpen(false);
+
+    if (pathname === "/") {
+      e?.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.2 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
   };
 
   return (
@@ -31,9 +48,7 @@ export function Navbar() {
               <Logo
                 theme={effectiveTheme}
                 href="/"
-                onClick={() => {
-                  if (isMenuOpen) setIsMenuOpen(false);
-                }}
+                onClick={handleLogoClick}
               />
             </div>
 

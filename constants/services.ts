@@ -3484,7 +3484,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       ],
     },
     featuredWork: {
-      layout: "laptop-scroll",
+      layout: "phone-scroll",
       tag: "PERFORMANCE CASE STUDIES",
       headline: "Campaigns that deliver compounding ROI",
       subtitle: "Explore high-growth acquisition sprints built for ambitious lifestyle and DTC brands.",
@@ -4027,7 +4027,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       ],
     },
     featuredWork: {
-      layout: "laptop-scroll",
+      layout: "phone-scroll",
       tag: "CAMPAIGN METRICS",
       headline: "Cross-channel paid media performance",
       subtitle: "Proven results across high-ticket real estate, hospitality, and luxury brands.",
@@ -4201,7 +4201,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       ],
     },
     featuredWork: {
-      layout: "laptop-scroll",
+      layout: "cards-inline",
       tag: "SYSTEMS DEPLOYED",
       headline: "Automations in action",
       subtitle: "See how our autonomous AI architectures drive compounding operational efficiency.",

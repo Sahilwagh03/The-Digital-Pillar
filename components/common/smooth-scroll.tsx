@@ -4,22 +4,16 @@ import { useEffect, type ReactNode } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 import "lenis/dist/lenis.css";
 
 if (typeof window !== "undefined") {
-  if ("scrollRestoration" in window.history) {
-    window.history.scrollRestoration = "manual";
-  }
   gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.clearScrollMemory("manual");
 }
 
 /**
  * Controller child inside Lenis context:
  * 1. Synchronizes Lenis requestAnimationFrame loop with GSAP's unified ticker.
  * 2. Notifies ScrollTrigger on every scroll event.
- * 3. Applies useScrollRestoration to guarantee starting at top of page on reload.
  */
 function ScrollController() {
   const lenis = useLenis(() => {
@@ -41,8 +35,6 @@ function ScrollController() {
       gsap.ticker.remove(updateTicker);
     };
   }, [lenis]);
-
-  useScrollRestoration(lenis);
 
   return null;
 }
