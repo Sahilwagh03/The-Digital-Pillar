@@ -130,16 +130,16 @@ export function Footer() {
                 <h3 className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase text-neutral-400 mb-3 sm:mb-4">
                   {businessEnquiry.title}
                 </h3>
-                <div className="space-y-1.5 sm:space-y-2">
+                <div className="space-y-1 sm:space-y-1.5">
                   <a
                     href={`mailto:${businessEnquiry.email}`}
-                    className="block text-xs sm:text-sm text-neutral-200 font-semibold hover:text-[#fdbb11] transition-colors"
+                    className="inline-block py-1 text-xs sm:text-sm text-neutral-200 font-semibold hover:text-[#fdbb11] transition-colors"
                   >
                     {businessEnquiry.email}
                   </a>
                   <a
                     href={`tel:${businessEnquiry.phone.replace(/\s+/g, "")}`}
-                    className="block text-xs sm:text-sm text-neutral-200 font-semibold hover:text-[#fdbb11] transition-colors"
+                    className="inline-block py-1 text-xs sm:text-sm text-neutral-200 font-semibold hover:text-[#fdbb11] transition-colors"
                   >
                     {businessEnquiry.phone}
                   </a>
@@ -149,7 +149,7 @@ export function Footer() {
                         href={businessEnquiry.mapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block text-xs sm:text-sm text-neutral-300 pt-0.5 leading-relaxed font-medium hover:text-[#fdbb11] transition-colors"
+                        className="group inline-block py-1 text-xs sm:text-sm text-neutral-300 leading-relaxed font-medium hover:text-[#fdbb11] transition-colors"
                       >
                         <span>{businessEnquiry.address}</span>
                         <span className="inline-block ml-1 text-neutral-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-[11px]">
@@ -157,7 +157,7 @@ export function Footer() {
                         </span>
                       </a>
                     ) : (
-                      <p className="text-xs sm:text-sm text-neutral-300 pt-0.5 leading-relaxed font-medium">
+                      <p className="text-xs sm:text-sm text-neutral-300 py-1 leading-relaxed font-medium">
                         {businessEnquiry.address}
                       </p>
                     )
@@ -170,14 +170,14 @@ export function Footer() {
                 <h3 className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase text-neutral-400 mb-3 sm:mb-4">
                   {social.title}
                 </h3>
-                <div className="grid grid-cols-2 gap-x-6 sm:gap-x-8 gap-y-1.5 sm:gap-y-2 text-xs sm:text-sm text-neutral-200 font-semibold">
+                <div className="grid grid-cols-2 gap-x-6 sm:gap-x-8 gap-y-1 sm:gap-y-1.5 text-xs sm:text-sm text-neutral-200 font-semibold">
                   {social.links.map((link) => (
                     <a
                       key={link.label}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#fdbb11] transition-colors"
+                      className="inline-block py-1.5 hover:text-[#fdbb11] transition-colors"
                     >
                       {link.label}
                     </a>

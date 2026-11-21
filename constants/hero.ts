@@ -1,4 +1,8 @@
 import videos from "@/config/media/videos";
+import { buildImageKitUrl } from "@/src/lib/imagekit";
+
+const optHeroThumb = (url?: string, fallback = "/hero-bg.jpg") =>
+  url ? buildImageKitUrl(url, { width: 450, quality: 75, format: "auto" }) : fallback;
 
 export interface HeroAvatar {
   src: string;
@@ -53,16 +57,16 @@ export const HERO_CONTENT: HeroContent = {
     href: "/contact",
   },
   images: [
-    { src: videos.armaniExchange?.thumbnailUrl || "/stichora-app.jpg", alt: "Armani Exchange Campaign" },
-    { src: videos.marbella01?.thumbnailUrl || "/stichora-dark.jpg", alt: "Marbella Resort Showcase" },
-    { src: videos.benneBaeFoodstudio?.thumbnailUrl || "/why-choose-us.jpg", alt: "Benne Bae Foodstudio" },
-    { src: videos.productEnergy?.thumbnailUrl || "/stichora-stone.jpg", alt: "Energy Drink DTC Commercial" },
-    { src: videos.paradisePunawale?.thumbnailUrl || "/images/services/branding.jpg", alt: "Paradise Punawale Luxury Living" },
-    { src: videos.saareeReel0120May?.thumbnailUrl || "/images/services/web-design.jpg", alt: "Heritage Fashion Production" },
-    { src: videos.aQovaAiEditsBatch4?.thumbnailUrl || "/images/services/content-strategy.jpg", alt: "NextGen AI UGC Suite" },
-    { src: videos.reel7LaunchPlanningFab14?.thumbnailUrl || "/images/services/social-media.jpg", alt: "Executive Authority Engine" },
-    { src: videos.kj11?.thumbnailUrl || "/images/about/hero-team.jpg", alt: "KJ Product Showcase" },
-    { src: videos.ela01?.thumbnailUrl || "/hero-bg.jpg", alt: "Ela Editorial Fashion Reel" },
+    { src: optHeroThumb(videos.armaniExchange?.thumbnailUrl, "/stichora-app.jpg"), alt: "Armani Exchange Campaign" },
+    { src: optHeroThumb(videos.marbella01?.thumbnailUrl, "/stichora-dark.jpg"), alt: "Marbella Resort Showcase" },
+    { src: optHeroThumb(videos.benneBaeFoodstudio?.thumbnailUrl, "/why-choose-us.jpg"), alt: "Benne Bae Foodstudio" },
+    { src: optHeroThumb(videos.productEnergy?.thumbnailUrl, "/stichora-stone.jpg"), alt: "Energy Drink DTC Commercial" },
+    { src: optHeroThumb(videos.paradisePunawale?.thumbnailUrl, "/images/services/branding.jpg"), alt: "Paradise Punawale Luxury Living" },
+    { src: optHeroThumb(videos.saareeReel0120May?.thumbnailUrl, "/images/services/web-design.jpg"), alt: "Heritage Fashion Production" },
+    { src: optHeroThumb(videos.aQovaAiEditsBatch4?.thumbnailUrl, "/images/services/content-strategy.jpg"), alt: "NextGen AI UGC Suite" },
+    { src: optHeroThumb(videos.reel7LaunchPlanningFab14?.thumbnailUrl, "/images/services/social-media.jpg"), alt: "Executive Authority Engine" },
+    { src: optHeroThumb(videos.kj11?.thumbnailUrl, "/images/about/hero-team.jpg"), alt: "KJ Product Showcase" },
+    { src: optHeroThumb(videos.ela01?.thumbnailUrl, "/hero-bg.jpg"), alt: "Ela Editorial Fashion Reel" },
   ],
 };
 

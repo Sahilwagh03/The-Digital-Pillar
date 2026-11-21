@@ -36,17 +36,16 @@ export const heroHeadlineLineVariants: Variants = {
 };
 
 /**
- * Subtitle / Description Soft Focus & Opacity Fade Variant:
- * Dissolves smoothly into view with subtle upward drift and blur-to-clear transition.
+ * Subtitle / Description Smooth Reveal Variant:
+ * Composited GPU-accelerated drift and opacity for optimal LCP paint timing.
  */
 export const heroSubtitleVariants: Variants = {
-  hidden: { opacity: 0, y: 18, filter: "blur(4px)" },
+  hidden: { opacity: 0.85, y: 8 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: 0.95,
+      duration: 0.5,
       ease: LUXURY_EASE,
     },
   },

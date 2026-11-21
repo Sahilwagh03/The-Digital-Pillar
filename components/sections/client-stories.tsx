@@ -77,7 +77,7 @@ export function ClientStories() {
         <div className="flex justify-center pt-8 sm:pt-12">
           <Link
             href={cta.href}
-            className="group inline-flex items-center gap-2 border-b-2 border-[#fdbb11] pb-1.5 text-xs sm:text-sm font-bold tracking-[0.2em] text-[#fdbb11] uppercase font-primary hover:text-white hover:border-white transition-colors"
+            className="group inline-flex items-center gap-2 border-b-2 border-[#fdbb11] py-2 pb-1.5 text-xs sm:text-sm font-bold tracking-[0.2em] text-[#fdbb11] uppercase font-primary hover:text-white hover:border-white transition-colors min-h-[44px]"
           >
             <span>{cta.label}</span>
             <span className="text-sm transition-transform duration-300 group-hover:translate-x-1 text-[#fdbb11] group-hover:text-white">

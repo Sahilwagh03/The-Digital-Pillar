@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { SCROLL_STOPPER_CONTENT } from "@/constants/scroll-stopper";
 import videos from "@/config/media/videos";
+import { buildImageKitUrl } from "@/src/lib/imagekit";
 import { useRingDimensions } from "@/hooks/useRingDimensions";
 import { useRingAnimation } from "@/hooks/useRingAnimation";
 import { StopperCardItem, CardSpec } from "./scroll-stopper-card";
@@ -119,15 +120,21 @@ const CARDS: CardSpec[] = [
  * - Right Card: Real Estate (Penthouse Sky Terrace Living)
  */
 export function ThreeCardsShowcase() {
-  const leftImage =
+  const leftImage = buildImageKitUrl(
     videos.saareeReel0220May?.thumbnailUrl ||
-    "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/saaree-reel-02--20-may-thumb_dIPOROmA7.jpg";
-  const centerImage =
+      "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/saaree-reel-02--20-may-thumb_dIPOROmA7.jpg",
+    { width: 400, quality: 75, format: "auto" }
+  );
+  const centerImage = buildImageKitUrl(
     videos.elements?.thumbnailUrl ||
-    "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/elements-thumb_ZIs6pJHAv.jpg";
-  const rightImage =
+      "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/elements-thumb_ZIs6pJHAv.jpg",
+    { width: 400, quality: 75, format: "auto" }
+  );
+  const rightImage = buildImageKitUrl(
     videos.paradisePunawale?.thumbnailUrl ||
-    "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/paradise-punawale-thumb_ZoDjwMHhD.jpg";
+      "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/paradise-punawale-thumb_ZoDjwMHhD.jpg",
+    { width: 400, quality: 75, format: "auto" }
+  );
 
   return (
     <motion.div
@@ -156,7 +163,8 @@ export function ThreeCardsShowcase() {
               alt="Fashion & Couture Film"
               fill
               sizes="(max-width: 640px) 135px, (max-width: 768px) 195px, 260px"
-              priority
+              loading="lazy"
+              unoptimized={leftImage.startsWith("http")}
               className="object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
             />
             {/* Category Pill */}
@@ -181,7 +189,8 @@ export function ThreeCardsShowcase() {
               alt="Food & Beverage Mixology - Elements Gastronomy"
               fill
               sizes="(max-width: 640px) 135px, (max-width: 768px) 195px, 260px"
-              priority
+              loading="lazy"
+              unoptimized={centerImage.startsWith("http")}
               className="object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
             />
             {/* Category Pill */}
@@ -206,7 +215,8 @@ export function ThreeCardsShowcase() {
               alt="Real Estate Architectural Living Tour"
               fill
               sizes="(max-width: 640px) 135px, (max-width: 768px) 195px, 260px"
-              priority
+              loading="lazy"
+              unoptimized={rightImage.startsWith("http")}
               className="object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
             />
             {/* Category Pill */}

@@ -265,7 +265,7 @@ export function Hero() {
         <button
           type="button"
           onClick={handleScrollDown}
-          className="group/scroll flex flex-col items-center gap-1 text-neutral-400 hover:text-white transition-colors duration-300 cursor-pointer select-none"
+          className="group/scroll flex flex-col items-center justify-center gap-1 py-2 px-4 min-h-[44px] text-neutral-400 hover:text-white transition-colors duration-300 cursor-pointer select-none"
           aria-label="Scroll down to explore"
         >
           <span className="font-mono text-[9px] tracking-[0.25em] text-neutral-400 group-hover/scroll:text-neutral-200 uppercase">

@@ -174,10 +174,14 @@ export function TiltedGridHero({
         return () => ro.disconnect();
     }, [tileHeight, aspectRatio, gap, bend]);
 
-    // Fetch every image up front. A tile picks up its next one just before
-    // it comes back into view, too late to start loading it then.
+    // Fetch every image with a gentle idle delay so critical hero text & LCP paint first.
     React.useEffect(() => {
-        for (const { src } of images) new Image().src = src;
+        const timer = setTimeout(() => {
+            for (const { src } of images) {
+                if (src) new Image().src = src;
+            }
+        }, 1200);
+        return () => clearTimeout(timer);
     }, [images]);
 
     const { columns, sweep, unit, limit } =
@@ -204,8 +208,8 @@ export function TiltedGridHero({
     const css =
         `@keyframes ${orbit}{` +
         `from{transform:${turn(-sweep)}}to{transform:${turn(sweep)}}` +
-        `0%,${hide}%,${100 - hide}%,100%{visibility:hidden}` +
-        `${hide + 0.001}%,${100 - hide - 0.001}%{visibility:visible}}` +
+        `0%,${hide}%,${100 - hide}%,100%{opacity:0}` +
+        `${hide + 0.001}%,${100 - hide - 0.001}%{opacity:1}}` +
         // Pausing rather than removing the motion keeps the band whole: every
         // tile is already placed by its negative delay, so it freezes as a
         // finished still.
@@ -294,6 +298,8 @@ export function TiltedGridHero({
                                             src={img.src}
                                             alt={k === 0 ? (img.alt ?? "") : ""}
                                             draggable={false}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="absolute top-0 max-w-none object-cover"
                                             style={{
                                                 left: u(-k * share),

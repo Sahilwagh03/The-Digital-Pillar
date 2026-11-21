@@ -5,15 +5,16 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { motion } from "motion/react";
 import { ClientVideoStory } from "@/constants/client-stories";
+import { buildImageKitUrl } from "@/src/lib/imagekit";
 
 interface ClientVideoCarouselProps {
   stories: ClientVideoStory[];
 }
 
 export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
-  // 5 sets of items for a generous, rock-solid infinite circular sliding buffer
-  const extendedStories = [...stories, ...stories, ...stories, ...stories, ...stories];
-  const middleOffset = stories.length * 2; // Start squarely at the middle set (index = 10 for 5 stories)
+  // 3 sets of items for a lean, high-performance infinite circular sliding buffer
+  const extendedStories = [...stories, ...stories, ...stories];
+  const middleOffset = stories.length; // Start squarely at the middle set
 
   const [currentIndex, setCurrentIndex] = useState(middleOffset);
   const [isTransitioning, setIsTransitioning] = useState(true);
@@ -246,6 +247,9 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
             {extendedStories.map((story, idx) => {
               const uniqueCardKey = `${story.id}-${idx}`;
               const isPlaying = playingStoryId === uniqueCardKey;
+              const optimizedThumb = story.thumbnail.includes("ik.imagekit.io")
+                ? buildImageKitUrl(story.thumbnail, { width: 500, quality: 75, format: "auto" })
+                : story.thumbnail;
 
               return (
                 <div
@@ -255,7 +259,7 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                     width: `${cardWidth}px`,
                     minWidth: `${cardWidth}px`,
                   }}
-                  className={`relative aspect-[9/13] rounded-3xl overflow-hidden bg-[#0d0d14] border shadow-[0_20px_50px_rgba(0,0,0,0.7)] group cursor-pointer transition-all duration-500 shrink-0 ${
+                  className={`relative aspect-[9/13] rounded-3xl overflow-hidden bg-[#0d0d14] border shadow-[0_20px_50px_rgba(0,0,0,0.7)] group cursor-pointer transition-[border-color,box-shadow,transform] duration-500 shrink-0 ${
                     isPlaying
                       ? "border-[#fdbb11] shadow-[0_25px_60px_rgba(253,187,17,0.25)]"
                       : "border-white/10 hover:border-[#fdbb11]/50 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(253,187,17,0.15)]"
@@ -263,12 +267,12 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                 >
                   {/* Poster Thumbnail Image */}
                   <Image
-                    src={story.thumbnail}
+                    src={optimizedThumb}
                     alt={story.name}
                     fill
                     sizes="(max-width: 640px) 310px, (max-width: 1024px) 45vw, 360px"
-                    priority={idx >= middleOffset && idx < middleOffset + 3}
-                    unoptimized={story.thumbnail.startsWith("http")}
+                    loading="lazy"
+                    unoptimized={optimizedThumb.startsWith("http")}
                     className={`object-cover transition-transform duration-700 pointer-events-none select-none ${
                       isPlaying ? "opacity-0" : "opacity-100 group-hover:scale-105"
                     }`}
@@ -284,7 +288,7 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                         }
                       }}
                       src={story.videoUrl || "/videos/client-testimonial.mp4"}
-                      poster={story.thumbnail}
+                      poster={optimizedThumb}
                       playsInline
                       autoPlay
                       loop
@@ -319,7 +323,7 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                         setIsMuted(!isMuted);
                       }}
                       aria-label={isMuted ? "Unmute video" : "Mute video"}
-                      className="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#fdbb11] hover:text-black transition-colors cursor-pointer"
+                      className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#fdbb11] hover:text-black transition-colors cursor-pointer"
                     >
                       {isMuted ? (
                         <VolumeX className="w-4 h-4 text-red-400" />
@@ -347,19 +351,19 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
         </div>
 
         {/* Carousel Indicator Dots & Mobile Navigation Arrows */}
-        <div className="flex items-center justify-center gap-4 sm:gap-2 mt-6 sm:mt-10">
+        <div className="flex items-center justify-center gap-2 sm:gap-2 mt-6 sm:mt-10">
           {/* Mobile Prev Arrow Button */}
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous client story"
-            className="flex sm:hidden w-10 h-10 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
+            className="flex sm:hidden w-11 h-11 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
           </button>
 
           {/* Dots */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             {stories.map((_, idx) => {
               const isActive = idx === activeDotIndex;
               return (
@@ -373,12 +377,16 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                     setTimerResetKey((prev) => prev + 1);
                   }}
                   aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "w-8 bg-[#fdbb11] shadow-[0_0_10px_rgba(253,187,17,0.5)]"
-                      : "w-2 bg-white/20 hover:bg-white/50"
-                  }`}
-                />
+                  className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
+                >
+                  <span
+                    className={`h-2 rounded-full transition-all duration-300 block ${
+                      isActive
+                        ? "w-8 bg-[#fdbb11] shadow-[0_0_10px_rgba(253,187,17,0.5)]"
+                        : "w-2 bg-white/20 hover:bg-white/50"
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>
@@ -388,7 +396,7 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
             type="button"
             onClick={handleNext}
             aria-label="Next client story"
-            className="flex sm:hidden w-10 h-10 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
+            className="flex sm:hidden w-11 h-11 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
           >
             <ChevronRight className="w-5 h-5 stroke-[2.5]" />
           </button>

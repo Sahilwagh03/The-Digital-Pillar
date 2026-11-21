@@ -58,9 +58,10 @@ export function buildImageKitUrl(
 
   const endpoint = getImageKitUrlEndpoint();
   const isFullUrl = /^https?:\/\//i.test(pathOrUrl);
+  const isImageKit = pathOrUrl.includes("ik.imagekit.io");
 
-  // If pathOrUrl is already an external non-ImageKit URL (e.g. Unsplash), return it bare unless endpoint matches
-  if (isFullUrl && endpoint && !pathOrUrl.startsWith(endpoint)) {
+  // If pathOrUrl is an external non-ImageKit URL (e.g. Unsplash), return it bare
+  if (isFullUrl && !isImageKit && (!endpoint || !pathOrUrl.startsWith(endpoint))) {
     return pathOrUrl;
   }
 
@@ -98,6 +99,9 @@ export function buildImageKitUrl(
   if (transforms.length === 0) return fullUrl;
 
   const trString = `tr=${transforms.join(",")}`;
+  if (fullUrl.includes("tr=")) {
+    return fullUrl.replace(/tr=[^&]+/, trString);
+  }
   const separator = fullUrl.includes("?") ? "&" : "?";
   return `${fullUrl}${separator}${trString}`;
 }

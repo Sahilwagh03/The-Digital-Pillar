@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { SELECTED_WORK_CONTENT, FeaturedProject } from '@/constants/selected-work';
 import { useSelectedWorkAnimation } from '@/animation/selected-work';
 import { OurFocus } from '@/components/sections/our-focus';
+import { buildImageKitUrl } from "@/src/lib/imagekit";
 
 interface SelectedWorkIntroProps {
   headlineLine1: string;
@@ -28,7 +29,7 @@ function SelectedWorkIntro({ headlineLine1, headlineLine2, viewAllCta }: Selecte
       <div>
         <Link
           href={viewAllCta.href}
-          className="group inline-flex items-center gap-2.5 text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary"
+          className="group inline-flex items-center gap-2.5 py-2 text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary min-h-[44px]"
         >
           <span className="border-b border-[#fdbb11]/60 pb-0.5 group-hover:border-[#fdbb11] group-hover:text-white transition-colors">
             {viewAllCta.label}
@@ -48,6 +49,9 @@ interface ProjectCardProps {
 
 const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project }, ref) => {
   const isExternal = project.href.startsWith("http");
+  const optimizedSrc = project.imageSrc.includes("ik.imagekit.io")
+    ? buildImageKitUrl(project.imageSrc, { width: 700, quality: 75, format: "auto" })
+    : project.imageSrc;
 
   return (
     <div className="w-full min-h-screen flex items-center justify-center py-12 px-6 lg:px-10 xl:px-14">
@@ -63,13 +67,12 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project }, r
         >
           {/* Background Full-Size Image */}
           <Image
-            src={project.imageSrc}
+            src={optimizedSrc}
             alt={project.title}
             fill
-            quality={95}
-            priority
-            loading="eager"
-            unoptimized={project.imageSrc.startsWith("http")}
+            quality={75}
+            loading="lazy"
+            unoptimized={optimizedSrc.startsWith("http")}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none select-none"
           />
@@ -194,7 +197,7 @@ export function SelectedWork() {
             <div>
               <Link
                 href={viewAllCta.href}
-                className="group inline-flex items-center gap-2.5 text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary"
+                className="group inline-flex items-center gap-2.5 py-2 text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary min-h-[44px]"
               >
                 <span className="border-b border-[#fdbb11]/60 pb-0.5 group-hover:border-[#fdbb11] group-hover:text-white transition-colors">
                   {viewAllCta.label}
@@ -210,6 +213,9 @@ export function SelectedWork() {
           <div className="px-6 sm:px-10 pb-16 sm:pb-24 max-w-2xl mx-auto space-y-10 sm:space-y-14">
             {projects.map((project, idx) => {
               const isExternal = project.href.startsWith("http");
+              const optimizedSrc = project.imageSrc.includes("ik.imagekit.io")
+                ? buildImageKitUrl(project.imageSrc, { width: 700, quality: 75, format: "auto" })
+                : project.imageSrc;
 
               return (
                 <article
@@ -226,13 +232,12 @@ export function SelectedWork() {
                     className="group relative w-full aspect-[4/5] sm:aspect-[3/4] h-[480px] sm:h-[540px] max-h-[620px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl cursor-pointer bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-all duration-500 block flex flex-col justify-end p-6 sm:p-8"
                   >
                     <Image
-                      src={project.imageSrc}
+                      src={optimizedSrc}
                       alt={project.title}
                       fill
-                      quality={95}
-                      priority={idx === 0}
-                      loading="eager"
-                      unoptimized={project.imageSrc.startsWith("http")}
+                      quality={75}
+                      loading="lazy"
+                      unoptimized={optimizedSrc.startsWith("http")}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 600px"
                       className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none select-none"
                     />

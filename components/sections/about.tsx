@@ -106,7 +106,7 @@ export function About() {
               <motion.div variants={aboutCtaVariants}>
                 <Link
                   href={cta.href}
-                  className="group inline-flex items-center gap-2.5 text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary"
+                  className="group inline-flex items-center gap-2.5 py-2 text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary min-h-[44px]"
                 >
                   <span className="border-b border-[#fdbb11]/50 pb-0.5 group-hover:border-[#fdbb11] group-hover:text-white transition-colors">
                     {cta.label}

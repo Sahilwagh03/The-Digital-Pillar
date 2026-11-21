@@ -113,6 +113,10 @@ export default function RootLayout({
       lang="en"
       className={`${interTight.variable} ${inter.variable} antialiased dark`}
     >
+      <head>
+        <link rel="preconnect" href="https://ik.imagekit.io" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://ik.imagekit.io" />
+      </head>
       <body className="min-h-full flex flex-col font-primary bg-[#07080d] text-white relative">
         {/* LocalBusiness Schema JSON-LD for Local Search & Maps Rankings */}
         <LocalBusinessJsonLd />
