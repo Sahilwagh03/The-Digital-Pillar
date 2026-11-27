@@ -24,6 +24,9 @@ export function Footer() {
     handle,
     businessEnquiry,
     social,
+    servicesLinks,
+    companyLinks,
+    legalLinks,
     watermark,
   } = FOOTER_CONTENT;
 
@@ -53,7 +56,7 @@ export function Footer() {
 
       <Container size="lg" className="relative z-10">
         {/* Main Content: 2-Column Desktop Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-stretch mb-10 sm:mb-16 lg:mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-stretch mb-5 sm:mb-8 lg:mb-16">
           {/* Left Column: Tagline & Masked Display Headline */}
           <motion.div
             variants={footerHeaderVariants}
@@ -194,6 +197,72 @@ export function Footer() {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Architectural Links Row: Services, Navigation & Legal */}
+        <motion.div
+          variants={footerSubColVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, margin: "-50px" }}
+          className="border-t border-white/10 pt-8 sm:pt-10 pb-4 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-8"
+        >
+          {/* All Services */}
+          <div className="md:col-span-7">
+            <h3 className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase text-neutral-400 mb-3 sm:mb-4">
+              {servicesLinks?.title ?? "SERVICES"}
+            </h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1.5 text-xs sm:text-sm text-neutral-300 font-medium">
+              {(servicesLinks?.links ?? []).map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-block py-1 hover:text-[#fdbb11] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Navigation */}
+          <div className="md:col-span-3">
+            <h3 className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase text-neutral-400 mb-3 sm:mb-4">
+              {companyLinks?.title ?? "NAVIGATION"}
+            </h3>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-300 font-medium">
+              {(companyLinks?.links ?? []).map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-block py-1 hover:text-[#fdbb11] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div className="md:col-span-2">
+            <h3 className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase text-neutral-400 mb-3 sm:mb-4">
+              {legalLinks?.title ?? "LEGAL"}
+            </h3>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-300 font-medium">
+              {(legalLinks?.links ?? []).map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-block py-1 hover:text-[#fdbb11] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
       </Container>
 
       {/* Giant Bottom Ghost Typography / Watermark - Original flat edge-to-edge */}

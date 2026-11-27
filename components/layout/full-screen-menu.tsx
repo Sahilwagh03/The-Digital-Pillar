@@ -1,9 +1,16 @@
 "use client";
 
+import { useState } from "react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { Container } from "../ui/container";
-import { MENU_ITEMS, MenuItem } from "@/constants/navigation";
+import {
+  MENU_ITEMS,
+  MenuItem,
+  SERVICE_MENU_CATEGORIES,
+} from "@/constants/navigation";
 import { FOOTER_CONTENT } from "@/constants/footer";
 import { useMenuAnimation } from "@/animation/menu";
+import { cn } from "@/lib/utils";
 
 export interface FullScreenMenuProps {
   isOpen: boolean;
@@ -17,6 +24,7 @@ export function FullScreenMenu({
   items = MENU_ITEMS,
 }: FullScreenMenuProps) {
   const currentYear = 2026;
+  const [isServicesExpanded, setIsServicesExpanded] = useState(false);
 
   const {
     wrapRef,
@@ -48,7 +56,7 @@ export function FullScreenMenu({
       {/* Main sliding menu panel */}
       <div
         ref={panelRef}
-        className="relative w-full h-full bg-[#050505] text-white flex flex-col justify-between overflow-hidden shadow-2xl"
+        className="relative w-full h-full bg-[#07080d] bg-[radial-gradient(ellipse_85%_65%_at_50%_0%,#1c243d_0%,#13192b_38%,#0d121f_65%,#07080d_100%)] text-white flex flex-col justify-between overflow-hidden shadow-2xl"
       >
         {/* Ambient menu accent glow */}
         <div
@@ -57,58 +65,151 @@ export function FullScreenMenu({
         />
 
         {/* Top spacer to ensure content sits below fixed header */}
-        <div className="pt-20 sm:pt-24" />
+        <div className="pt-20 sm:pt-24 shrink-0" />
 
-        {/* Center menu items */}
-        <div className="flex-1 min-h-0 flex flex-col md:justify-center my-auto py-2 md:py-4 relative z-10">
+        {/* Center scrollable menu items */}
+        <div className="flex-1 min-h-0 overflow-y-auto py-4 md:py-6 relative z-10">
           <Container size="lg">
-            <ul ref={listRef} className="flex flex-col group/list w-full">
-              {items.map((item, index) => (
-                <li
-                  key={item.index}
-                  className="w-full flex flex-col group/item transition-opacity duration-500 hover:!opacity-100 group-hover/list:opacity-25"
-                >
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleLinkClick(e, item.href)}
-                    className="flex items-center justify-between py-[clamp(0.5rem,1.8vh,1.75rem)] md:py-4 lg:py-6 xl:py-7 cursor-pointer w-full text-white"
-                  >
-                    {/* Index number on left */}
-                    <div className="overflow-hidden pr-6 sm:pr-10 md:pr-14">
-                      <span
-                        ref={setIndexRef(index)}
-                        className="block text-xs sm:text-sm md:text-base font-semibold tracking-widest text-neutral-400 font-primary group-hover/item:text-[#fdbb11] transition-colors"
-                      >
-                        {item.index}
-                      </span>
-                    </div>
+            <ul ref={listRef} className="flex flex-col w-full">
+              {(items ?? []).map((item, index) => {
+                const isServices = item.label === "SERVICES";
 
-                    {/* Large menu label on right */}
-                    <div className="overflow-hidden flex-1 text-right pt-1 pb-3 sm:pb-4 -mb-3 sm:-mb-4">
-                      <span
-                        ref={setLinkRef(index)}
-                        className="inline-block text-[clamp(2.25rem,7.5vh,3.5rem)] md:text-[clamp(4.5rem,6.5vw,7.5rem)] lg:text-[clamp(5.5rem,7.8vw,9rem)] xl:text-[clamp(6.5rem,8.5vw,10.5rem)] font-bold uppercase tracking-tight leading-[0.98] font-primary transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:-translate-x-3 sm:group-hover/item:-translate-x-6 text-white group-hover/item:text-[#fdbb11]"
-                      >
-                        {item.label}
-                      </span>
-                    </div>
-                  </a>
+                return (
+                  <li key={item.index} className="w-full flex flex-col">
+                    {isServices ? (
+                      <>
+                        <div className="flex items-center justify-between py-4 sm:py-5 w-full">
+                          {/* Expandable Services Toggle */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setIsServicesExpanded((prev) => !prev)
+                            }
+                            aria-expanded={isServicesExpanded}
+                            className="w-full flex items-center justify-between gap-3 text-left cursor-pointer group"
+                          >
+                            <span
+                              ref={setLinkRef(index)}
+                              className={cn(
+                                "inline-block text-[clamp(2rem,6.5vh,3.5rem)] md:text-[clamp(3.25rem,5vw,5rem)] font-bold uppercase tracking-tight leading-none font-primary transition-colors duration-300",
+                                isServicesExpanded
+                                  ? "text-[#fdbb11]"
+                                  : "text-white group-hover:text-[#fdbb11]"
+                              )}
+                            >
+                              {item.label}
+                            </span>
+                            <ChevronDown
+                              className={cn(
+                                "h-6 w-6 sm:h-7 sm:w-7 shrink-0 transition-transform duration-300",
+                                isServicesExpanded
+                                  ? "rotate-180 text-[#fdbb11]"
+                                  : "text-neutral-400 group-hover:text-[#fdbb11]"
+                              )}
+                            />
+                          </button>
+                        </div>
 
-                  {/* Horizontal rule below item */}
-                  {index < items.length - 1 && (
-                    <div
-                      ref={setDividerRef(index)}
-                      className="w-full h-[1px] bg-white/15 origin-left group-hover/item:bg-[#fdbb11]/30 transition-colors"
-                    />
-                  )}
-                </li>
-              ))}
+                        {/* Expandable Categorized Services List */}
+                        {isServicesExpanded && (
+                          <div className="pb-6 pt-2 space-y-6">
+                            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                              <span className="text-xs text-neutral-400">
+                                Complete digital solutions under one roof
+                              </span>
+                              <a
+                                href={item.href}
+                                onClick={(e) => handleLinkClick(e, item.href)}
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#fdbb11] hover:underline"
+                              >
+                                <span>View All</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </a>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                              {(SERVICE_MENU_CATEGORIES ?? []).map((group) => (
+                                <div key={group.category} className="space-y-2.5">
+                                  <div className="pb-1.5 border-b border-[#fdbb11]/50">
+                                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#fdbb11]">
+                                      {group.category}
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-2">
+                                    {(group.items ?? []).map((service) => (
+                                      <li key={service.href}>
+                                        <a
+                                          href={service.href}
+                                          onClick={(e) =>
+                                            handleLinkClick(e, service.href)
+                                          }
+                                          className="block py-1 group"
+                                        >
+                                          <div className="text-sm sm:text-base font-semibold text-white group-hover:text-[#fdbb11] transition-colors">
+                                            {service.title}
+                                          </div>
+                                          <div className="text-xs text-neutral-400 line-clamp-1">
+                                            {service.description}
+                                          </div>
+                                        </a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleLinkClick(e, item.href)}
+                        className="flex items-center justify-start py-4 sm:py-5 cursor-pointer w-full text-white group"
+                      >
+                        {/* Large menu label on left */}
+                        <div className="overflow-hidden flex-1 text-left">
+                          <span
+                            ref={setLinkRef(index)}
+                            className="inline-block text-[clamp(2rem,6.5vh,3.5rem)] md:text-[clamp(3.25rem,5vw,5rem)] font-bold uppercase tracking-tight leading-none font-primary transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-2 text-white group-hover:text-[#fdbb11]"
+                          >
+                            {item.label}
+                          </span>
+                        </div>
+                      </a>
+                    )}
+
+                    {/* Horizontal rule below item */}
+                    {index < items.length - 1 && (
+                      <div
+                        ref={setDividerRef(index)}
+                        className="w-full h-[1px] bg-white/15 origin-left"
+                      />
+                    )}
+                  </li>
+                );
+              })}
             </ul>
+
+            {/* Mobile CTA Button */}
+            <div className="mt-8 sm:hidden">
+              <a
+                href="/contact"
+                onClick={(e) => handleLinkClick(e, "/contact")}
+                className="flex items-center justify-center gap-2 w-full rounded-full bg-[#fdbb11] text-black font-bold text-xs uppercase tracking-wider py-3.5 shadow-[0_0_20px_rgba(253,187,17,0.35)]"
+              >
+                <span>Work With Us</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
           </Container>
         </div>
 
         {/* Bottom menu footer */}
-        <div ref={footerRef} className="py-7 sm:py-9 lg:py-12 relative z-10">
+        <div
+          ref={footerRef}
+          className="py-5 sm:py-7 border-t border-white/10 relative z-10 shrink-0"
+        >
           <Container size="lg">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-[13px] tracking-widest uppercase text-neutral-400 font-primary">
               {/* Copyright */}

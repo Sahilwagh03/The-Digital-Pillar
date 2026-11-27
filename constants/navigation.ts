@@ -41,17 +41,120 @@ export interface MenuItem {
 export const MENU_ITEMS: readonly MenuItem[] = [
   {
     index: "01",
-    label: "ABOUT",
-    href: "/about",
+    label: "HOME",
+    href: "/",
   },
   {
     index: "02",
-    label: "CONTACT",
-    href: "/contact",
+    label: "ABOUT",
+    href: "/about",
   },
   {
     index: "03",
     label: "SERVICES",
     href: "/services",
+  },
+  {
+    index: "04",
+    label: "CONTACT",
+    href: "/contact",
+  },
+] as const;
+
+export interface ServiceNavItem {
+  title: string;
+  description: string;
+  href: string;
+  iconName:
+    | "TrendingUp"
+    | "Target"
+    | "Film"
+    | "Sparkles"
+    | "Compass"
+    | "Share2"
+    | "Users"
+    | "Globe"
+    | "Bot";
+}
+
+export interface ServiceCategoryGroup {
+  category: string;
+  items: readonly ServiceNavItem[];
+}
+
+export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
+  {
+    category: "Growth & Paid Media",
+    items: [
+      {
+        title: "Performance Marketing",
+        description: "Data-driven acquisition & scalable ROI engines",
+        href: "/services/performance-marketing",
+        iconName: "TrendingUp",
+      },
+      {
+        title: "Meta & Google Ads",
+        description: "Hyper-targeted paid social & search campaigns",
+        href: "/services/meta-google-ads",
+        iconName: "Target",
+      },
+    ],
+  },
+  {
+    category: "Content & Creative",
+    items: [
+      {
+        title: "Content Creation",
+        description: "Cinema-grade video production & storytelling",
+        href: "/services/content-creation",
+        iconName: "Film",
+      },
+      {
+        title: "UGC Videos / AI UGC",
+        description: "High-converting creator & AI video assets",
+        href: "/services/ugc",
+        iconName: "Sparkles",
+      },
+      {
+        title: "Content Strategy",
+        description: "Category authority roadmaps & blueprints",
+        href: "/services/content-strategy",
+        iconName: "Compass",
+      },
+    ],
+  },
+  {
+    category: "Social & Talent",
+    items: [
+      {
+        title: "Social Media Marketing",
+        description: "Viral distribution & community building",
+        href: "/services/social-media",
+        iconName: "Share2",
+      },
+      {
+        title: "Creator Management",
+        description: "Strategic creator partnerships & campaigns",
+        href: "/services/creator-management",
+        iconName: "Users",
+      },
+    ],
+  },
+  {
+    category: "Web & AI Systems",
+    items: [
+      {
+        title: "Web Design & Development",
+        description: "Bespoke digital architecture & storefronts",
+        href: "/services/web-design",
+        iconName: "Globe",
+      },
+      {
+        title: "AI Automations",
+        description: "Autonomous lead routing & smart workflows",
+        href: "/services/ai-automations",
+        iconName: "Bot",
+      },
+    ],
   },
 ] as const;
