@@ -251,7 +251,7 @@ export const CORE_SERVICES: CoreServiceSummary[] = [
     id: "creator-management",
     number: "07",
     slug: "creator-management",
-    title: "Creator Management",
+    title: "Influencer Marketing",
     tag: "TALENT & INFLUENCER PR",
     shortDescription: "Strategic creator partnerships, contract negotiations, and seamless campaign execution.",
     fullDescription: "Connecting visionary brands with high-affinity digital creators. We handle end-to-end talent scouting, deliverables vetting, usage rights, and campaign performance tracking.",
@@ -3780,13 +3780,13 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
 
   "creator-management": {
     slug: "creator-management",
-    name: "Creator Management",
-    metaTitle: "Creator Management & Influencer PR | The Digital Pillar",
+    name: "Influencer Marketing",
+    metaTitle: "Influencer Marketing & Strategic PR | The Digital Pillar",
     metaDescription:
       "Strategic creator collaborations, talent sourcing, contract negotiations, and high-impact influencer campaigns.",
     hero: {
-      tag: "SERVICE // CREATOR MANAGEMENT",
-      titleLine1: "Creator management",
+      tag: "SERVICE // INFLUENCER MARKETING",
+      titleLine1: "Influencer marketing",
       titleLine2: "& Influencer PR",
       subtitle:
         "We connect visionary brands with high-affinity digital creators, orchestrating authentic collaborations that drive immense reach, cultural clout, and measurable revenue.",

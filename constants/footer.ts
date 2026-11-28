@@ -63,7 +63,7 @@ export const FOOTER_CONTENT: FooterContent = {
       { label: "UGC Videos / AI UGC", href: "/services/ugc" },
       { label: "Web Design & Development", href: "/services/web-design" },
       { label: "Content Strategy", href: "/services/content-strategy" },
-      { label: "Creator Management", href: "/services/creator-management" },
+      { label: "Influencer Marketing", href: "/services/creator-management" },
       { label: "Meta & Google Ads", href: "/services/meta-google-ads" },
       { label: "AI Automations", href: "/services/ai-automations" },
     ],

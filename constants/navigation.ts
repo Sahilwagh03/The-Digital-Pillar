@@ -133,7 +133,7 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
         iconName: "Share2",
       },
       {
-        title: "Creator Management",
+        title: "Influencer Marketing",
         description: "Strategic creator partnerships & campaigns",
         href: "/services/creator-management",
         iconName: "Users",

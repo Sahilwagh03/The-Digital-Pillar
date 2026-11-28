@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getServiceBySlug, getAllServiceSlugs } from "@/constants/services";
 import { ServicePageView } from "@/components/service-template/service-page-view";
+import { InfluencerMarketingView } from "@/components/services/influencer-marketing-view";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -40,6 +41,10 @@ export const instant = false;
 export default async function ServicePage({ params }: PageProps) {
   const { slug } = await params;
   const serviceData = getServiceBySlug(slug);
+
+  if (slug === "influencer-marketing" || slug === "creator-management") {
+    return <InfluencerMarketingView data={serviceData} />;
+  }
 
   return <ServicePageView data={serviceData} />;
 }

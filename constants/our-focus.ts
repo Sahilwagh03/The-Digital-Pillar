@@ -95,9 +95,9 @@ export const OUR_FOCUS_CONTENT: OurFocusContent = {
     {
       id: "creator-management",
       number: "07",
-      title: "Creator Management",
+      title: "Influencer Marketing",
       imageSrc: "/images/services/influencer-marketing.jpg",
-      imageAlt: "Creator management and influencer PR partnerships",
+      imageAlt: "Influencer marketing and creator PR partnerships",
       descriptionLines: [
         "VETTED TALENT ROSTER",
         "CAMPAIGN NEGOTIATION,",
