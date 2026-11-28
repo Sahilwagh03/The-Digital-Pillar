@@ -238,6 +238,40 @@ export interface ServiceFaqData {
   items: ServiceFaqItem[];
 }
 
+export interface ServiceSubServiceItem {
+  id?: string;
+  title: string;
+  description: string;
+  icon?: string;
+  platforms?: string[];
+  badge?: string;
+}
+
+export interface ServiceSubServicesData {
+  eyebrow?: string;
+  headline: string;
+  subtitle?: string;
+  items: ServiceSubServiceItem[];
+}
+
+export interface ServiceProcessStep {
+  number: string;
+  title: string;
+  description: string;
+  icon?: string;
+  outcome?: string;
+  badge?: string;
+}
+
+export interface ServiceProcessData {
+  eyebrow?: string;
+  headline: string;
+  subtitle?: string;
+  steps: ServiceProcessStep[];
+  ctaText?: string;
+  ctaHref?: string;
+}
+
 export interface ServiceData {
   slug: string;
   name: string;
@@ -246,9 +280,11 @@ export interface ServiceData {
   hero: ServiceHeroData;
   proofBar?: ServiceProofBarData;
   marquee: ServiceMarqueeData;
+  subServices?: ServiceSubServicesData;
   whatYouGet?: ServiceWhatYouGetData;
   signature?: ServiceSignatureData;
   valueProposition: ServiceValuePropositionData;
+  process?: ServiceProcessData;
   framework: ServiceFrameworkData;
   clientProof?: ServiceClientProofData;
   featuredWork: ServiceFeaturedWorkData;
@@ -633,40 +669,40 @@ export function getServiceBySlug(rawSlug: string): ServiceData {
 
   const matchedCategory: VideoCategory =
     normalized.includes("fashion") ||
-    normalized.includes("couture") ||
-    normalized.includes("wear") ||
-    normalized.includes("apparel")
+      normalized.includes("couture") ||
+      normalized.includes("wear") ||
+      normalized.includes("apparel")
       ? "fashion"
       : normalized.includes("food") ||
-          normalized.includes("beverage") ||
-          normalized.includes("cafe") ||
-          normalized.includes("drink")
+        normalized.includes("beverage") ||
+        normalized.includes("cafe") ||
+        normalized.includes("drink")
         ? "food-beverage"
         : normalized.includes("restaurant") ||
-            normalized.includes("dining") ||
-            normalized.includes("chef")
+          normalized.includes("dining") ||
+          normalized.includes("chef")
           ? "restaurant"
           : normalized.includes("resort") ||
-              normalized.includes("hotel") ||
-              normalized.includes("stay") ||
-              normalized.includes("vacation")
+            normalized.includes("hotel") ||
+            normalized.includes("stay") ||
+            normalized.includes("vacation")
             ? "resorts"
             : normalized.includes("estate") ||
-                normalized.includes("property") ||
-                normalized.includes("villa") ||
-                normalized.includes("home")
+              normalized.includes("property") ||
+              normalized.includes("villa") ||
+              normalized.includes("home")
               ? "real-estate"
               : normalized.includes("product") ||
-                  normalized.includes("hardware") ||
-                  normalized.includes("tech")
+                normalized.includes("hardware") ||
+                normalized.includes("tech")
                 ? "products"
                 : normalized.includes("ugc") ||
-                    normalized.includes("ad") ||
-                    normalized.includes("creative")
+                  normalized.includes("ad") ||
+                  normalized.includes("creative")
                   ? "ai-ugc"
                   : normalized.includes("talk") ||
-                      normalized.includes("lead") ||
-                      normalized.includes("speak")
+                    normalized.includes("lead") ||
+                    normalized.includes("speak")
                     ? "talking-head"
                     : "showreels";
 

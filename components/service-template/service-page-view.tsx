@@ -4,7 +4,9 @@ import { ServiceData } from "@/constants/services";
 import { ServiceHero } from "./service-hero";
 import { ServiceProofBar } from "./service-proof-bar";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
+import { ServiceSubServices } from "./service-sub-services";
 import { ServiceWhatYouGet } from "./service-what-you-get";
+import { ServiceProcess } from "./service-process";
 import { ServiceFramework } from "./service-framework";
 import { ServiceClientProof } from "./service-client-proof";
 import { ServiceFeaturedWork } from "./service-featured-work";
@@ -35,17 +37,28 @@ export function ServicePageView({ data }: ServicePageViewProps) {
       {/* 4. Brand Marquee: Logos of brands we've moved */}
       <BrandsWeMoved />
 
-      {/* 5. What You Get: 4 offer cards + price posture */}
+      {/* 5. Sub-Services We Provide (For SEO): Techmagnate reference */}
+      {data.subServices && <ServiceSubServices subServices={data.subServices} />}
+
+      {/* 6. What You Get: 4 offer cards + price posture */}
       <ServiceWhatYouGet whatYouGet={data.whatYouGet} />
 
-      {/* 6. How We Work: Named Method numbered process */}
-      <ServiceFramework
-        framework={data.framework}
-        ctaText={data.framework.ctaText || data.hero.primaryCtaLabel}
-        ctaHref={data.framework.ctaHref || "#service-booking-form"}
-      />
+      {/* 7. Our Process: WebFX reference (falls back to ServiceFramework if process not provided) */}
+      {data.process ? (
+        <ServiceProcess
+          process={data.process}
+          ctaText={data.hero.primaryCtaLabel}
+          ctaHref="#service-booking-form"
+        />
+      ) : (
+        <ServiceFramework
+          framework={data.framework}
+          ctaText={data.framework.ctaText || data.hero.primaryCtaLabel}
+          ctaHref={data.framework.ctaHref || "#service-booking-form"}
+        />
+      )}
 
-      {/* 7. Proof: One hard number per case + Industry Proof */}
+      {/* 8. Proof: One hard number per case + Industry Proof */}
       <ServiceClientProof clientProof={data.clientProof} />
 
       {/* Legacy fallback if a service entry lacks upgraded whatYouGet */}
@@ -53,10 +66,10 @@ export function ServicePageView({ data }: ServicePageViewProps) {
         <ServiceValueProposition valueProposition={data.valueProposition} />
       )}
 
-      {/* 8. FAQ: 4-6 real questions, answered */}
+      {/* 9. FAQ: 4-6 real questions, answered */}
       <ServiceFaq faq={data.faq} />
 
-      {/* 9. Close + Short Booking Form + WhatsApp option */}
+      {/* 10. Close + Short Booking Form + WhatsApp option */}
       <ServiceCloseAndForm
         serviceName={data.name}
         serviceSlug={data.slug}
