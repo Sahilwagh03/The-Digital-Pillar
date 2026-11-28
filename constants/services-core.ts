@@ -389,13 +389,73 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
     text: "PERFORMANCE MARKETING",
     repeat: 6,
   },
+  subServices: {
+    eyebrow: "DATA-BACKED PERFORMANCE SERVICES",
+    headline: "Data-Backed Performance Marketing Services",
+    subtitle:
+      "We offer a comprehensive suite of performance marketing services across every major ad network to help your business capture ready buyers and achieve its marketing goals.",
+    items: [
+      {
+        title: "Search Advertising",
+        icon: "search",
+        description:
+          "Capture high-intent search traffic with relevant and well-written search ad campaigns built to convert ready buyers.",
+        platforms: ["Google Ads", "Yahoo!", "Bing"],
+        badge: "High Intent",
+      },
+      {
+        title: "Display Advertising",
+        icon: "display",
+        description:
+          "Expand your reach with visually compelling display ads and banner placements via relevant premium website networks.",
+        platforms: ["Google Ads", "Programmatic"],
+        badge: "Awareness",
+      },
+      {
+        title: "Social Media Advertising",
+        icon: "social",
+        description:
+          "Engage your audience on high-velocity platforms like Facebook, Instagram, LinkedIn, and more with scroll-stopping ad creatives.",
+        platforms: ["Meta", "Instagram", "LinkedIn"],
+        badge: "Direct Response",
+      },
+      {
+        title: "Remarketing & Retargeting",
+        icon: "remarketing",
+        description:
+          "Engage repeat visitors, abandoned cart shoppers, and warm prospects across touchpoints to convert them into paying customers.",
+        platforms: ["Google Ads", "Meta", "LinkedIn"],
+        badge: "High ROAS",
+      },
+      {
+        title: "Shopping & Performance Max",
+        icon: "shopping",
+        description:
+          "Promote your products effectively with shopping ads and automated Performance Max campaigns designed to drive sales.",
+        platforms: ["Google Shopping", "Meta Catalog"],
+        badge: "Ecommerce",
+      },
+      {
+        title: "Mobile Advertising",
+        icon: "mobile",
+        description:
+          "Reach your audience on the go with mobile-optimized advertising strategies and app install campaigns across top app stores.",
+        platforms: ["Google Play", "App Store"],
+        badge: "Installs & LTV",
+      },
+      {
+        title: "Video Advertising",
+        icon: "video",
+        description:
+          "Harness the power of video to create engaging and memorable ads that stop the scroll and drive measurable customer action.",
+        platforms: ["YouTube Ads", "Meta Reels"],
+        badge: "High Engagement",
+      },
+    ],
+  },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
     headline: "Built to lower your cost per customer",
-    pricePosture: {
-      label: "FREE ACCOUNT AUDIT",
-      detail: "We uncover wasted spend before you commit a rupee.",
-    },
     cards: [
       {
         title: "Wasted spend audit",
@@ -451,6 +511,64 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
       title: "Growth Delivered",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
+  },
+  process: {
+    eyebrow: "OUR PROCESS",
+    headline: "A Predictable 6-Step Process to Scale ROAS",
+    subtitle:
+      "A battle-tested performance marketing sprint from initial account audit to automated server-side attribution and profitable daily scale.",
+    ctaText: "Get a free ad audit",
+    ctaHref: "#service-booking-form",
+    steps: [
+      {
+        number: "01",
+        icon: "audit",
+        title: "Wasted Spend & Account Audit",
+        description:
+          "We dissect historical ad spend, tracking attribution leaks, pixel health, and competitor ad creatives to uncover immediate cost-saving and growth wins.",
+        outcome: "Zero Budget Leakage",
+      },
+      {
+        number: "02",
+        icon: "tracking",
+        title: "Server-Side CAPI & Tracking",
+        description:
+          "Set up bulletproof first-party data capture, Meta Conversions API (CAPI), Google Enhanced Conversions, and GA4 event mapping so algorithms optimize on real revenue.",
+        outcome: "100% Attribution Precision",
+      },
+      {
+        number: "03",
+        icon: "creative",
+        title: "High-Converting Creative Engine",
+        description:
+          "We script, shoot, and design scroll-stopping video hooks, UGC reels, static banners, and conversion-focused landing page angles tested weekly.",
+        outcome: "2X–4X Higher Ad CTR",
+      },
+      {
+        number: "04",
+        icon: "launch",
+        title: "Full-Funnel Campaign Architecture",
+        description:
+          "Deploy isolated campaign structures across high-intent Google Search, Meta prospecting, Shopping, and dynamic retargeting to capture ready buyers.",
+        outcome: "Predictable Lead Velocity",
+      },
+      {
+        number: "05",
+        icon: "optimize",
+        title: "Daily Bid & ROAS Micro-Optimization",
+        description:
+          "We ruthlessly pause losing ad sets, rotate creative angles before ad fatigue strikes, prune negative keywords, and fine-tune bidding algorithms daily.",
+        outcome: "Lowest Cost Per Lead",
+      },
+      {
+        number: "06",
+        icon: "scale",
+        title: "Compounding Scale & Live Dashboards",
+        description:
+          "Scale winning campaigns aggressively while preserving strict CPA and ROAS profit guardrails. Track every rupee via transparent 24/7 live dashboards.",
+        outcome: "Compounding Revenue Growth",
+      },
+    ],
   },
   framework: {
     tag: "HOW WE WORK",
@@ -586,72 +704,6 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         deliverables: ["3-Second Hooks", "Landing CRO", "CPA Scaling"],
         description:
           "Scroll-stopping product creative tested weekly to cut cost per purchase.",
-      },
-      {
-        id: "pm-work-5",
-        title: "Architectural Property Remarketing",
-        category: "REAL ESTATE ACQUISITION",
-        client: "Skyline Living",
-        imageSrc:
-          videos.tdpRealEstReel03?.thumbnailUrl ||
-          "/images/selected-work/paradise-real-estate.jpg",
-        imageAlt: "Architectural property remarketing reel 03",
-        videoSrc: videos.tdpRealEstReel03?.videoUrl,
-        poster: videos.tdpRealEstReel03?.thumbnailUrl,
-        href: "/services/real-estate",
-        metric: "+85%",
-        metricLabel: "Site Visit Conversion",
-        deliverables: ["Buyer Remarketing", "Search Capture", "Instant Routing"],
-        description:
-          "Full-funnel remarketing turning property browsers into booked site visits.",
-      },
-      {
-        id: "pm-work-6",
-        title: "D2C Conversion & Offer Testing",
-        category: "PRODUCTS & D2C",
-        client: "Direct Retail",
-        imageSrc: videos.tdpProdReel06?.thumbnailUrl || "/stichora-dark.jpg",
-        imageAlt: "Product performance ad reel 06",
-        videoSrc: videos.tdpProdReel06?.videoUrl,
-        poster: videos.tdpProdReel06?.thumbnailUrl,
-        href: "/services/products",
-        metric: "4.5X ROAS",
-        metricLabel: "Blended Return",
-        deliverables: ["Offer Splits", "Google Shopping", "ROAS Bidding"],
-        description:
-          "Offer-tested product ads engineered to scale spend without margin drop.",
-      },
-      {
-        id: "pm-work-7",
-        title: "Kinetic Product Ad Suite",
-        category: "PRODUCTS & D2C",
-        client: "Consumer Goods",
-        imageSrc: videos.tdpProdReel05?.thumbnailUrl || "/stichora-app.jpg",
-        imageAlt: "Product performance ad reel 05",
-        videoSrc: videos.tdpProdReel05?.videoUrl,
-        poster: videos.tdpProdReel05?.thumbnailUrl,
-        href: "/services/products",
-        metric: "-42% CPA",
-        metricLabel: "Acquisition Cost Cut",
-        deliverables: ["Creative Angles", "Funnel Retargeting", "Weekly Tuning"],
-        description:
-          "High-tempo commercial creative cutting customer acquisition cost by 42%.",
-      },
-      {
-        id: "pm-work-8",
-        title: "Performance Product Scale Sprint",
-        category: "PRODUCTS & D2C",
-        client: "Growth D2C",
-        imageSrc: videos.tdpProdReel07?.thumbnailUrl || "/stichora-stone.jpg",
-        imageAlt: "Product performance ad reel 07",
-        videoSrc: videos.tdpProdReel07?.videoUrl,
-        poster: videos.tdpProdReel07?.thumbnailUrl,
-        href: "/services/products",
-        metric: "+180%",
-        metricLabel: "Attributed Sales",
-        deliverables: ["Full-Funnel Ads", "CRO Polish", "Revenue Tracking"],
-        description:
-          "Clean attribution and weekly bid scaling driving 180% sales growth.",
       },
     ],
   },
