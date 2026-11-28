@@ -63,6 +63,12 @@ export function FeaturedWorkBento({ featuredWork }: FeaturedWorkBentoProps) {
 
                 <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 flex items-end justify-between pointer-events-none">
                   <div>
+                    {topItem.metric && (
+                      <span className="inline-block text-xs sm:text-sm font-mono font-bold text-[#fdbb11] tracking-wider uppercase mb-1.5">
+                        {topItem.metric}
+                        {topItem.metricLabel ? ` · ${topItem.metricLabel}` : ""}
+                      </span>
+                    )}
                     <span className="block text-[11px] sm:text-xs font-semibold tracking-widest text-neutral-400 uppercase font-primary mb-1.5 sm:mb-2">
                       {topItem.category}
                     </span>

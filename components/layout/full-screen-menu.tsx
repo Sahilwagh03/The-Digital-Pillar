@@ -33,7 +33,6 @@ export function FullScreenMenu({
     listRef,
     footerRef,
     setDividerRef,
-    setIndexRef,
     setLinkRef,
     handleLinkClick,
   } = useMenuAnimation({ isOpen, onClose });
@@ -56,7 +55,8 @@ export function FullScreenMenu({
       {/* Main sliding menu panel */}
       <div
         ref={panelRef}
-        className="relative w-full h-full bg-[#07080d] bg-[radial-gradient(ellipse_85%_65%_at_50%_0%,#1c243d_0%,#13192b_38%,#0d121f_65%,#07080d_100%)] text-white flex flex-col justify-between overflow-hidden shadow-2xl"
+        data-lenis-prevent
+        className="relative w-full h-full bg-[#07080d] bg-[radial-gradient(ellipse_85%_65%_at_50%_0%,#1c243d_0%,#13192b_38%,#0d121f_65%,#07080d_100%)] text-white flex flex-col justify-between overflow-hidden shadow-2xl overscroll-contain"
       >
         {/* Ambient menu accent glow */}
         <div
@@ -68,7 +68,10 @@ export function FullScreenMenu({
         <div className="pt-20 sm:pt-24 shrink-0" />
 
         {/* Center scrollable menu items */}
-        <div className="flex-1 min-h-0 overflow-y-auto py-4 md:py-6 relative z-10">
+        <div
+          data-lenis-prevent
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y py-4 md:py-6 relative z-10"
+        >
           <Container size="lg">
             <ul ref={listRef} className="flex flex-col w-full">
               {(items ?? []).map((item, index) => {
@@ -78,7 +81,7 @@ export function FullScreenMenu({
                   <li key={item.index} className="w-full flex flex-col">
                     {isServices ? (
                       <>
-                        <div className="flex items-center justify-between py-4 sm:py-5 w-full">
+                        <div className="py-4 sm:py-5 w-full">
                           {/* Expandable Services Toggle */}
                           <button
                             type="button"
@@ -88,31 +91,42 @@ export function FullScreenMenu({
                             aria-expanded={isServicesExpanded}
                             className="w-full flex items-center justify-between gap-3 text-left cursor-pointer group"
                           >
-                            <span
-                              ref={setLinkRef(index)}
-                              className={cn(
-                                "inline-block text-[clamp(2rem,6.5vh,3.5rem)] md:text-[clamp(3.25rem,5vw,5rem)] font-bold uppercase tracking-tight leading-none font-primary transition-colors duration-300",
-                                isServicesExpanded
-                                  ? "text-[#fdbb11]"
-                                  : "text-white group-hover:text-[#fdbb11]"
-                              )}
-                            >
-                              {item.label}
-                            </span>
-                            <ChevronDown
-                              className={cn(
-                                "h-6 w-6 sm:h-7 sm:w-7 shrink-0 transition-transform duration-300",
-                                isServicesExpanded
-                                  ? "rotate-180 text-[#fdbb11]"
-                                  : "text-neutral-400 group-hover:text-[#fdbb11]"
-                              )}
-                            />
+                            <div className="overflow-hidden flex-1 text-left">
+                              <span
+                                ref={setLinkRef(index)}
+                                className={cn(
+                                  "inline-block text-[clamp(2rem,6.5vh,3.5rem)] md:text-[clamp(3.25rem,5vw,5rem)] font-bold uppercase tracking-tight leading-none font-primary transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-2",
+                                  isServicesExpanded
+                                    ? "text-[#fdbb11]"
+                                    : "text-white group-hover:text-[#fdbb11]"
+                                )}
+                              >
+                                {item.label}
+                              </span>
+                            </div>
+                            <div className="overflow-hidden shrink-0">
+                              <ChevronDown
+                                className={cn(
+                                  "h-6 w-6 sm:h-7 sm:w-7 shrink-0 transition-transform duration-300",
+                                  isServicesExpanded
+                                    ? "rotate-180 text-[#fdbb11]"
+                                    : "text-neutral-400 group-hover:text-[#fdbb11]"
+                                )}
+                              />
+                            </div>
                           </button>
                         </div>
 
                         {/* Expandable Categorized Services List */}
-                        {isServicesExpanded && (
-                          <div className="pb-6 pt-2 space-y-6">
+                        <div
+                          className={cn(
+                            "grid transition-all duration-300 ease-in-out",
+                            isServicesExpanded
+                              ? "grid-rows-[1fr] opacity-100 pb-6 pt-2"
+                              : "grid-rows-[0fr] opacity-0 pb-0 pt-0"
+                          )}
+                        >
+                          <div className="overflow-hidden space-y-6">
                             <div className="flex items-center justify-between border-b border-white/10 pb-3">
                               <span className="text-xs text-neutral-400">
                                 Complete digital solutions under one roof
@@ -159,7 +173,7 @@ export function FullScreenMenu({
                               ))}
                             </div>
                           </div>
-                        )}
+                        </div>
                       </>
                     ) : (
                       <a

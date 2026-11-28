@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { motion } from "motion/react";
 import { ClientVideoStory } from "@/constants/client-stories";
-import { buildImageKitUrl } from "@/src/lib/imagekit";
+import { buildImageKitUrl, withImageKitOriginalVideo } from "@/src/lib/imagekit";
 
 interface ClientVideoCarouselProps {
   stories: ClientVideoStory[];
@@ -287,7 +287,7 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                           el.play().catch(() => {});
                         }
                       }}
-                      src={story.videoUrl || "/videos/client-testimonial.mp4"}
+                      src={withImageKitOriginalVideo(story.videoUrl || "/videos/client-testimonial.mp4")}
                       poster={optimizedThumb}
                       playsInline
                       autoPlay

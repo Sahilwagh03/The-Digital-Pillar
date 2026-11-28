@@ -29,6 +29,7 @@ export function FeaturedWorkPhoneScroll({
   const phoneTrackRef = useRef<HTMLDivElement | null>(null);
   const contentSlidesRef = useRef<(HTMLDivElement | null)[]>([]);
   const scrollTriggerInstanceRef = useRef<ScrollTrigger | null>(null);
+  const activeStepRef = useRef(0);
   const isPausedRef = useRef(false);
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
@@ -51,22 +52,22 @@ export function FeaturedWorkPhoneScroll({
           if (idx === 0) {
             gsap.set(slide, { opacity: 1, y: 0, pointerEvents: "auto" });
           } else {
-            gsap.set(slide, { opacity: 0, y: 30, pointerEvents: "none" });
+            gsap.set(slide, { opacity: 0, y: 24, pointerEvents: "none" });
           }
         });
 
         gsap.set(phoneTrack, { yPercent: 0 });
 
         const count = items.length;
-        const scrollDistance = (count - 1) * 900;
+        const scrollDistance = Math.max(1, count - 1) * 700;
 
         const masterTl = gsap.timeline({
           scrollTrigger: {
             trigger: pinnedStage,
             pin: true,
-            start: "top 90px",
+            start: "top top",
             end: `+=${scrollDistance}`,
-            scrub: 0.7,
+            scrub: 0.65,
             invalidateOnRefresh: true,
             anticipatePin: 1,
             onUpdate: (self) => {
@@ -74,7 +75,10 @@ export function FeaturedWorkPhoneScroll({
                 count - 1,
                 Math.round(self.progress * (count - 1))
               );
-              setActiveStep(currentStep);
+              if (activeStepRef.current !== currentStep) {
+                activeStepRef.current = currentStep;
+                setActiveStep(currentStep);
+              }
             },
           },
         });
@@ -99,9 +103,9 @@ export function FeaturedWorkPhoneScroll({
               contentSlides[i],
               {
                 opacity: 0,
-                y: -25,
+                y: -20,
                 ease: "power2.in",
-                duration: 0.45,
+                duration: 0.4,
                 pointerEvents: "none",
               },
               startTime
@@ -111,18 +115,26 @@ export function FeaturedWorkPhoneScroll({
           if (contentSlides[i + 1]) {
             masterTl.fromTo(
               contentSlides[i + 1],
-              { opacity: 0, y: 30 },
+              { opacity: 0, y: 24 },
               {
                 opacity: 1,
                 y: 0,
                 ease: "power2.out",
-                duration: 0.55,
+                duration: 0.5,
                 pointerEvents: "auto",
               },
               startTime + 0.35
             );
           }
         }
+
+        const refreshTimer = setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 150);
+
+        return () => {
+          clearTimeout(refreshTimer);
+        };
       });
 
       // Mobile & Tablet (< 1024px): Continuous auto-advance slideshow
@@ -145,6 +157,7 @@ export function FeaturedWorkPhoneScroll({
 
   // Smooth mobile/tablet slide transition on activeStep change
   useEffect(() => {
+    activeStepRef.current = activeStep;
     if (typeof window === "undefined" || window.innerWidth >= 1024) return;
     const track = phoneTrackRef.current;
     if (!track) return;
@@ -168,17 +181,14 @@ export function FeaturedWorkPhoneScroll({
 
       if (Math.abs(deltaX) > 40 || Math.abs(deltaY) > 40) {
         if (deltaX < -40 || deltaY < -40) {
-          // Swipe next
           setActiveStep((prev) => (prev + 1) % items.length);
         } else if (deltaX > 40 || deltaY > 40) {
-          // Swipe prev
           setActiveStep((prev) => (prev - 1 + items.length) % items.length);
         }
       }
     }
     touchStartXRef.current = null;
     touchStartYRef.current = null;
-    // Resume auto-scroll after a brief pause
     setTimeout(() => {
       isPausedRef.current = false;
     }, 4000);
@@ -203,9 +213,12 @@ export function FeaturedWorkPhoneScroll({
     <section
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative w-full bg-transparent text-white pt-10 sm:pt-14 lg:pt-24 pb-10 sm:pb-14 lg:pb-24 overflow-hidden border-t border-white/[0.06]"
+      className="relative w-full bg-transparent text-white pt-10 sm:pt-14 lg:pt-20 pb-10 sm:pb-14 lg:pb-16 overflow-x-clip border-t border-white/[0.06]"
     >
-      <Container size="lg" className="relative z-10 pb-5 sm:pb-8 lg:pb-12 border-b border-white/[0.06]">
+      <Container
+        size="lg"
+        className="relative z-10 pb-5 sm:pb-8 lg:pb-10 border-b border-white/[0.06]"
+      >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="block text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
@@ -222,12 +235,10 @@ export function FeaturedWorkPhoneScroll({
         </div>
       </Container>
 
-      <div
-        ref={pinnedStageRef}
-        className="w-full relative z-10"
-      >
+      <div ref={pinnedStageRef} className="w-full relative z-10">
         <Container size="lg">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-20 items-center min-h-[520px] lg:h-[calc(100vh-100px)] py-6 lg:py-0">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center py-8 lg:py-0 lg:h-screen lg:pt-20 lg:pb-4">
+            {/* Phone Mockup Column */}
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
@@ -239,12 +250,12 @@ export function FeaturedWorkPhoneScroll({
               }}
               className="lg:col-span-5 flex justify-center items-center"
             >
-              <div className="relative w-[210px] sm:w-[230px] lg:w-[250px] xl:w-[265px] h-[430px] sm:h-[470px] lg:h-[510px] xl:h-[540px] rounded-[42px] bg-neutral-950 p-2 sm:p-2.5 border-[4px] border-neutral-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_35px_rgba(253,187,17,0.15)] ring-1 ring-white/10 shrink-0">
+              <div className="relative h-[470px] sm:h-[540px] lg:h-[min(620px,78vh)] xl:h-[min(680px,80vh)] aspect-[9/18.5] rounded-[42px] sm:rounded-[46px] bg-neutral-950 p-2 sm:p-2.5 border-[4px] border-neutral-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_35px_rgba(253,187,17,0.15)] ring-1 ring-white/10 shrink-0">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-black rounded-full z-20 flex items-center justify-end pr-1.5 shadow-inner">
                   <div className="w-1.5 h-1.5 rounded-full bg-neutral-900 border border-neutral-700" />
                 </div>
 
-                <div className="w-full h-full rounded-[34px] overflow-hidden relative bg-black">
+                <div className="w-full h-full rounded-[30px] sm:rounded-[34px] overflow-hidden relative bg-black">
                   <div
                     ref={phoneTrackRef}
                     className="flex flex-col w-full h-full will-change-transform"
@@ -260,6 +271,8 @@ export function FeaturedWorkPhoneScroll({
                           poster={item.poster || item.imageSrc}
                           alt={item.imageAlt}
                           priority={idx === 0}
+                          autoPlay={idx === activeStep}
+                          preload={Math.abs(idx - activeStep) <= 1 ? "metadata" : "none"}
                           className="w-full h-full absolute inset-0"
                           mediaClassName="w-full h-full object-cover"
                         />
@@ -274,18 +287,20 @@ export function FeaturedWorkPhoneScroll({
               </div>
             </div>
 
-            <div className="lg:col-span-7 relative min-h-[380px] lg:min-h-[460px] flex items-center">
-              <div className="hidden lg:block w-full relative">
+            {/* Right Slide Content Column */}
+            <div className="lg:col-span-7 relative flex items-center">
+              {/* Desktop Stacked Slides (Centered via flex, never CSS transform-translate so GSAP y never collides) */}
+              <div className="hidden lg:block w-full relative h-[430px] xl:h-[460px]">
                 {items.map((item, idx) => (
                   <div
                     key={item.id || idx}
                     ref={(el) => {
                       contentSlidesRef.current[idx] = el;
                     }}
-                    className="absolute top-1/2 -translate-y-1/2 inset-x-0 w-full"
+                    className="absolute inset-0 w-full flex flex-col justify-center"
                   >
                     <div className="flex items-center justify-between gap-4 mb-4">
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <span className="text-xs font-mono font-semibold text-[#fdbb11] tracking-[0.2em] uppercase">
                           {item.category}
                         </span>
@@ -299,10 +314,11 @@ export function FeaturedWorkPhoneScroll({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 shrink-0">
                         {items.map((_, sIdx) => (
                           <button
                             key={sIdx}
+                            type="button"
                             onClick={() => handleStepClick(sIdx)}
                             className={cn(
                               "px-2.5 py-1 text-[11px] font-mono rounded-full transition-all duration-300 cursor-pointer",
@@ -318,12 +334,12 @@ export function FeaturedWorkPhoneScroll({
                     </div>
 
                     {item.metric && (
-                      <div className="flex items-baseline gap-4 my-3 sm:my-5">
-                        <span className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#fdbb11] font-primary leading-none drop-shadow-[0_0_15px_rgba(253,187,17,0.35)]">
+                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 my-3 xl:my-4">
+                        <span className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold tracking-tight text-[#fdbb11] font-primary leading-none whitespace-nowrap drop-shadow-[0_0_15px_rgba(253,187,17,0.35)]">
                           {item.metric}
                         </span>
                         {item.metricLabel && (
-                          <div className="flex flex-col">
+                          <div className="flex flex-col min-w-[140px]">
                             <span className="text-xs sm:text-sm font-semibold text-neutral-200 uppercase tracking-wider font-primary">
                               {item.metricLabel}
                             </span>
@@ -335,17 +351,17 @@ export function FeaturedWorkPhoneScroll({
                       </div>
                     )}
 
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-snug font-primary mb-3">
+                    <h3 className="text-2xl sm:text-3xl lg:text-[2rem] xl:text-4xl font-bold text-white tracking-tight leading-snug font-primary mb-3">
                       {item.title}
                     </h3>
 
-                    <p className="text-sm sm:text-base text-neutral-400 font-normal leading-relaxed max-w-xl font-primary mb-6">
+                    <p className="text-sm sm:text-base text-neutral-400 font-normal leading-relaxed max-w-xl font-primary mb-5">
                       {item.description ||
                         "Engineered for high conversion velocity, native audience retention, and algorithmic amplification across modern social channels."}
                     </p>
 
                     {item.deliverables && item.deliverables.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 border-t border-white/[0.08] mb-6">
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-white/[0.08]">
                         {item.deliverables.map((deliv, dIdx) => (
                           <div
                             key={dIdx}
@@ -361,11 +377,13 @@ export function FeaturedWorkPhoneScroll({
                 ))}
               </div>
 
+              {/* Mobile & Tablet Slide View */}
               <div className="block lg:hidden w-full">
                 <div className="flex items-center gap-2 mb-4">
                   {items.map((_, sIdx) => (
                     <button
                       key={sIdx}
+                      type="button"
                       onClick={() => handleStepClick(sIdx)}
                       className={cn(
                         "px-3 py-1 text-xs font-mono rounded-full transition-all cursor-pointer",
@@ -393,8 +411,8 @@ export function FeaturedWorkPhoneScroll({
                       </span>
 
                       {items[activeStep].metric && (
-                        <div className="flex items-baseline gap-3 my-3">
-                          <span className="text-4xl sm:text-5xl font-bold tracking-tight text-[#fdbb11] font-primary leading-none drop-shadow-[0_0_12px_rgba(253,187,17,0.35)]">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 my-3">
+                          <span className="text-4xl sm:text-5xl font-bold tracking-tight text-[#fdbb11] font-primary leading-none whitespace-nowrap drop-shadow-[0_0_12px_rgba(253,187,17,0.35)]">
                             {items[activeStep].metric}
                           </span>
                           {items[activeStep].metricLabel && (

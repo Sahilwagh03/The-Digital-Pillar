@@ -31,6 +31,7 @@ export function BrandsWeMoved() {
                     height={64}
                     sizes="(max-width: 640px) 120px, 160px"
                     loading="lazy"
+                    style={{ width: "auto", height: "auto" }}
                     className="max-h-16 sm:max-h-20 md:max-h-24 w-auto h-auto object-contain select-none brightness-0 invert opacity-60 hover:opacity-100 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(253,187,17,0.35)] transition-all duration-300"
                   />
                 </div>
@@ -53,6 +54,7 @@ export function BrandsWeMoved() {
                     height={64}
                     sizes="(max-width: 640px) 120px, 160px"
                     loading="lazy"
+                    style={{ width: "auto", height: "auto" }}
                     className="max-h-16 sm:max-h-20 md:max-h-24 w-auto h-auto object-contain select-none brightness-0 invert opacity-60 hover:opacity-100 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(253,187,17,0.35)] transition-all duration-300"
                   />
                 </div>

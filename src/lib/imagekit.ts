@@ -107,6 +107,18 @@ export function buildImageKitUrl(
 }
 
 /**
+ * Forces direct delivery of an ImageKit-hosted video (`?tr=orig-true`) so
+ * already-compressed MP4 assets stream without consuming ImageKit's video
+ * transformation quota.
+ */
+export function withImageKitOriginalVideo(url: string): string {
+  if (!url || !url.includes("ik.imagekit.io")) return url;
+  if (/[?&]tr=/.test(url)) return url;
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}tr=orig-true`;
+}
+
+/**
  * Extracts or constructs an ImageKit video thumbnail URL.
  * ImageKit can automatically extract a frame from hosted MP4 videos:
  * e.g., https://ik.imagekit.io/your_id/videos/my-reel.mp4/ik-thumbnail.jpg?tr=so-1
