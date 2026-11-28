@@ -145,11 +145,11 @@ export function ServiceFaq({ faq }: ServiceFaqProps) {
 
             <div className="flex justify-end pt-8 sm:pt-12 lg:pt-14">
               <Link
-                href={ctaHref}
-                className="group inline-flex items-center gap-1.5 pb-1 border-b border-[#fdbb11] text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#fdbb11] hover:text-[#e5a70b] hover:border-[#e5a70b] transition-colors"
+                href={ctaHref || "#service-booking-form"}
+                className="group inline-flex items-center gap-2 rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm px-6 py-3 shadow-[0_0_24px_rgba(253,187,17,0.3)] hover:bg-[#e5a70b] active:scale-95 transition-all duration-300"
               >
                 <span>{ctaText}</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

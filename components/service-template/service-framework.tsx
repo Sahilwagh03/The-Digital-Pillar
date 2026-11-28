@@ -49,8 +49,8 @@ export function ServiceFramework({
       : framework.description ||
       "Our systematic methodology engineers category authority from initial insight to omnipresent market execution. Together with our clients, we build enduring competitive advantage and achieve compounding online growth.";
 
-  const activeCtaText = ctaText || "EXPLORE OUR PROCESS";
-  const activeCtaHref = ctaHref || "/contact";
+  const activeCtaText = ctaText || framework.ctaText || "Book my free call";
+  const activeCtaHref = ctaHref || framework.ctaHref || "#service-booking-form";
 
   // Headline line splitting: supports explicit \n or calculates midpoint
   let headlineLine1 = activeHeadline;

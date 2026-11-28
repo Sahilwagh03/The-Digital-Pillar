@@ -18,6 +18,10 @@ import {
   Users,
   Globe,
   Bot,
+  MapPin,
+  Scissors,
+  Palette,
+  UserCheck,
 } from "lucide-react";
 import { Container } from "../ui/container";
 import Logo from "../ui/logo";
@@ -42,6 +46,10 @@ const SERVICE_ICONS: Record<ServiceNavItem["iconName"], React.ElementType> = {
   Users,
   Globe,
   Bot,
+  MapPin,
+  Scissors,
+  Palette,
+  UserCheck,
 };
 
 export function Navbar() {

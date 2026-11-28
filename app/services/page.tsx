@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
 import { ServiceHero } from "@/components/service-template/service-hero";
+import { ServiceProofBar } from "@/components/service-template/service-proof-bar";
 import { ServiceMarquee } from "@/components/service-template/service-marquee";
 import { ServicesList } from "@/components/services/services-list";
 import { ServiceFramework } from "@/components/service-template/service-framework";
-import { ServiceValueProposition } from "@/components/service-template/service-value-proposition";
 import { ServiceFaq } from "@/components/service-template/service-faq";
+import { ServiceCloseAndForm } from "@/components/service-template/service-close-form";
 import {
   DEFAULT_SERVICE_HERO_MEDIA,
   ServiceHeroData,
+  ServiceProofBarData,
   ServiceFrameworkData,
-  ServiceValuePropositionData,
   ServiceFaqData,
 } from "@/constants/services";
 
 export const metadata: Metadata = {
   title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
   description:
-    "Explore our full suite of services in Pune & Mumbai: Performance Marketing, Content Creation, Social Media Marketing, UGC Videos, Web Design, Meta & Google Ads, and AI Automations.",
+    "Explore all 11 growth services at The Digital Pillar: Social Media Marketing, Performance Marketing, GMB & Local SEO, UGC & AI UGC, Personal Branding, Website Development, AI Automation, Branding & Design, Content Creation, Video Editing, and Influencer Management.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
     title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
     description:
-      "Explore our core marketing and growth pillars engineered to scale ambitious brands.",
+      "Explore our 11 core growth, creative, and AI automation services built to turn attention into enquiries.",
     images: [
       {
         url: "/images/service-template/hero-discs.jpg",
@@ -36,77 +37,66 @@ export const metadata: Metadata = {
 };
 
 const SERVICES_HERO_DATA: ServiceHeroData = {
-  tag: "SERVICES // CAPABILITIES",
-  titleLine1: "Our Services",
-  titleLine2: "& Capabilities",
+  tag: "SERVICES // THE TDP GROWTH SYSTEM",
+  titleLine1: "Services built to bring",
+  titleLine2: "enquiries, not vanity.",
+  headlineHighlight: "enquiries,",
   subtitle:
-    "We architect compounding market advantage for ambitious brands through creative storytelling, algorithmic acquisition, and autonomous AI systems.",
+    "Eleven connected services — from daily social, local SEO, and shoots to paid acquisition, custom websites, and AI automation.",
   bannerImage: "/images/service-template/hero-discs.jpg",
   bannerAlt: "The Digital Pillar Services and Capabilities",
+  primaryCtaLabel: "Book my free call",
+  secondaryCtaLabel: "Explore all 11 services",
+  secondaryCtaHref: "#all-services",
   media: DEFAULT_SERVICE_HERO_MEDIA,
 };
 
+const SERVICES_PROOF_BAR_DATA: ServiceProofBarData = {
+  items: [
+    { value: "120+", label: "growing brands served" },
+    { value: "250+", label: "projects delivered" },
+    { value: "4.8/5", label: "average client rating" },
+    { value: "98%", label: "client retention rate" },
+  ],
+  postureNote:
+    "First step: Free 20-minute strategy call & audit. No pitch, no pressure • Built for Indian & global brands.",
+};
+
 const SERVICES_FRAMEWORK_DATA: ServiceFrameworkData = {
-  tag: "OUR METHODOLOGY",
-  headline: "A framework that drives excellence",
+  tag: "THE TDP GROWTH SYSTEM // HOW WE WORK",
+  headline: "How we work",
   description:
-    "Our systematic four-phase methodology engineers category authority from initial insight to omnipresent market execution. Together with our clients, we build enduring competitive advantage and achieve compounding online growth.",
+    "Every service runs on the same four-step operating spine: diagnose where growth leaks, map a clear plan, build in-house, and report on real business numbers.",
   imageSrc: "/images/service-template/framework-discs.jpg",
-  imageAlt: "Four tiered floating discs representing Discover, Define, Design, and Deliver",
+  imageAlt: "Four step TDP Growth System",
+  ctaText: "Book my free call",
+  ctaHref: "#service-booking-form",
   steps: [
     {
       number: "01",
-      title: "Discover",
+      title: "Audit",
       description:
-        "Uncovering insights and getting deep into your business, market, unit economics & customers.",
+        "We read your current feed, ad account, website, or local rankings to find what is leaking leads.",
     },
     {
       number: "02",
-      title: "Define",
+      title: "Plan",
       description:
-        "Crafting a unique brand strategy and conversion architecture that sets you apart from category competitors.",
+        "Clear deliverables, hooks, timeline, and scope approved up front before execution begins.",
     },
     {
       number: "03",
-      title: "Design",
+      title: "Produce & Build",
       description:
-        "Bringing your vision to life through cinema-grade creative production, modern UI/UX, and high-CTR ad assets.",
+        "In-house shoots, edits, ad builds, web engineering, and automations shipped fast.",
     },
     {
       number: "04",
-      title: "Deliver",
+      title: "Grow & Report",
       description:
-        "Executing the omni-channel acquisition and social strategy across all touchpoints with precision and scale.",
+        "Reviewed on cost per result, enquiries, and revenue — never vanity metrics.",
     },
   ],
-};
-
-const SERVICES_VALUE_PROP_DATA: ServiceValuePropositionData = {
-  headline:
-    "We partner with ambitious brands to build visibility, increase demand, and accelerate long-term growth.",
-  card1: {
-    title: "designing meaningful experiences & content",
-    description:
-      "Crafting high-retention narratives that position your executive voice and brand with undeniable distinction.",
-  },
-  card2: {
-    title: "Direction and Strategy",
-    description:
-      "Architecting defensible points of view and algorithmic acquisition systems tailored to your market.",
-    imageSrc: "/images/service-template/card-glass.jpg",
-    imageAlt: "Organic sculpted glass artwork",
-  },
-  card3: {
-    metric: "+65%",
-    metricLabel: "Growth Rate",
-    title: "Growth Delivered",
-    avatars: [
-      "/avatars/avatar-1.jpg",
-      "/avatars/avatar-2.jpg",
-      "/avatars/avatar-3.jpg",
-      "/avatars/avatar-4.jpg",
-    ],
-  },
 };
 
 const SERVICES_FAQ_DATA: ServiceFaqData = {
@@ -114,44 +104,44 @@ const SERVICES_FAQ_DATA: ServiceFaqData = {
   headlineLine1: "Questions,",
   headlineLine2: "Answered.",
   description:
-    "Need more clarity? Find answers to frequently asked questions about our services and partnership structure.",
-  ctaText: "HAVE A QUESTION? CONTACT US",
-  ctaHref: "/contact",
+    "Plain answers on how our services work together, standalone sprints, timelines, and pricing.",
+  ctaText: "Book my free call",
+  ctaHref: "#service-booking-form",
   items: [
     {
       id: "faq-s-1",
       number: "01",
-      question: "Which services can be engaged as standalone sprints versus full-service retainers?",
+      question: "Can we start with one service instead of a full retainer?",
       answer:
-        "Every service can be engaged either as an intensive standalone sprint (such as a Web Design build, Content Creation shoot, or AI Automation deployment) or integrated into a comprehensive monthly growth partnership.",
+        "Yes. Every service can be started on its own — such as a website build, shoot day, video editing plan, AI automation setup, or paid ads audit — and connected later if needed.",
     },
     {
       id: "faq-s-2",
       number: "02",
-      question: "Who is best suited to work with The Digital Pillar?",
+      question: "How do we know which service to pick first?",
       answer:
-        "We partner with ambitious founders, established hospitality groups, premium lifestyle and fashion brands, luxury real estate developers, and high-growth ventures seeking to command category authority.",
+        "Book a free 20-minute call below. We look at your business stage and tell you honestly which single lever will move enquiries fastest.",
     },
     {
       id: "faq-s-3",
       number: "03",
-      question: "How do your performance marketing and creative production integrate?",
+      question: "Do you shoot and edit in-house?",
       answer:
-        "Creative is the primary lever of modern ad performance. Our in-house production studio shoots directly for our media buyers, producing dozens of tested hook variants, UGC reels, and high-retention cuts that lower customer acquisition costs.",
+        "Yes. Strategy, shooting, editing, ad buying, web engineering, and automation all sit under one roof so nothing gets lost between vendors.",
     },
     {
       id: "faq-s-4",
       number: "04",
-      question: "What is your onboarding timeline and how soon do we launch?",
+      question: "How soon can we launch?",
       answer:
-        "Following our strategic alignment and discovery call, initial creative assets, campaign structures, or digital blueprints are typically delivered for review within 7 to 10 business days.",
+        "Most audits finish within days, and campaigns, automations, or shoot days kick off within 7 to 10 business days.",
     },
     {
       id: "faq-s-5",
       number: "05",
-      question: "How do we get started?",
+      question: "Do you lock clients into long-term contracts?",
       answer:
-        "Reach out via our inquiry form or schedule a discovery call with our partners. We review your goals and provide a tailored growth proposal within 48 hours.",
+        "No. We align on a clear monthly scope or fixed project milestone so you stay because the numbers work.",
     },
   ],
 };
@@ -159,28 +149,30 @@ const SERVICES_FAQ_DATA: ServiceFaqData = {
 export default function ServicesPage() {
   return (
     <main className="min-h-screen flex flex-col bg-transparent">
-      {/* 1. Hero matching other pages with the 3 cinematic showcase video cards */}
       <ServiceHero hero={SERVICES_HERO_DATA} />
-
-      {/* 2. Signature animated marquee */}
+      <ServiceProofBar proofBar={SERVICES_PROOF_BAR_DATA} />
       <ServiceMarquee marquee={{ text: "OUR SERVICES & CAPABILITIES", repeat: 6 }} />
-
-      {/* 3. The 9 Core Services Focus List (Interactive, Editorial) */}
       <ServicesList />
-
-      {/* 4. Signature Architectural 4-Step Framework */}
       <ServiceFramework
         id="methodology"
         framework={SERVICES_FRAMEWORK_DATA}
-        ctaText="EXPLORE OUR PROCESS"
-        ctaHref="/contact"
+        ctaText="Book my free call"
+        ctaHref="#service-booking-form"
       />
-
-      {/* 5. Signature 3-Card Value Proposition */}
-      <ServiceValueProposition valueProposition={SERVICES_VALUE_PROP_DATA} />
-
-      {/* 6. Frequently Asked Questions */}
       <ServiceFaq faq={SERVICES_FAQ_DATA} />
+      <ServiceCloseAndForm
+        serviceName="Growth Strategy Call"
+        serviceSlug="services"
+        close={{
+          eyebrow: "FREE 20-MINUTE CALL",
+          headline: "Not sure where to start?",
+          subline:
+            "Tell us your goal in one line. No pitch, no pressure. We reply within one working day.",
+          ctaLabel: "Book my free call",
+          whatsappPrefill:
+            "Hi The Digital Pillar, I'd like to discuss the right service for my business.",
+        }}
+      />
     </main>
   );
 }

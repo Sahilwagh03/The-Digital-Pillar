@@ -52,7 +52,7 @@ export function FeaturedWorkLaptopScroll({
           scrollTrigger: {
             trigger: pinnedStage,
             pin: true,
-            start: "top 90px",
+            start: "top top",
             end: `+=${scrollDistance}`,
             scrub: 0.7,
             invalidateOnRefresh: true,
@@ -154,7 +154,7 @@ export function FeaturedWorkLaptopScroll({
     <section
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative w-full bg-transparent text-white pt-8 sm:pt-12 lg:pt-20 pb-10 sm:pb-14 lg:pb-20 overflow-hidden border-t border-white/[0.06]"
+      className="relative w-full bg-transparent text-white pt-8 sm:pt-12 lg:pt-20 pb-10 sm:pb-14 lg:pb-20 overflow-x-clip border-t border-white/[0.06]"
     >
       {/* Header without extra pills - ample margin so it never touches the pinned stage */}
       <Container size="lg" className="relative z-10 pb-4 sm:pb-6 lg:pb-8 border-b border-white/[0.06] mb-4 sm:mb-6 lg:mb-10">
@@ -177,7 +177,7 @@ export function FeaturedWorkLaptopScroll({
       {/* Pinned Stage: Perfectly Proportioned Centered Laptop */}
       <div ref={pinnedStageRef} className="w-full relative z-10">
         <Container size="full" className="max-w-[1360px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-center lg:h-[calc(100vh-140px)] py-2 lg:py-0">
+          <div className="flex flex-col items-center justify-center lg:h-screen lg:pt-20 lg:pb-6 py-2">
             {/* Centered Laptop Mockup - Scaled generously for full website visibility */}
             <div
               onTouchStart={handleTouchStart}

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Play, Pause, Volume2, VolumeX, RotateCcw, AlertCircle, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MediaVideoItem } from "@/src/config/media/videos";
-import { buildImageKitUrl } from "@/src/lib/imagekit";
+import { buildImageKitUrl, withImageKitOriginalVideo } from "@/src/lib/imagekit";
 
 export interface VideoPlayerProps {
   /** Video item from the central media registry */
@@ -83,7 +83,8 @@ export function VideoPlayer({
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // Derived sources (avoids unnecessary useEffect setState in React 19)
-  const currentVideoSrc = fallbackActive && fallbackVideoSrc ? fallbackVideoSrc : primaryVideoSrc;
+  const rawVideoSrc = fallbackActive && fallbackVideoSrc ? fallbackVideoSrc : primaryVideoSrc;
+  const currentVideoSrc = withImageKitOriginalVideo(rawVideoSrc);
   const currentThumbSrc =
     fallbackActive && fallbackThumbSrc
       ? fallbackThumbSrc

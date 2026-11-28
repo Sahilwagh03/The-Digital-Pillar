@@ -15,19 +15,22 @@ export function ServiceFeaturedWork({
 }: ServiceFeaturedWorkProps) {
   const layout = featuredWork.layout || "bento";
 
-  if (layout === "laptop-scroll") {
-    return <FeaturedWorkLaptopScroll featuredWork={featuredWork} />;
-  }
+  const content =
+    layout === "laptop-scroll" ? (
+      <FeaturedWorkLaptopScroll featuredWork={featuredWork} />
+    ) : layout === "phone-scroll" ? (
+      <FeaturedWorkPhoneScroll featuredWork={featuredWork} />
+    ) : layout === "cards-inline" ? (
+      <FeaturedWorkCardsInline featuredWork={featuredWork} />
+    ) : (
+      <FeaturedWorkBento featuredWork={featuredWork} />
+    );
 
-  if (layout === "phone-scroll") {
-    return <FeaturedWorkPhoneScroll featuredWork={featuredWork} />;
-  }
-
-  if (layout === "cards-inline") {
-    return <FeaturedWorkCardsInline featuredWork={featuredWork} />;
-  }
-
-  return <FeaturedWorkBento featuredWork={featuredWork} />;
+  return (
+    <div id="featured-work" className="w-full">
+      {content}
+    </div>
+  );
 }
 
 export {

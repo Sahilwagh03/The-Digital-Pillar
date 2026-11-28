@@ -74,7 +74,11 @@ export interface ServiceNavItem {
     | "Share2"
     | "Users"
     | "Globe"
-    | "Bot";
+    | "Bot"
+    | "MapPin"
+    | "Scissors"
+    | "Palette"
+    | "UserCheck";
 }
 
 export interface ServiceCategoryGroup {
@@ -88,71 +92,89 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
     items: [
       {
         title: "Performance Marketing",
-        description: "Data-driven acquisition & scalable ROI engines",
+        description: "Full-funnel paid acquisition built for lower CPA & ROAS",
         href: "/services/performance-marketing",
         iconName: "TrendingUp",
       },
       {
+        title: "GMB & Local SEO",
+        description: "Rank in the top 3 local map & search spots",
+        href: "/services/local-seo",
+        iconName: "MapPin",
+      },
+      {
         title: "Meta & Google Ads",
-        description: "Hyper-targeted paid social & search campaigns",
+        description: "Search intent capture & paid social scale",
         href: "/services/meta-google-ads",
         iconName: "Target",
       },
     ],
   },
   {
-    category: "Content & Creative",
+    category: "Content & Video",
     items: [
       {
         title: "Content Creation",
-        description: "Cinema-grade video production & storytelling",
+        description: "A month of photo & video content shot in a day",
         href: "/services/content-creation",
         iconName: "Film",
       },
       {
-        title: "UGC Videos / AI UGC",
-        description: "High-converting creator & AI video assets",
-        href: "/services/ugc",
-        iconName: "Sparkles",
+        title: "Video Editing",
+        description: "Scroll-stopping cuts for reels, ads & long form",
+        href: "/services/video-editing",
+        iconName: "Scissors",
       },
       {
-        title: "Content Strategy",
-        description: "Category authority roadmaps & blueprints",
-        href: "/services/content-strategy",
-        iconName: "Compass",
+        title: "UGC & AI UGC",
+        description: "Creator-style content that sells at speed",
+        href: "/services/ugc",
+        iconName: "Sparkles",
       },
     ],
   },
   {
-    category: "Social & Talent",
+    category: "Social, Brand & Creators",
     items: [
       {
         title: "Social Media Marketing",
-        description: "Viral distribution & community building",
-        href: "/services/social-media",
+        description: "Daily presence engine that grows the brand",
+        href: "/services/social-media-marketing",
         iconName: "Share2",
       },
       {
-        title: "Creator Management",
-        description: "Strategic creator partnerships & campaigns",
-        href: "/services/creator-management",
+        title: "Personal Branding",
+        description: "Authority on LinkedIn & IG in your voice",
+        href: "/services/personal-branding",
+        iconName: "UserCheck",
+      },
+      {
+        title: "Influencer Management",
+        description: "Vetted creators run end-to-end with clear ROI",
+        href: "/services/influencer-management",
         iconName: "Users",
       },
     ],
   },
   {
-    category: "Web & AI Systems",
+    category: "Brand, Web & AI Systems",
     items: [
       {
-        title: "Web Design & Development",
-        description: "Bespoke digital architecture & storefronts",
-        href: "/services/web-design",
+        title: "Branding & Design",
+        description: "Logos, identity & full brand systems built to last",
+        href: "/services/branding-design",
+        iconName: "Palette",
+      },
+      {
+        title: "Website Development",
+        description: "Fast, modern sites built to convert enquiries",
+        href: "/services/website-development",
         iconName: "Globe",
       },
       {
-        title: "AI Automations",
-        description: "Autonomous lead routing & smart workflows",
-        href: "/services/ai-automations",
+        title: "AI Automation",
+        description: "Instant lead response & automated workflows",
+        href: "/services/ai-automation",
         iconName: "Bot",
       },
     ],

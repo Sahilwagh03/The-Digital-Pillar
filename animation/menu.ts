@@ -118,7 +118,7 @@ export function useMenuAnimation({ isOpen, onClose }: UseMenuAnimationProps) {
       )
       // Large typography emerges upwards through overflow mask in sync with panel
       .fromTo(
-        linksRef.current,
+        linksRef.current.filter(Boolean),
         { yPercent: 105, autoAlpha: 0 },
         {
           yPercent: 0,
@@ -129,9 +129,19 @@ export function useMenuAnimation({ isOpen, onClose }: UseMenuAnimationProps) {
         },
         "<0.04"
       )
-      // Index numbers slide and fade up in lockstep with the links
+      // Footer reveals at bottom
       .fromTo(
-        indexesRef.current,
+        footerRef.current,
+        { yPercent: 25, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: open.footerDuration, ease: MENU_EASE },
+        "<0.1"
+      );
+
+    // Index numbers slide and fade up in lockstep with the links (guard: only if refs are populated)
+    const validIndexes = indexesRef.current.filter(Boolean);
+    if (validIndexes.length > 0) {
+      tl.fromTo(
+        validIndexes,
         { yPercent: 100, opacity: 0 },
         {
           yPercent: 0,
@@ -141,14 +151,8 @@ export function useMenuAnimation({ isOpen, onClose }: UseMenuAnimationProps) {
           ease: MENU_EASE,
         },
         "<"
-      )
-      // Footer reveals at bottom
-      .fromTo(
-        footerRef.current,
-        { yPercent: 25, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: open.footerDuration, ease: MENU_EASE },
-        "<0.1"
       );
+    }
   }, []);
 
   // Close Animation: Menu panel sweeps UP off the top of the screen
