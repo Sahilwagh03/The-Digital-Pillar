@@ -26,6 +26,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceFaq } from "./service-faq";
+import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
 import { cn } from "@/lib/utils";
@@ -492,19 +493,25 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <Link
-                    href="#service-booking-form"
+                    href="/contact"
                     className="inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-7 py-3.5 text-sm font-semibold text-[#07080d] shadow-[0_0_28px_rgba(253,187,17,0.25)] transition-all hover:bg-[#fec93d] hover:-translate-y-0.5"
                   >
                     {data.hero.primaryCtaLabel || "Get Your Free Authority Plan"}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link
+                  <a
                     href="#sample-authority-plan"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-white/80 underline-offset-4 hover:text-[#fdbb11] hover:underline transition-colors px-2 py-2"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById("sample-authority-plan")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-white/80 underline-offset-4 hover:text-[#fdbb11] hover:underline transition-colors px-2 py-2 cursor-pointer"
                   >
                     <FileText className="h-4 w-4 text-[#fdbb11]" />
                     See a sample Authority Plan
-                  </Link>
+                  </a>
                 </div>
               </div>
 
@@ -653,6 +660,9 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
         </Container>
       </section>
 
+      {/* 3b. Mobile View Scroll Showcase with Personal Branding Videos */}
+      <ServiceFeaturedWork featuredWork={data.featuredWork} />
+
       {/* 4. What a Personal Branding Agency Does + At-a-Glance Specification Table */}
       <section className="py-16 sm:py-20">
         <Container>
@@ -673,7 +683,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
 
               <div className="mt-7">
                 <Link
-                  href="#service-booking-form"
+                  href="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-6 py-3 text-sm font-semibold text-[#07080d] transition-all hover:bg-[#fec93d]"
                 >
                   Get Your Free Authority Plan
@@ -686,7 +696,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
               <div className="border-y border-white/15">
                 <div className="flex items-center justify-between border-b border-white/15 py-3.5">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fdbb11]">
-                    AT A GLANCE // PERSONAL BRANDING
+                    AT A GLANCE
                   </span>
                   <span className="text-xs text-white/50">Done-For-You Engine</span>
                 </div>
@@ -798,7 +808,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                   </p>
                 </div>
                 <Link
-                  href="#service-booking-form"
+                  href="/contact"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#fdbb11] transition-colors"
                 >
                   Include {activePlatform.name} in my Free Plan <ArrowRight className="h-4 w-4" />
@@ -825,7 +835,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
               </p>
             </div>
             <Link
-              href="#service-booking-form"
+              href="/contact"
               className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fdbb11] px-6 py-3 text-sm font-semibold text-[#07080d] transition-all hover:bg-[#fec93d]"
             >
               Get Your Free Authority Plan <ArrowRight className="h-4 w-4" />
@@ -959,7 +969,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
               </p>
               <div className="mt-6">
                 <Link
-                  href="#service-booking-form"
+                  href="/contact"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#fdbb11] hover:underline"
                 >
                   Get Your Free Authority Plan <ArrowRight className="h-4 w-4" />
@@ -1130,7 +1140,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                 </div>
                 <div className="mt-6 pt-5 border-t border-white/10">
                   <Link
-                    href="#service-booking-form"
+                    href="/contact"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#fdbb11] px-6 py-3 text-sm font-semibold text-[#07080d] transition-all hover:bg-[#fec93d]"
                   >
                     Get Your Free Authority Plan <ArrowRight className="h-4 w-4" />
