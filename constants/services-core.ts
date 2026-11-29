@@ -3758,15 +3758,15 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
     "The right creators, run like a campaign. Vetted creator roster, end-to-end execution, ad reuse rights, and clear ROI reporting.",
   hero: {
     tag: "INFLUENCER MANAGEMENT",
-    titleLine1: "The right creators,",
-    titleLine2: "run like a campaign.",
-    headlineHighlight: "run like a campaign.",
+    titleLine1: "Accelerate your",
+    titleLine2: "influencer marketing machine.",
+    headlineHighlight: "influencer marketing machine.",
     subtitle:
-      "We find the creators your audience trusts, run the whole campaign, and report what it actually returned, so influencer marketing becomes a channel, not a gamble.",
+      "Making creator partnerships fast, transparent, and profitable—built around CAC, CPA, and ROAS instead of vanity reach.",
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "Influencer management and vetted creator roster",
-    primaryCtaLabel: "Book a free campaign plan",
-    secondaryCtaLabel: "See our campaigns",
+    primaryCtaLabel: "Talk to an Expert",
+    secondaryCtaLabel: "See Case Studies",
     media: [
       {
         id: "inf-hero-left",
@@ -3796,12 +3796,12 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
   proofBar: {
     items: [
       { value: "250+", label: "vetted creators in our roster" },
-      { value: "120+", label: "brands served" },
-      { value: "10M+", label: "combined reach delivered" },
-      { value: "98%", label: "client retention rate" },
+      { value: "120+", label: "brands & D2C launches scaled" },
+      { value: "10M+", label: "tracked organic & paid views" },
+      { value: "3.8x", label: "avg. blended ROAS on whitelisted winners" },
     ],
     postureNote:
-      "First step: Free campaign & creator shortlist plan • Paid ad reuse rights negotiated upfront.",
+      "Strategy, Logistics & Performance under one roof • Full ad reuse rights negotiated upfront.",
   },
   marquee: {
     text: "INFLUENCER MANAGEMENT & ROSTER",
@@ -4020,51 +4020,52 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
     headlineLine2: "Answered.",
     description:
       "Plain answers on our creator roster, vetting, contracts, ad reuse rights, and ROI.",
-    ctaText: "Book a free campaign plan",
+    ctaText: "Talk to an Expert",
     ctaHref: "#service-booking-form",
     items: [
       {
         id: "faq-inf-1",
         number: "01",
-        question: "Do you have your own creators?",
+        question: "Do you have your own vetted creator roster?",
         answer:
-          "Yes, we have a vetted roster and can also source for a specific brief.",
+          "Yes. We maintain a vetted roster of 250+ creators across beauty, fashion, tech, finance, and hospitality, and we also custom-source niche creators for specific briefs.",
       },
       {
         id: "faq-inf-2",
         number: "02",
-        question: "How do you pick creators?",
+        question: "How do you vet creators beyond follower count?",
         answer:
-          "By real engagement and audience fit, not follower count alone.",
+          "We audit audience demographics, comment authenticity, average view consistency, and past conversion fit—filtering out inflated or low-intent accounts before shortlisting.",
       },
       {
         id: "faq-inf-3",
         number: "03",
-        question: "Do you handle payments and contracts?",
+        question: "Do you handle outreach, contracts, briefs, and payouts?",
         answer:
-          "Yes, we manage negotiation, briefs, and approvals end to end.",
+          "Yes. Our Logistics pillar owns the entire workflow from outreach and rate negotiation to creative briefs, draft approvals, posting schedules, and creator payouts.",
       },
       {
         id: "faq-inf-4",
         number: "04",
-        question: "Can we use the content in our ads?",
-        answer: "Yes, we secure reuse rights as part of the campaign.",
+        question: "Can we run winning creator videos in our paid ads?",
+        answer:
+          "Yes. We negotiate paid whitelisting, Spark Ads, and ad reuse rights upfront so your top-performing creator videos can be amplified for ROAS.",
       },
       {
         id: "faq-inf-5",
         number: "05",
-        question: "How do you measure success?",
+        question: "How do you measure campaign success?",
         answer:
-          "Against the goal we set, reach, engagement, or sales, reported clearly.",
+          "We report against your actual business goal—tracking CPM, engagement, UTM clicks, CAC, CPA, and ROAS—so you know exactly which creators to scale.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE CAMPAIGN PLAN",
-    headline: "Ready to run influencer marketing like a channel?",
+    eyebrow: "START YOUR CAMPAIGN",
+    headline: "Ready to turn creator partnerships into a profit channel?",
     subline:
-      "Get a free campaign plan and vetted creator direction for your brief. We reply within one working day.",
-    ctaLabel: "Book a free campaign plan",
-    whatsappPrefill: "Hi The Digital Pillar, I'd like a free influencer campaign plan.",
+      "Tell us who you are and your target budget. We will reply within one working day with a tailored creator & campaign plan.",
+    ctaLabel: "Talk to an Expert",
+    whatsappPrefill: "Hi The Digital Pillar, I'd like to talk to an expert about an influencer campaign.",
   },
 };
