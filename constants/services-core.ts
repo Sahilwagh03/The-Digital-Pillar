@@ -1642,8 +1642,8 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
       "We build your authority on LinkedIn and Instagram with content in your voice, so the right clients, partners, and opportunities come to you.",
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "Personal branding and founder authority",
-    primaryCtaLabel: "Book a free positioning call",
-    secondaryCtaLabel: "See the profiles we have built",
+    primaryCtaLabel: "Get Your Free Authority Plan",
+    secondaryCtaLabel: "See a sample Authority Plan",
     media: [
       {
         id: "pb-hero-left",
@@ -1905,51 +1905,60 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
     headlineLine2: "Answered.",
     description:
       "Clear answers on your time commitment, voice accuracy, platforms, and inbound timeline.",
-    ctaText: "Book a free positioning call",
+    ctaText: "Get Your Free Authority Plan",
     ctaHref: "#service-booking-form",
     items: [
       {
         id: "faq-pb-1",
         number: "01",
-        question: "How much of my time does this take?",
+        question: "How much does personal branding cost?",
         answer:
-          "A short onboarding, then minutes a week to approve content. We do the rest.",
+          "Across India, done-for-you founder branding typically ranges from ₹45,000 to ₹1,20,000/month depending on whether you run LinkedIn-only ghostwriting or full multi-platform video shoots across Instagram, LinkedIn, and YouTube. We scope your exact retainer after building your Free Authority Plan.",
       },
       {
         id: "faq-pb-2",
         number: "02",
-        question: "Will it actually sound like me?",
+        question: "How much of my time does this take?",
         answer:
-          "Yes. We capture your voice first and you approve everything before it goes live.",
+          "A short 30-minute voice-capture interview every two weeks, plus minutes a week to approve content. We do the scripting, filming, editing, and publishing.",
       },
       {
         id: "faq-pb-3",
         number: "03",
-        question: "Which platforms?",
-        answer: "Mainly LinkedIn and Instagram. We focus where your audience is.",
+        question: "Will it actually sound like me?",
+        answer:
+          "Yes. We capture your real voice, phrasing, and stories first—and you approve every post and reel before it goes live.",
       },
       {
         id: "faq-pb-4",
         number: "04",
-        question: "Do you reply to comments and DMs?",
-        answer: "We can manage engagement as part of the plan.",
+        question: "Which platforms do you cover?",
+        answer:
+          "Primarily LinkedIn, Instagram Reels, and YouTube Shorts, with optional X/Threads and founder newsletters. We focus where your buyers actually make decisions.",
       },
       {
         id: "faq-pb-5",
         number: "05",
+        question: "Do you reply to comments and DMs?",
+        answer:
+          "Yes. We can manage comment engagement and set up DM/lead-magnet workflows so profile visitors convert into booked calls.",
+      },
+      {
+        id: "faq-pb-6",
+        number: "06",
         question: "When do enquiries start?",
         answer:
-          "Authority builds over months. Many clients see inbound pick up within the first quarter.",
+          "Profile conversion lifts in weeks 2–4 once your bio and pinned proof are rebuilt. Compounding inbound enquiries typically accelerate within the first 45–90 days.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE 20-MINUTE POSITIONING CALL",
-    headline: "Ready to be the name they come to?",
+    eyebrow: "FREE 30-DAY AUTHORITY PLAN",
+    headline: "Get Your Free Authority Plan before you commit.",
     subline:
-      "Free 20-minute positioning call. No pitch, no pressure. We reply within one working day.",
-    ctaLabel: "Book a free positioning call",
-    whatsappPrefill: "Hi The Digital Pillar, I'd like to book a free positioning call.",
+      "We audit your profile, map your positioning angle, and share custom hook & content mock-ups. A senior strategist replies within one working day.",
+    ctaLabel: "Get Your Free Authority Plan",
+    whatsappPrefill: "Hi The Digital Pillar, I'd like to get my Free Personal Branding Authority Plan.",
   },
 };
 

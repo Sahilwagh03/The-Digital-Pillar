@@ -18,6 +18,7 @@ import { ServiceValueProposition } from "./service-value-proposition";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ContentStrategyView } from "./content-strategy-view";
+import { PersonalBrandingView } from "./personal-branding-view";
 
 interface ServicePageViewProps {
   data: ServiceData;
@@ -26,6 +27,9 @@ interface ServicePageViewProps {
 export function ServicePageView({ data }: ServicePageViewProps) {
   if (data.slug === "content-creation") {
     return <ContentStrategyView data={data} />;
+  }
+  if (data.slug === "personal-branding") {
+    return <PersonalBrandingView data={data} />;
   }
 
   const hasUpgradedSpine = Boolean(
