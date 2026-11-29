@@ -21,6 +21,7 @@ import { ContentStrategyView } from "./content-strategy-view";
 import { PersonalBrandingView } from "./personal-branding-view";
 import { UgcAiUgcView } from "./ugc-ai-ugc-view";
 import { VideoEditingView } from "./video-editing-view";
+import { InfluencerManagementView } from "./influencer-management-view";
 
 interface ServicePageViewProps {
   data: ServiceData;
@@ -38,6 +39,13 @@ export function ServicePageView({ data }: ServicePageViewProps) {
   }
   if (data.slug === "video-editing") {
     return <VideoEditingView data={data} />;
+  }
+  if (
+    data.slug === "influencer-management" ||
+    data.slug === "influencer-marketing" ||
+    data.slug === "creator-management"
+  ) {
+    return <InfluencerManagementView data={data} />;
   }
 
   const hasUpgradedSpine = Boolean(
