@@ -19,6 +19,8 @@ import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ContentStrategyView } from "./content-strategy-view";
 import { PersonalBrandingView } from "./personal-branding-view";
+import { UgcAiUgcView } from "./ugc-ai-ugc-view";
+import { VideoEditingView } from "./video-editing-view";
 
 interface ServicePageViewProps {
   data: ServiceData;
@@ -30,6 +32,12 @@ export function ServicePageView({ data }: ServicePageViewProps) {
   }
   if (data.slug === "personal-branding") {
     return <PersonalBrandingView data={data} />;
+  }
+  if (data.slug === "ugc") {
+    return <UgcAiUgcView data={data} />;
+  }
+  if (data.slug === "video-editing") {
+    return <VideoEditingView data={data} />;
   }
 
   const hasUpgradedSpine = Boolean(
