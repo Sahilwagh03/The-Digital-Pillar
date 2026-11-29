@@ -39,7 +39,7 @@ export interface ServiceHeroData {
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
   media?: ServiceHeroMediaItem[];
-  layout?: "default" | "stacked-right";
+  layout?: "default" | "stacked-right" | "centered-statement" | "phone-right";
 }
 
 export interface ServiceProofBarItem {
@@ -272,6 +272,68 @@ export interface ServiceProcessData {
   ctaHref?: string;
 }
 
+export interface ServicePricingTier {
+  name: string;
+  badge?: string;
+  price: string;
+  billingCycle?: string;
+  description: string;
+  cadenceHighlight?: string;
+  features: string[];
+  ctaLabel?: string;
+  highlighted?: boolean;
+}
+
+export interface ServicePricingData {
+  eyebrow?: string;
+  headline: string;
+  subtitle?: string;
+  startingAtNote?: string;
+  tiers: ServicePricingTier[];
+}
+
+export interface ServiceComparisonRow {
+  feature: string;
+  us: string;
+  inHouse: string;
+  typicalAgency: string;
+}
+
+export interface ServiceComparisonData {
+  eyebrow?: string;
+  headline: string;
+  subtitle?: string;
+  usLabel?: string;
+  inHouseLabel?: string;
+  typicalAgencyLabel?: string;
+  rows: ServiceComparisonRow[];
+  ctaLabel?: string;
+}
+
+export interface ServiceResultBentoItem {
+  client: string;
+  direction: "higher" | "lower";
+  tags: string[];
+  metric: string;
+  metricLabel: string;
+  beforePercent: number;
+  afterPercent: number;
+  multiplier?: string;
+  subStat: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+export interface ServiceResultsBentoData {
+  eyebrow?: string;
+  headline: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  featured: ServiceResultBentoItem;
+  items: ServiceResultBentoItem[];
+}
+
 export interface ServiceData {
   slug: string;
   name: string;
@@ -282,14 +344,21 @@ export interface ServiceData {
   marquee: ServiceMarqueeData;
   subServices?: ServiceSubServicesData;
   whatYouGet?: ServiceWhatYouGetData;
+  pricing?: ServicePricingData;
   signature?: ServiceSignatureData;
   valueProposition: ServiceValuePropositionData;
   process?: ServiceProcessData;
+  comparison?: ServiceComparisonData;
+  resultsBento?: ServiceResultsBentoData;
   framework: ServiceFrameworkData;
   clientProof?: ServiceClientProofData;
   featuredWork: ServiceFeaturedWorkData;
   faq: ServiceFaqData;
   close?: ServiceCloseData;
+  /** Optional opt-in to render ServiceSignature even when upgraded spine is active */
+  showSignature?: boolean;
+  /** Optional opt-in to render ServiceClientProof (industry tabs) below ServiceResultsBento */
+  showIndustryProofWithBento?: boolean;
 }
 
 export interface CoreServiceSummary {

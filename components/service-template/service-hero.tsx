@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { ServiceHeroData } from "@/constants/services";
 import { ServiceHeroMedia } from "./service-hero-media";
 import { ServiceHeroStackedCards } from "./service-hero-stacked-cards";
+import { ServiceHeroPhoneStories } from "./service-hero-phone-stories";
 import { cn } from "@/lib/utils";
 
 interface ServiceHeroProps {
@@ -19,8 +20,11 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
   const secondaryCtaLabel = hero.secondaryCtaLabel || "See our work";
   const secondaryCtaHref = hero.secondaryCtaHref || "#featured-work";
   const isStackedLayout = hero.layout === "stacked-right";
+  const isPhoneRightLayout = hero.layout === "phone-right";
+  const isSplitLayout = isStackedLayout || isPhoneRightLayout;
+  const isCenteredLayout = hero.layout === "centered-statement";
 
-  const renderHeadline = () => {
+  const renderHeadline = (withUnderline = false) => {
     if (hero.headlineHighlight && fullHeadline.includes(hero.headlineHighlight)) {
       const idx = fullHeadline.indexOf(hero.headlineHighlight);
       const before = fullHeadline.slice(0, idx);
@@ -29,7 +33,25 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
       return (
         <>
           {before}
-          <span className="text-[#fdbb11]">{match}</span>
+          <span className="relative inline-block text-[#fdbb11]">
+            {match}
+            {withUnderline && (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 320 18"
+                fill="none"
+                preserveAspectRatio="none"
+                className="absolute -bottom-2 left-0 w-full h-3 sm:h-4 text-[#fdbb11]"
+              >
+                <path
+                  d="M4 13C78 4 210 2 316 11"
+                  stroke="currentColor"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            )}
+          </span>
           {after}
         </>
       );
@@ -52,7 +74,11 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
         "flex flex-col items-start",
-        isStackedLayout ? "lg:col-span-5" : "flex-1 max-w-4xl"
+        isPhoneRightLayout
+          ? "lg:col-span-7"
+          : isStackedLayout
+            ? "lg:col-span-5"
+            : "flex-1 max-w-4xl"
       )}
     >
       {hero.tag && (
@@ -64,22 +90,24 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
       <h1
         className={cn(
           "font-bold text-white tracking-[-0.03em] font-primary pb-2 text-balance",
-          isStackedLayout
-            ? "text-4xl sm:text-6xl md:text-7xl lg:text-[4rem] xl:text-[4.5rem] leading-[1.08]"
-            : "text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5.25rem] leading-[1.06]"
+          isPhoneRightLayout
+            ? "text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] leading-[1.08]"
+            : isStackedLayout
+              ? "text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4.25rem] leading-[1.08]"
+              : "text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5.25rem] leading-[1.06]"
         )}
       >
         {renderHeadline()}
       </h1>
 
-      {isStackedLayout && (
-        <p className="mt-4 sm:mt-5 text-base sm:text-lg text-neutral-300 font-normal leading-relaxed font-primary max-w-xl">
+      {isSplitLayout && (
+        <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-[1.0625rem] text-neutral-300 font-normal leading-relaxed font-primary max-w-xl">
           {hero.subtitle}
         </p>
       )}
 
-      {isStackedLayout && (
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-7 sm:mt-9">
+      {isSplitLayout && (
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 sm:mt-7">
           <Link
             href="#service-booking-form"
             className="group inline-flex items-center gap-2 rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm px-6 sm:px-7 py-3.5 shadow-[0_0_24px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b] active:scale-95 transition-all duration-300"
@@ -105,28 +133,94 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
       data-nav-theme="dark"
       className={cn(
         "relative w-full bg-transparent text-white overflow-hidden",
-        isStackedLayout
-          ? "pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12 lg:pb-14"
-          : "pt-24 sm:pt-28 lg:pt-36 pb-8 sm:pb-10 lg:pb-12"
+        isCenteredLayout
+          ? "pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-10 lg:pb-12"
+          : isPhoneRightLayout
+            ? "pt-16 sm:pt-20 lg:pt-20 pb-6 sm:pb-8 lg:pb-10"
+            : isStackedLayout
+              ? "pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12 lg:pb-14"
+              : "pt-24 sm:pt-28 lg:pt-36 pb-8 sm:pb-10 lg:pb-12"
       )}
     >
-      <Container size="lg" className="relative z-10">
-        {isStackedLayout ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
-            {renderContentColumn()}
+      {isCenteredLayout && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[22rem] rounded-full bg-[#fdbb11]/[0.07] blur-[110px]"
+        />
+      )}
 
-            {/* Right Column: Stacked Fan Cards */}
+      <Container size="lg" className="relative z-10">
+        {isCenteredLayout ? (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center text-center max-w-4xl mx-auto"
+          >
+            {hero.tag && (
+              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.22em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
+                {hero.tag}
+              </span>
+            )}
+
+            <h1 className="font-bold text-white tracking-[-0.03em] font-primary text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] leading-[1.08] pb-2 text-balance">
+              {renderHeadline(true)}
+            </h1>
+
+            <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-neutral-300 font-normal leading-relaxed font-primary max-w-2xl">
+              {hero.subtitle}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-7">
+              <Link
+                href="#service-booking-form"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm px-6 sm:px-7 py-3.5 shadow-[0_0_28px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b] active:scale-95 transition-all duration-300"
+              >
+                <span>{primaryCtaLabel}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+
+              {secondaryCtaLabel && (
+                <Link
+                  href={secondaryCtaHref}
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] text-white font-semibold text-xs sm:text-sm px-5 sm:px-6 py-3.5 hover:border-[#fdbb11]/55 hover:text-[#fdbb11] active:scale-95 transition-all duration-300"
+                >
+                  <span>{secondaryCtaLabel}</span>
+                  <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                </Link>
+              )}
+            </div>
+          </motion.div>
+        ) : isSplitLayout ? (
+          <div
+            className={cn(
+              "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6",
+              isPhoneRightLayout ? "lg:items-start" : "items-center"
+            )}
+          >
+            <div className={cn(isPhoneRightLayout ? "lg:col-span-7 lg:pt-4" : "contents")}>
+              {renderContentColumn()}
+            </div>
+
+            {/* Right Column: Instagram Stories Phone or Stacked Fan Cards */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 flex justify-center lg:justify-center w-full"
+              className={cn(
+                "flex justify-center w-full",
+                isPhoneRightLayout ? "lg:col-span-5" : "lg:col-span-7"
+              )}
             >
               {hero.media && hero.media.length > 0 && (
-                <ServiceHeroStackedCards
-                  media={hero.media}
-                  title={fullHeadline}
-                />
+                isPhoneRightLayout ? (
+                  <ServiceHeroPhoneStories media={hero.media} />
+                ) : (
+                  <ServiceHeroStackedCards
+                    media={hero.media}
+                    title={fullHeadline}
+                  />
+                )
               )}
             </motion.div>
           </div>

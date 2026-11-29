@@ -1085,6 +1085,39 @@ export const videos: Record<string, MediaVideoItem> = {
     aspectRatio: "9:16",
     tags: ["drive-migrated", "products", "performance-marketing"],
   },
+  // Migrated from Google Drive: 1XHJZknE1jx8vJS0gGaZtl3l6-YXlzMJA
+  healthUgc01: {
+    id: "healthUgc01",
+    title: "Healthcare Social UGC 01",
+    category: "ai-ugc",
+    caption: "HEALTHCARE // Social UGC 01",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/social-media/videos/tdp_health_ugc_01-7272_aBaai2EjQ.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/social-media/thumbnails/tdp_health_ugc_01-thumb_LrrhLlgLY.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "healthcare", "social-media", "ugc"],
+  },
+  // Migrated from Google Drive: 1L3rAg79ZOmeT2vX_EVC7W48Ncnn8mbSQ
+  healthUgc02: {
+    id: "healthUgc02",
+    title: "Healthcare Social UGC 02",
+    category: "ai-ugc",
+    caption: "HEALTHCARE // Social UGC 02",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/social-media/videos/tdp_health_ugc_02-8431_dTleHzSG3.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/social-media/thumbnails/tdp_health_ugc_02-thumb_glP4ubX9k.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "healthcare", "social-media", "ugc"],
+  },
+  // Migrated from Google Drive: 1ItmUO_46QV5_bg62fbXy1OR2zR0NACI2
+  restUgc01: {
+    id: "restUgc01",
+    title: "Restaurant UGC Reel 01",
+    category: "restaurant",
+    caption: "RESTAURANT // Social UGC 01",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/social-media/videos/tdp_rest_ugc_01-9309_DBUu1cPwP.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/social-media/thumbnails/tdp_rest_ugc_01-thumb_MuwGQn0sd.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "restaurant", "social-media", "ugc"],
+  },
 };
 
 /** Grouped videos by industry vertical */

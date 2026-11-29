@@ -250,12 +250,12 @@ export function FeaturedWorkPhoneScroll({
               }}
               className="lg:col-span-5 flex justify-center items-center"
             >
-              <div className="relative h-[470px] sm:h-[540px] lg:h-[min(620px,78vh)] xl:h-[min(680px,80vh)] aspect-[9/18.5] rounded-[42px] sm:rounded-[46px] bg-neutral-950 p-2 sm:p-2.5 border-[4px] border-neutral-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_35px_rgba(253,187,17,0.15)] ring-1 ring-white/10 shrink-0">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-black rounded-full z-20 flex items-center justify-end pr-1.5 shadow-inner">
+              <div className="relative h-[470px] sm:h-[540px] lg:h-[min(620px,78vh)] xl:h-[min(680px,80vh)] aspect-[9/18.5] rounded-[36px] sm:rounded-[40px] bg-black p-[4px] sm:p-[5px] border-[2px] border-neutral-800 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_35px_rgba(253,187,17,0.15)] ring-1 ring-white/10 shrink-0">
+                <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-black rounded-full z-20 flex items-center justify-end pr-1.5 shadow-inner">
                   <div className="w-1.5 h-1.5 rounded-full bg-neutral-900 border border-neutral-700" />
                 </div>
 
-                <div className="w-full h-full rounded-[30px] sm:rounded-[34px] overflow-hidden relative bg-black">
+                <div className="w-full h-full rounded-[31px] sm:rounded-[35px] overflow-hidden relative bg-black">
                   <div
                     ref={phoneTrackRef}
                     className="flex flex-col w-full h-full will-change-transform"

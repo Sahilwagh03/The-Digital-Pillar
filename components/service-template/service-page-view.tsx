@@ -6,19 +6,28 @@ import { ServiceProofBar } from "./service-proof-bar";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceSubServices } from "./service-sub-services";
 import { ServiceWhatYouGet } from "./service-what-you-get";
+import { ServicePricing } from "./service-pricing";
 import { ServiceProcess } from "./service-process";
+import { ServiceComparison } from "./service-comparison";
+import { ServiceResultsBento } from "./service-results-bento";
 import { ServiceFramework } from "./service-framework";
+import { ServiceSignature } from "./service-signature";
 import { ServiceClientProof } from "./service-client-proof";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceValueProposition } from "./service-value-proposition";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
+import { ContentStrategyView } from "./content-strategy-view";
 
 interface ServicePageViewProps {
   data: ServiceData;
 }
 
 export function ServicePageView({ data }: ServicePageViewProps) {
+  if (data.slug === "content-creation") {
+    return <ContentStrategyView data={data} />;
+  }
+
   const hasUpgradedSpine = Boolean(
     data.proofBar || data.whatYouGet || data.signature || data.clientProof || data.close
   );
@@ -43,7 +52,7 @@ export function ServicePageView({ data }: ServicePageViewProps) {
       {/* 6. What You Get: 4 offer cards + price posture */}
       <ServiceWhatYouGet whatYouGet={data.whatYouGet} />
 
-      {/* 7. Our Process: WebFX reference (falls back to ServiceFramework if process not provided) */}
+      {/* 7. Our Process: WebFX / SociallyIn reference (falls back to ServiceFramework if process not provided) */}
       {data.process ? (
         <ServiceProcess
           process={data.process}
@@ -58,13 +67,36 @@ export function ServicePageView({ data }: ServicePageViewProps) {
         />
       )}
 
-      {/* 8. Proof: One hard number per case + Industry Proof */}
-      <ServiceClientProof clientProof={data.clientProof} />
+      {/* 7a. Optional Signature / Fit Qualification Block */}
+      {data.showSignature && data.signature && (
+        <ServiceSignature
+          signature={data.signature}
+          primaryCtaLabel={data.hero.primaryCtaLabel}
+        />
+      )}
+
+      {/* 7b. Comparison Table: TDP vs In-House vs Typical Agency (WebFX-inspired) */}
+      {data.comparison && <ServiceComparison comparison={data.comparison} />}
+
+      {/* 8. Proof: Bento Client Results and/or Industry-Tabbed Client Proof */}
+      {data.resultsBento ? (
+        <>
+          <ServiceResultsBento resultsBento={data.resultsBento} />
+          {data.showIndustryProofWithBento && (
+            <ServiceClientProof clientProof={data.clientProof} />
+          )}
+        </>
+      ) : (
+        <ServiceClientProof clientProof={data.clientProof} />
+      )}
 
       {/* Legacy fallback if a service entry lacks upgraded whatYouGet */}
       {!hasUpgradedSpine && (
         <ServiceValueProposition valueProposition={data.valueProposition} />
       )}
+
+      {/* Transparent Pricing Tiers (WebFX-inspired) */}
+      {data.pricing && <ServicePricing pricing={data.pricing} />}
 
       {/* 9. FAQ: 4-6 real questions, answered */}
       <ServiceFaq faq={data.faq} />
