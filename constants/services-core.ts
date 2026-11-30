@@ -1974,12 +1974,13 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
     titleLine2: "and brings the business.",
     headlineHighlight: "brings the business.",
     subtitle:
-      "Fast, modern sites designed to turn visitors into enquiries, built for your brand and ready to grow with you.",
+      "Fast, modern sites designed to turn visitors into enquiries.",
     bannerImage:
       "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/web-design/website-work-1.webp?tr=w-1440",
     bannerAlt: "Custom high-converting websites built by The Digital Pillar",
     primaryCtaLabel: "Get a free website plan",
-    secondaryCtaLabel: "See sites we have built",
+    secondaryCtaLabel: "Instant Website Estimate",
+    secondaryCtaHref: "#website-estimator",
     media: [
       {
         id: "web-hero-left",
@@ -2255,18 +2256,25 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
       {
         id: "faq-wd-5",
         number: "05",
+        question: "How much do custom website development services cost?",
+        answer:
+          "Every project is scoped to your business goals, but most custom engagements fall between ₹1.5L and ₹6L+ depending on page count, custom functionality, and integrations. Use our Instant Website Estimate above for an immediate range.",
+      },
+      {
+        id: "faq-wd-6",
+        number: "06",
         question: "Do you maintain it after launch?",
-        answer: "Yes, we offer care plans if you want us to keep it updated.",
+        answer: "Yes, we offer ongoing care, SEO, and CRO plans if you want us to keep it updated and improving.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE WEBSITE PLAN",
-    headline: "Ready for a site that actually sells?",
+    eyebrow: "LET'S BUILD SOMETHING BETTER",
+    headline: "Ready for a Website That Works Harder?",
     subline:
-      "We map your pages and conversion flow in a free website plan before you spend anything. We reply within one working day.",
-    ctaLabel: "Get a free website plan",
-    whatsappPrefill: "Hi The Digital Pillar, I'd like a free website plan.",
+      "We map your pages and conversion flow in a free strategy session before you commit. We reply within one working day.",
+    ctaLabel: "Book A Strategy Session",
+    whatsappPrefill: "Hi The Digital Pillar, I'd like to book a website strategy session.",
   },
 };
 

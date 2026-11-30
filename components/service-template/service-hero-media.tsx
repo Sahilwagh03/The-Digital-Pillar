@@ -8,12 +8,14 @@ interface ServiceHeroMediaProps {
   media?: ServiceHeroMediaItem[];
   title?: string;
   className?: string;
+  ascendingSteps?: boolean;
 }
 
 export function ServiceHeroMedia({
   media,
   title = "Service",
   className,
+  ascendingSteps = false,
 }: ServiceHeroMediaProps) {
   const items = media && media.length > 0 ? media : DEFAULT_SERVICE_HERO_MEDIA;
 
@@ -21,13 +23,24 @@ export function ServiceHeroMedia({
     <div className={cn("grid grid-cols-3 gap-2.5 sm:gap-4 lg:gap-8 items-start", className)}>
       {items.map((item, index) => {
         const isSteppedDown = index % 2 === 0;
+        const stepClass = ascendingSteps
+          ? index === 0
+            ? "mt-3 sm:mt-6 lg:mt-28"
+            : index === 1
+              ? "mt-0 lg:mt-0"
+              : index === 2
+                ? "mt-3 sm:mt-6 lg:-mt-36"
+                : ""
+          : isSteppedDown
+            ? "mt-3 sm:mt-6 lg:mt-12"
+            : "";
 
         return (
           <div
             key={item.id || `${item.src}-${index}`}
             className={cn(
               "group service-img overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl border border-white/[0.08] bg-neutral-950 shadow-2xl transition-all duration-500 hover:border-[#fdbb11]/30",
-              isSteppedDown && "mt-3 sm:mt-6 lg:mt-12"
+              stepClass
             )}
           >
             <MediaCard
