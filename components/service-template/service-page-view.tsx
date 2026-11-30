@@ -22,6 +22,7 @@ import { PersonalBrandingView } from "./personal-branding-view";
 import { UgcAiUgcView } from "./ugc-ai-ugc-view";
 import { VideoEditingView } from "./video-editing-view";
 import { InfluencerManagementView } from "./influencer-management-view";
+import { WebsiteDevelopmentView } from "./website-development-view";
 
 interface ServicePageViewProps {
   data: ServiceData;
@@ -39,6 +40,9 @@ export function ServicePageView({ data }: ServicePageViewProps) {
   }
   if (data.slug === "video-editing") {
     return <VideoEditingView data={data} />;
+  }
+  if (data.slug === "website-development") {
+    return <WebsiteDevelopmentView data={data} />;
   }
   if (
     data.slug === "influencer-management" ||

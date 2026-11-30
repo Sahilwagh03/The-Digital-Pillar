@@ -12,9 +12,10 @@ import { cn } from "@/lib/utils";
 
 interface ServiceHeroProps {
   hero: ServiceHeroData;
+  compact?: boolean;
 }
 
-export function ServiceHero({ hero }: ServiceHeroProps) {
+export function ServiceHero({ hero, compact = false }: ServiceHeroProps) {
   const fullHeadline = `${hero.titleLine1} ${hero.titleLine2}`.trim();
   const primaryCtaLabel = hero.primaryCtaLabel || "Book a free call";
   const secondaryCtaLabel = hero.secondaryCtaLabel || "See our work";
@@ -82,7 +83,12 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
       )}
     >
       {hero.tag && (
-        <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
+        <span
+          className={cn(
+            "inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]",
+            compact ? "mb-2" : "mb-3 sm:mb-4"
+          )}
+        >
           {hero.tag}
         </span>
       )}
@@ -94,7 +100,9 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
             ? "text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] leading-[1.08]"
             : isStackedLayout
               ? "text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4.25rem] leading-[1.08]"
-              : "text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5.25rem] leading-[1.06]"
+              : compact
+                ? "text-3xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] leading-[1.06]"
+                : "text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5.25rem] leading-[1.06]"
         )}
       >
         {renderHeadline()}
@@ -139,7 +147,9 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
             ? "pt-16 sm:pt-20 lg:pt-20 pb-6 sm:pb-8 lg:pb-10"
             : isStackedLayout
               ? "pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12 lg:pb-14"
-              : "pt-24 sm:pt-28 lg:pt-36 pb-8 sm:pb-10 lg:pb-12"
+              : compact
+                ? "pt-24 sm:pt-28 lg:pt-24 pb-8 sm:pb-10 lg:pb-10"
+                : "pt-24 sm:pt-28 lg:pt-36 pb-8 sm:pb-10 lg:pb-12"
       )}
     >
       {isCenteredLayout && (
@@ -226,14 +236,26 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
           </div>
         ) : (
           <>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 pb-8 sm:pb-10 lg:pb-12">
+            <div
+              className={cn(
+                "flex flex-col",
+                compact
+                  ? "items-start gap-6 lg:gap-3 pb-8 sm:pb-10 lg:pb-6"
+                  : "lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 pb-8 sm:pb-10 lg:pb-12"
+              )}
+            >
               {renderContentColumn()}
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:max-w-md xl:max-w-lg flex flex-col items-start gap-5 pt-1 lg:pt-0"
+                className={cn(
+                  "flex flex-col items-start",
+                  compact
+                    ? "max-w-2xl gap-4"
+                    : "lg:max-w-md xl:max-w-lg gap-5 pt-1 lg:pt-0"
+                )}
               >
                 <p className="text-sm sm:text-[0.9375rem] md:text-base text-neutral-300 font-normal leading-relaxed font-primary">
                   {hero.subtitle}
@@ -262,6 +284,7 @@ export function ServiceHero({ hero }: ServiceHeroProps) {
             <ServiceHeroMedia
               media={hero.media}
               title={fullHeadline}
+              ascendingSteps={compact}
             />
           </>
         )}
