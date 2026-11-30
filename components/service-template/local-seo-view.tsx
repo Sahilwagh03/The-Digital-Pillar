@@ -243,9 +243,14 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
                 <div className="pointer-events-none hidden sm:block absolute inset-4 rounded-2xl border border-dashed border-white/15" />
 
                 {/* Top-right Map Pin accent */}
-                <div className="hidden sm:flex absolute -top-4 right-10 h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0c0e17] text-[#fdbb11]">
+                <motion.div
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+                  whileHover={{ scale: 1.12, rotate: -8 }}
+                  className="hidden sm:flex absolute -top-4 right-10 h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0c0e17] text-[#fdbb11] shadow-lg"
+                >
                   <MapPin className="w-4 h-4" />
-                </div>
+                </motion.div>
 
                 {/* Centerpiece Client / Venue Media (Primary Visual Focus) */}
                 <div className="relative z-10 mx-auto w-full sm:w-[86%]">
@@ -276,7 +281,12 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
                 </div>
 
                 {/* Floating Card 1 (Top Right): Compact Revenue Growth + Mini Area Chart */}
-                <div className="relative sm:absolute z-20 mt-4 sm:mt-0 sm:-top-5 sm:-right-1 w-full sm:w-[168px] rounded-xl bg-white text-[#07080d] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
+                  whileHover={{ y: -5, scale: 1.03 }}
+                  className="relative sm:absolute z-20 mt-4 sm:mt-0 sm:-top-5 sm:-right-1 w-full sm:w-[168px] rounded-xl bg-white text-[#07080d] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.45)] cursor-default"
+                >
                   <p className="text-[10px] font-bold text-neutral-700 mb-0.5">
                     Local Revenue
                   </p>
@@ -312,15 +322,24 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
                     <span>Month 1</span>
                     <span>Month 6</span>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Floating Card 2 (Middle Left): Compact Local Search Autocomplete */}
-                <div className="relative sm:absolute z-20 mt-3 sm:mt-0 sm:top-[30%] sm:-left-3 w-full sm:w-[180px] rounded-xl bg-white text-[#07080d] shadow-[0_16px_40px_rgba(0,0,0,0.45)] overflow-hidden">
+                <motion.div
+                  animate={{ y: [0, 5, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.35 }}
+                  whileHover={{ y: -4, scale: 1.03 }}
+                  className="relative sm:absolute z-20 mt-3 sm:mt-0 sm:top-[30%] sm:-left-3 w-full sm:w-[180px] rounded-xl bg-white text-[#07080d] shadow-[0_16px_40px_rgba(0,0,0,0.45)] overflow-hidden cursor-default"
+                >
                   <div className="flex items-center gap-1.5 border-b border-neutral-100 bg-neutral-50 px-2.5 py-2 text-[10px]">
                     <Search className="w-3 h-3 text-neutral-400 shrink-0" />
                     <span className="font-bold text-[#07080d]">best cafe</span>
                     <span className="text-neutral-500">near me</span>
-                    <span className="h-3 w-[1.5px] bg-[#fdbb11]" />
+                    <motion.span
+                      animate={{ opacity: [1, 0, 1] }}
+                      transition={{ duration: 1.05, repeat: Infinity, ease: "linear" }}
+                      className="h-3 w-[1.5px] bg-[#fdbb11]"
+                    />
                   </div>
                   <div className="divide-y divide-neutral-100 text-[10px] text-neutral-600">
                     <div className="px-2.5 py-1.5">
@@ -330,10 +349,15 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
                       <span className="font-semibold text-[#07080d]">best restaurant</span> open now
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Floating Card 3 (Bottom Left): Compact Google Reviews Lift */}
-                <div className="relative sm:absolute z-30 mt-3 sm:mt-0 sm:-bottom-6 sm:left-4 w-full sm:w-[168px] rounded-xl bg-white text-[#07080d] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
+                <motion.div
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut", delay: 0.65 }}
+                  whileHover={{ y: -5, scale: 1.03 }}
+                  className="relative sm:absolute z-30 mt-3 sm:mt-0 sm:-bottom-6 sm:left-4 w-full sm:w-[168px] rounded-xl bg-white text-[#07080d] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.5)] cursor-default"
+                >
                   <div className="flex flex-col items-center text-center">
                     <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-neutral-100 text-[10px] font-extrabold text-[#07080d] mb-0.5">
                       G
@@ -357,7 +381,7 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
                       Real customer reviews
                     </p>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </motion.div>
           </div>
@@ -371,7 +395,7 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
       <ServiceFeaturedWork featuredWork={data.featuredWork} />
 
       {/* 4. Brand Marquee */}
-      <BrandsWeMoved />
+      <BrandsWeMoved compact />
 
       {/* 5. Free Local Checker Entry Points (Whitespark Layout Pattern) */}
       <section

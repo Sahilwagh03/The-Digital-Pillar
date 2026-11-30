@@ -12,19 +12,19 @@ export function ServiceMarquee({ marquee }: ServiceMarqueeProps) {
   return (
     <section
       data-nav-theme="dark"
-      className="relative w-full bg-transparent py-4 sm:py-7 lg:py-10 overflow-hidden border-y border-white/[0.08] select-none"
+      className="relative w-full bg-transparent py-3 sm:py-4 lg:py-5 overflow-hidden border-y border-white/[0.08] select-none"
     >
-      <div className="flex w-max animate-marquee gap-6 sm:gap-10 lg:gap-16 items-center">
+      <div className="flex w-max animate-marquee gap-6 sm:gap-10 lg:gap-14 items-center">
         {items.map((_, i) => (
           <div
             key={i}
-            className="flex items-center gap-8 sm:gap-14 lg:gap-16 shrink-0"
+            className="flex items-center gap-6 sm:gap-10 lg:gap-14 shrink-0"
           >
-            <span className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold uppercase tracking-tight text-white font-primary whitespace-nowrap">
+            <span className="text-2xl sm:text-3xl md:text-4xl lg:text-[3rem] font-bold uppercase tracking-tight text-white font-primary whitespace-nowrap leading-none">
               {marquee.text}
             </span>
             <span
-              className="text-2xl sm:text-4xl lg:text-5xl text-[#fdbb11] font-light select-none drop-shadow-[0_0_8px_rgba(253,187,17,0.5)]"
+              className="text-xl sm:text-2xl lg:text-4xl text-[#fdbb11] font-light select-none drop-shadow-[0_0_8px_rgba(253,187,17,0.5)] leading-none"
               aria-hidden="true"
             >
               ×
@@ -35,13 +35,13 @@ export function ServiceMarquee({ marquee }: ServiceMarqueeProps) {
         {items.map((_, i) => (
           <div
             key={`dup-${i}`}
-            className="flex items-center gap-8 sm:gap-14 lg:gap-16 shrink-0"
+            className="flex items-center gap-6 sm:gap-10 lg:gap-14 shrink-0"
             aria-hidden="true"
           >
-            <span className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold uppercase tracking-tight text-white font-primary whitespace-nowrap">
+            <span className="text-2xl sm:text-3xl md:text-4xl lg:text-[3rem] font-bold uppercase tracking-tight text-white font-primary whitespace-nowrap leading-none">
               {marquee.text}
             </span>
-            <span className="text-2xl sm:text-4xl lg:text-5xl text-[#fdbb11] font-light select-none drop-shadow-[0_0_8px_rgba(253,187,17,0.5)]">
+            <span className="text-xl sm:text-2xl lg:text-4xl text-[#fdbb11] font-light select-none drop-shadow-[0_0_8px_rgba(253,187,17,0.5)] leading-none">
               ×
             </span>
           </div>

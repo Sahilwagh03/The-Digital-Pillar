@@ -328,7 +328,7 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
       />
 
       {/* 2. BRAND MARQUEE */}
-      <BrandsWeMoved />
+      <BrandsWeMoved compact />
 
       {/* 3. THE SHORT ANSWER + KEY FACTS CARD (2-Column Split) */}
       <section

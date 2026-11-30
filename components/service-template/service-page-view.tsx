@@ -68,6 +68,8 @@ export function ServicePageView({ data }: ServicePageViewProps) {
     return <InfluencerManagementView data={data} />;
   }
 
+  const isSocialMediaMarketing = data.slug === "social-media-marketing";
+
   const hasUpgradedSpine = Boolean(
     data.proofBar || data.whatYouGet || data.signature || data.clientProof || data.close
   );
@@ -78,13 +80,17 @@ export function ServicePageView({ data }: ServicePageViewProps) {
       <ServiceHero hero={data.hero} />
 
       {/* 2. Proof Bar: 3-4 hard numbers in gold directly under hero */}
-      <ServiceProofBar proofBar={data.proofBar} />
+      {!isSocialMediaMarketing && <ServiceProofBar proofBar={data.proofBar} />}
+
+      {isSocialMediaMarketing && data.resultsBento && (
+        <ServiceResultsBento resultsBento={data.resultsBento} />
+      )}
 
       {/* 3. Featured Work / Campaign Results: Showcases portfolio videos early */}
       <ServiceFeaturedWork featuredWork={data.featuredWork} />
 
       {/* 4. Brand Marquee: Logos of brands we've moved */}
-      <BrandsWeMoved />
+      <BrandsWeMoved compact />
 
       {/* 5. Sub-Services We Provide (For SEO): Techmagnate reference */}
       {data.subServices && <ServiceSubServices subServices={data.subServices} />}
@@ -121,7 +127,9 @@ export function ServicePageView({ data }: ServicePageViewProps) {
       {/* 8. Proof: Bento Client Results and/or Industry-Tabbed Client Proof */}
       {data.resultsBento ? (
         <>
-          <ServiceResultsBento resultsBento={data.resultsBento} />
+          {!isSocialMediaMarketing && (
+            <ServiceResultsBento resultsBento={data.resultsBento} />
+          )}
           {data.showIndustryProofWithBento && (
             <ServiceClientProof clientProof={data.clientProof} />
           )}

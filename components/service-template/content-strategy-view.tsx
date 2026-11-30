@@ -287,7 +287,7 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
       </section>
 
       {/* 2. TRUST STRIP */}
-      <BrandsWeMoved />
+      <BrandsWeMoved compact />
 
       {/* 3. WHAT IT DOES: 2-Column Editorial + Dominant Money Metric */}
       <section
