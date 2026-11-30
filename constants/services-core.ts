@@ -2285,16 +2285,17 @@ export const AI_AUTOMATION_DATA: ServiceData = {
   metaDescription:
     "Let the busywork run itself. Automations that reply to every lead in seconds, book calls while you sleep, and connect your existing tools.",
   hero: {
-    tag: "AI AUTOMATION",
-    titleLine1: "Let the busywork",
-    titleLine2: "run itself.",
-    headlineHighlight: "run itself.",
+    tag: "AI AUTOMATION & SYSTEMS",
+    titleLine1: "We systemize and automate",
+    titleLine2: "businesses for profitable scale.",
+    headlineHighlight: "for profitable scale.",
     subtitle:
-      "We set up automations that reply to every lead in seconds, book calls while you sleep, and take the repetitive work off your team, so nothing slips and nobody waits.",
+      "We audit your operations, connect your existing tools, and ship done-for-you AI automations—replying to every lead in under 15 seconds and eliminating repetitive manual work.",
     bannerImage: "/why-choose-us.jpg",
     bannerAlt: "AI automation workflows and instant lead response",
-    primaryCtaLabel: "Book a free automation audit",
-    secondaryCtaLabel: "See what we automate",
+    primaryCtaLabel: "Free Automation Audit",
+    secondaryCtaLabel: "See client results",
+    secondaryCtaHref: "#ai-case-studies",
     media: [
       {
         id: "ai-hero-left",
