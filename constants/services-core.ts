@@ -1006,7 +1006,8 @@ export const LOCAL_SEO_DATA: ServiceData = {
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "Google Business Profile and local map visibility",
     primaryCtaLabel: "Get a free local ranking check",
-    secondaryCtaLabel: "See our work",
+    secondaryCtaLabel: "See plans & pricing",
+    secondaryCtaHref: "#pricing",
     media: [
       {
         id: "local-hero-left",
@@ -1048,11 +1049,6 @@ export const LOCAL_SEO_DATA: ServiceData = {
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
     headline: "Built to win the top three map spots",
-    pricePosture: {
-      label: "FREE LOCAL RANKING CHECK",
-      detail:
-        "See exactly where you rank across your neighbourhood today before starting. Month-to-month plans with no lock-in.",
-    },
     cards: [
       {
         title: "Profile optimisation",
@@ -2854,8 +2850,8 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
     headlineLine1: "Questions,",
     headlineLine2: "Answered.",
     description:
-      "Plain answers on deliverables, timelines, brand refreshes, and collateral.",
-    ctaText: "Book a free brand consult",
+      "Plain answers on timelines, deliverables, brand refreshes, and collateral.",
+    ctaText: "Let's talk",
     ctaHref: "#service-booking-form",
     items: [
       {
@@ -2863,43 +2859,45 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
         number: "01",
         question: "Do I only get a logo?",
         answer:
-          "No. You get a full identity and a system, so everything you make stays consistent.",
+          "No. You get a full identity system — logo variations, color palette, typography hierarchy, graphic motifs, and a practical brand playbook so everything you make stays consistent.",
       },
       {
         id: "faq-b-2",
         number: "02",
-        question: "How long does branding take?",
+        question: "How long does a brand identity project take?",
         answer:
-          "Most brand projects run a few weeks. We confirm a timeline up front.",
+          "Most brand identity sprints run 4 to 8 weeks depending on scope (strategy, logo system, collateral, and brand playbook). Light refreshes take 2 to 4 weeks, and we confirm a clear timeline up front.",
       },
       {
         id: "faq-b-3",
         number: "03",
         question: "Can you refresh my existing brand instead of starting over?",
-        answer: "Yes. We do full rebrands and lighter refreshes.",
+        answer:
+          "Yes. We handle both full ground-up rebrands and targeted visual refreshes that modernize your identity without losing existing market equity.",
       },
       {
         id: "faq-b-4",
         number: "04",
-        question: "What files will I get?",
+        question: "What files and guidelines will I receive?",
         answer:
-          "Every format you need for print and digital, plus a brand guide.",
+          "Every vector and raster format needed for print and digital (SVG, EPS, PDF, PNG), font & color specs (HEX, RGB, CMYK), plus a complete Brand Playbook.",
       },
       {
         id: "faq-b-5",
         number: "05",
-        question: "Do you design packaging and collateral too?",
-        answer: "Yes, we design the pieces you use day to day.",
+        question: "Do you design packaging, signage, and social collateral too?",
+        answer:
+          "Yes. We design the daily touchpoints your customers see — packaging dielines, store graphics, pitch decks, stationery, and editable social templates.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE 20-MINUTE BRAND CONSULT",
-    headline: "Ready to look like the brand you are building?",
+    eyebrow: "BRANDING & IDENTITY STUDIO",
+    headline: "Ready to build a brand that belongs at the top?",
     subline:
-      "We review your current brand touchpoints and map your identity scope. We reply within one working day.",
-    ctaLabel: "Book a free brand consult",
-    whatsappPrefill: "Hi The Digital Pillar, I'd like to book a free brand consult.",
+      "Tell us where your brand stands today and what you're building next. We reply within one working day with a clear scope and timeline.",
+    ctaLabel: "Let's talk",
+    whatsappPrefill: "Hi The Digital Pillar, I'd like to talk about Branding & Design for my business.",
   },
 };
 

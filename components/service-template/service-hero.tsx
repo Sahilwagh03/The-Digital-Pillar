@@ -13,9 +13,10 @@ import { cn } from "@/lib/utils";
 interface ServiceHeroProps {
   hero: ServiceHeroData;
   compact?: boolean;
+  leftBottom?: React.ReactNode;
 }
 
-export function ServiceHero({ hero, compact = false }: ServiceHeroProps) {
+export function ServiceHero({ hero, compact = false, leftBottom }: ServiceHeroProps) {
   const fullHeadline = `${hero.titleLine1} ${hero.titleLine2}`.trim();
   const primaryCtaLabel = hero.primaryCtaLabel || "Book a free call";
   const secondaryCtaLabel = hero.secondaryCtaLabel || "See our work";
@@ -133,6 +134,8 @@ export function ServiceHero({ hero, compact = false }: ServiceHeroProps) {
           </Link>
         </div>
       )}
+
+      {isSplitLayout && leftBottom}
     </motion.div>
   );
 

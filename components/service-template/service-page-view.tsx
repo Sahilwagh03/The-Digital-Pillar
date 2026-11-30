@@ -24,6 +24,9 @@ import { VideoEditingView } from "./video-editing-view";
 import { InfluencerManagementView } from "./influencer-management-view";
 import { WebsiteDevelopmentView } from "./website-development-view";
 import { AiAutomationView } from "./ai-automation-view";
+import { BrandingDesignView } from "./branding-design-view";
+import { LocalSeoView } from "./local-seo-view";
+import { MetaGoogleAdsView } from "./meta-google-ads-view";
 
 interface ServicePageViewProps {
   data: ServiceData;
@@ -47,6 +50,15 @@ export function ServicePageView({ data }: ServicePageViewProps) {
   }
   if (data.slug === "ai-automation" || data.slug === "ai-automations") {
     return <AiAutomationView data={data} />;
+  }
+  if (data.slug === "branding-design" || data.slug === "branding") {
+    return <BrandingDesignView data={data} />;
+  }
+  if (data.slug === "local-seo") {
+    return <LocalSeoView data={data} />;
+  }
+  if (data.slug === "meta-google-ads") {
+    return <MetaGoogleAdsView data={data} />;
   }
   if (
     data.slug === "influencer-management" ||

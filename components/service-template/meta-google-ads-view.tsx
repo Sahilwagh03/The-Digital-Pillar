@@ -1,0 +1,824 @@
+"use client";
+
+import { useState } from "react";
+import {
+  ArrowRight,
+  BarChart3,
+  Check,
+  CheckCircle2,
+  Flame,
+  Layers,
+  LineChart,
+  MousePointerClick,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Video,
+} from "lucide-react";
+import { Container } from "@/components/ui/container";
+import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
+import { ServiceHero } from "./service-hero";
+import { ServiceFaq } from "./service-faq";
+import { ServiceCloseAndForm } from "./service-close-form";
+import { ServiceData } from "@/constants/services";
+import { cn } from "@/lib/utils";
+
+interface MetaGoogleAdsViewProps {
+  data: ServiceData;
+}
+
+const KEY_FACTS = [
+  {
+    label: "Platforms we run",
+    value: "Meta (Facebook, Instagram, Reels) + Google (Search, Shopping, PMax, YouTube)",
+  },
+  {
+    label: "Campaign types",
+    value: "Advantage+ & manual Meta setups, high-intent Search, Shopping & PMax",
+  },
+  {
+    label: "Measurement",
+    value: "Meta Pixel + Conversions API (CAPI), GA4, Google Enhanced Conversions & CRM",
+  },
+  {
+    label: "Creative cadence",
+    value: "Weekly fresh hooks, UGC cuts, statics & carousels produced in-house",
+  },
+  {
+    label: "Who it is for",
+    value: "D2C & ecommerce brands, real estate, clinics, B2B & high-ticket services",
+  },
+  {
+    label: "Fee structure",
+    value: "Monthly retainer separate from ad spend • 100% client-owned ad accounts",
+  },
+];
+
+const STALL_PROBLEMS = [
+  {
+    icon: Flame,
+    title: "Creative fatigue",
+    description:
+      "Meta audiences burn through the same ads in weeks. Without fresh hooks and new angles every cycle, CPMs climb and delivery stalls.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Signal loss",
+    description:
+      "Browser-only pixels miss conversions. Without Meta CAPI and Google Enhanced Conversions, algorithms bid on guesswork.",
+  },
+  {
+    icon: Target,
+    title: "Wrong goal",
+    description:
+      "Cheap clicks and low-intent leads look good in Ads Manager but choke your sales team and destroy actual return on ad spend.",
+  },
+];
+
+const READINESS_CHECKS = [
+  "Meta Conversions API (CAPI) and Google Enhanced Conversions are live with high match quality.",
+  "Campaigns optimize for real purchases or qualified pipeline — not just link clicks or raw leads.",
+  "We launch genuinely new ad concepts and hooks every week, not just minor copy tweaks.",
+  "Search terms, negative keywords, and PMax placements are pruned weekly to cut wasted spend.",
+  "Budgets are consolidated so ad sets exit the learning phase and feed the algorithm clean data.",
+];
+
+const WHAT_WE_RUN = [
+  {
+    icon: Layers,
+    title: "Meta campaign management",
+    description:
+      "Account structure, Advantage+ and manual prospecting, retargeting, and daily bid management judged strictly on revenue and CAC.",
+  },
+  {
+    icon: MousePointerClick,
+    title: "Google Search, Shopping & PMax",
+    description:
+      "High-intent Search campaigns with ruthless negative keyword pruning, clean Shopping feeds, and structured Performance Max.",
+  },
+  {
+    icon: Video,
+    title: "Performance creative & UGC",
+    description:
+      "Scroll-stopping Reels, founder/UGC video ads, statics, and carousels scripted, shot, and edited in-house on a weekly testing cadence.",
+  },
+  {
+    icon: BarChart3,
+    title: "CAPI, GA4 & server-side tracking",
+    description:
+      "Full conversion tracking audit first: Meta CAPI, Google Tag Manager, Enhanced Conversions, and CRM offline conversion sync.",
+  },
+  {
+    icon: Sparkles,
+    title: "YouTube & Demand Gen",
+    description:
+      "Top-of-funnel video storytelling and retargeting sequences that warm up buyers before they ever type a brand query into Google.",
+  },
+  {
+    icon: LineChart,
+    title: "Landing page & funnel CRO",
+    description:
+      "More of your paid clicks turned into booked calls and checkouts through sharper above-the-fold offers, speed, and WhatsApp/form flows.",
+  },
+];
+
+const CLIENT_RESULTS = [
+  {
+    client: "Pune Real Estate Developer",
+    channel: "Meta + Google Search",
+    metric: "35 Deals",
+    subMetric: "Closed in 90 days • ₹120Cr+ pipeline",
+    beforeLabel: "High CPL, unqualified inquiries",
+    afterLabel: "35 closed units at 4.5X ROAS",
+    barBefore: 28,
+    barAfter: 92,
+    direction: "up" as const,
+  },
+  {
+    client: "D2C Consumer Brand",
+    channel: "Meta Advantage+ & Reels",
+    metric: "-48% CAC",
+    subMetric: "4.8X blended ROAS across Meta & Search",
+    beforeLabel: "Rising CPA & creative fatigue",
+    afterLabel: "Weekly UGC testing cut CAC nearly in half",
+    barBefore: 88,
+    barAfter: 44,
+    direction: "down" as const,
+  },
+  {
+    client: "Multi-Specialty Clinic",
+    channel: "Google Search + Meta Lead Gen",
+    metric: "+280%",
+    subMetric: "Qualified patient bookings in 60 days",
+    beforeLabel: "Wasted broad-match search spend",
+    afterLabel: "High-intent local search + retargeting",
+    barBefore: 24,
+    barAfter: 86,
+    direction: "up" as const,
+  },
+  {
+    client: "Hospitality & F&B Brand",
+    channel: "Instagram Reels + Local Search",
+    metric: "3.4X",
+    subMetric: "Increase in weekend footfall & bookings",
+    beforeLabel: "Boosted posts with zero attribution",
+    afterLabel: "Full-funnel offer ads + map intent capture",
+    barBefore: 30,
+    barAfter: 84,
+    direction: "up" as const,
+  },
+  {
+    client: "B2B SaaS & Services",
+    channel: "Google Search + Meta Retargeting",
+    metric: "-41% CPL",
+    subMetric: "2.6X increase in sales-qualified demos",
+    beforeLabel: "Siloed agencies & broken GA4",
+    afterLabel: "Unified CRM feedback & negative pruning",
+    barBefore: 82,
+    barAfter: 48,
+    direction: "down" as const,
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    dimension: "Creative volume",
+    tdp: "New hooks, UGC & statics tested every week",
+    inHouse: "Limited by internal designer bandwidth",
+    generalist: "Resized templates recycled across months",
+  },
+  {
+    dimension: "Signal & tracking",
+    tdp: "Meta CAPI, GA4 & Enhanced Conversions audited first",
+    inHouse: "Depends on dev backlog & engineering time",
+    generalist: "Often relies on default platform numbers",
+  },
+  {
+    dimension: "Cross-channel view",
+    tdp: "Meta demand & Google intent managed as one funnel",
+    inHouse: "Siloed if different specialists own each ad account",
+    generalist: "Channels run separately with competing attribution",
+  },
+  {
+    dimension: "Media + creative sync",
+    tdp: "Same senior team writes briefs, edits & buys media",
+    inHouse: "Handoff delays between media buyer & studio",
+    generalist: "Outsourced creative with slow feedback loops",
+  },
+  {
+    dimension: "Cost structure",
+    tdp: "Transparent retainer, zero lock-in, you own the accounts",
+    inHouse: "Full-time salaries, tools & hiring overhead",
+    generalist: "Long lock-in contracts or hidden % markups",
+  },
+];
+
+const RECOGNITION_STATS = [
+  { value: "4.5X", label: "Average ROAS delivered" },
+  { value: "₹120Cr+", label: "Client pipeline & sales" },
+  { value: "98%", label: "Client retention rate" },
+  { value: "48h", label: "Creative iteration cycle" },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      "The Digital Pillar rebuilt our Google Search and Meta funnel from scratch. Within 90 days we closed 35 units and built over ₹120Cr in qualified pipeline.",
+    author: "Real Estate Growth Partner",
+    company: "Punawale & West Pune Projects",
+  },
+  {
+    quote:
+      "Instead of blaming the algorithm, their team shipped fresh UGC hooks every week and fixed our CAPI tracking. Our cost per acquisition dropped by 48%.",
+    author: "Founder",
+    company: "D2C Lifestyle Brand",
+  },
+  {
+    quote:
+      "Having one senior team own both our Meta creative and Google high-intent search stopped the finger-pointing and doubled our qualified demo rate.",
+    author: "Head of Marketing",
+    company: "B2B Services Group",
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    step: "Week 1",
+    title: "Account & tracking review",
+    description:
+      "We audit your Meta & Google accounts, wasted search terms, creative history, CAPI match quality, and conversion tracking.",
+  },
+  {
+    step: "Week 2",
+    title: "Media & creative test plan",
+    description:
+      "Campaign structure, budget split between Meta & Search/PMax, negative keyword lists, and your first creative batch — agreed upfront.",
+  },
+  {
+    step: "Weeks 3 to 4",
+    title: "Controlled launch",
+    description:
+      "Consolidated campaigns go live and clear the learning phase cleanly without knee-jerk edits that reset optimization.",
+  },
+  {
+    step: "Ongoing",
+    title: "Scale winners, cut waste",
+    description:
+      "Fresh weekly creative keeps CPMs low while budget shifts relentlessly toward the campaigns and keywords driving real revenue.",
+  },
+];
+
+export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
+  const [checkedItems, setCheckedItems] = useState<boolean[]>(
+    () => READINESS_CHECKS.map(() => false)
+  );
+
+  const toggleCheck = (index: number) => {
+    setCheckedItems((prev) => prev.map((v, i) => (i === index ? !v : v)));
+  };
+
+  const score = checkedItems.filter(Boolean).length;
+
+  const scoreSummary =
+    score <= 1
+      ? "High upside: fixing tracking and creative cadence first will unlock immediate efficiency."
+      : score <= 3
+        ? "Solid foundation, but signal gaps or creative fatigue are likely capping your scale."
+        : "Strong setup: you are ready for aggressive budget scaling and cross-channel expansion.";
+
+  return (
+    <main className="min-h-screen flex flex-col bg-transparent">
+      {/* 1. HERO SECTION — Standard phone-right layout */}
+      <ServiceHero
+        hero={{
+          ...data.hero,
+          layout: "phone-right",
+          secondaryCtaHref: "#results-we-can-show",
+        }}
+        leftBottom={
+          <div className="mt-8 sm:mt-10 pt-6 border-t border-white/10 w-full max-w-xl">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6">
+              <div>
+                <p className="text-xl sm:text-2xl font-bold text-[#fdbb11] font-primary">
+                  4.5X
+                </p>
+                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                  Avg. blended ROAS
+                </p>
+              </div>
+              <div>
+                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
+                  ₹120Cr+
+                </p>
+                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                  Pipeline &amp; sales
+                </p>
+              </div>
+              <div>
+                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
+                  -48%
+                </p>
+                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                  Avg. CPA reduction
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+      />
+
+      {/* 2. BRAND MARQUEE */}
+      <BrandsWeMoved />
+
+      {/* 3. THE SHORT ANSWER + KEY FACTS CARD (2-Column Split) */}
+      <section
+        id="what-we-do"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Column: Short Answer */}
+            <div className="lg:col-span-6">
+              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+                THE SHORT ANSWER
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary mb-5">
+                What a Meta &amp; Google ads agency actually does
+              </h2>
+              <p className="text-base text-neutral-300 leading-relaxed font-primary mb-4">
+                A performance ads agency plans, buys, and scales campaigns across{" "}
+                <strong className="text-white font-semibold">
+                  Meta (Facebook, Instagram, Reels)
+                </strong>{" "}
+                and{" "}
+                <strong className="text-white font-semibold">
+                  Google (Search, Shopping, Performance Max, YouTube)
+                </strong>{" "}
+                for measurable business outcomes — purchases, qualified leads, or booked revenue.
+              </p>
+              <p className="text-base text-neutral-400 leading-relaxed font-primary mb-6">
+                That includes account architecture, weekly creative production and testing, negative
+                keyword hygiene, and clean server-side tracking through Meta CAPI and Google Enhanced
+                Conversions. At The Digital Pillar, one senior team owns all of it.
+              </p>
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs text-neutral-300 font-primary">
+                <CheckCircle2 className="w-4 h-4 text-[#fdbb11] shrink-0" />
+                <span>Every benchmark on this page comes from live client campaigns we manage.</span>
+              </div>
+            </div>
+
+            {/* Right Column: Structured Key Facts Table */}
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl border border-white/12 bg-white/[0.02] p-6 sm:p-8">
+                <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#fdbb11] font-primary mb-5">
+                  KEY FACTS
+                </p>
+                <dl className="divide-y divide-white/[0.08]">
+                  {KEY_FACTS.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="py-3.5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4"
+                    >
+                      <dt className="sm:col-span-4 text-xs sm:text-sm font-semibold text-neutral-400 font-primary">
+                        {fact.label}
+                      </dt>
+                      <dd className="sm:col-span-8 text-xs sm:text-sm text-white font-primary leading-relaxed">
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. WHERE GROWTH STALLS + INTERACTIVE 5-POINT SELF-CHECK */}
+      <section
+        id="where-growth-stalls"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="max-w-2xl mb-12">
+            <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+              THE PROBLEM
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary">
+              Where growth usually stalls
+            </h2>
+          </div>
+
+          {/* 3-Column Problem Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-12">
+            {STALL_PROBLEMS.map((problem) => {
+              const Icon = problem.icon;
+              return (
+                <div
+                  key={problem.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-7 hover:border-[#fdbb11]/35 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-xl border border-[#fdbb11]/30 bg-[#fdbb11]/10 flex items-center justify-center mb-5">
+                    <Icon className="w-5 h-5 text-[#fdbb11]" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white font-primary mb-2.5">
+                    {problem.title}
+                  </h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed font-primary">
+                    {problem.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Interactive 2-Minute Self-Check */}
+          <div className="rounded-3xl border border-[#fdbb11]/25 bg-gradient-to-br from-[#fdbb11]/[0.06] via-white/[0.02] to-transparent p-6 sm:p-9">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-6 border-b border-white/10">
+              <div>
+                <span className="inline-block text-[11px] font-semibold tracking-[0.22em] uppercase text-[#fdbb11] font-primary mb-2">
+                  TWO-MINUTE SELF-CHECK
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white font-primary">
+                  Is your Meta &amp; Google account ready to scale?
+                </h3>
+                <p className="text-sm text-neutral-400 font-primary mt-1">
+                  Tick what is true for your account today. Nothing is sent anywhere.
+                </p>
+              </div>
+              <div className="shrink-0 rounded-2xl border border-[#fdbb11]/40 bg-[#07080d]/80 px-5 py-3 text-center">
+                <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-primary">
+                  Readiness Score
+                </p>
+                <p className="text-3xl font-bold text-[#fdbb11] font-primary">
+                  {score} <span className="text-lg text-neutral-400">/ 5</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 mb-6">
+              {READINESS_CHECKS.map((item, idx) => {
+                const isChecked = checkedItems[idx];
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => toggleCheck(idx)}
+                    className={cn(
+                      "w-full text-left flex items-start gap-3.5 rounded-xl border px-4 py-3.5 transition-all font-primary cursor-pointer",
+                      isChecked
+                        ? "border-[#fdbb11]/50 bg-[#fdbb11]/10 text-white"
+                        : "border-white/10 bg-white/[0.02] text-neutral-300 hover:border-white/25"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors",
+                        isChecked
+                          ? "border-[#fdbb11] bg-[#fdbb11] text-[#07080d]"
+                          : "border-white/25 bg-transparent"
+                      )}
+                    >
+                      {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                    </span>
+                    <span className="text-sm leading-relaxed">{item}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p className="text-sm text-neutral-300 font-primary">{scoreSummary}</p>
+              <a
+                href="#service-booking-form"
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#fdbb11] px-6 py-3 text-sm font-bold text-[#07080d] hover:bg-[#e5a70b] transition-colors font-primary"
+              >
+                <span>Talk to Our Team</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 5. WHAT WE RUN (6-Card 3x2 Grid) */}
+      <section
+        id="what-we-run"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="max-w-2xl mb-12">
+            <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+              WHAT WE RUN
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary mb-4">
+              One team for media, creative and measurement
+            </h2>
+            <p className="text-base text-neutral-400 leading-relaxed font-primary">
+              The same senior team plans the budget, makes the ads, and reads the attribution data,
+              so nothing gets lost between agencies.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {WHAT_WE_RUN.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-7 flex flex-col justify-between hover:border-[#fdbb11]/40 hover:bg-white/[0.04] transition-all"
+                >
+                  <div>
+                    <div className="w-10 h-10 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center mb-5 group-hover:border-[#fdbb11]/40 group-hover:bg-[#fdbb11]/10 transition-colors">
+                      <Icon className="w-5 h-5 text-[#fdbb11]" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white font-primary mb-2.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-neutral-400 leading-relaxed font-primary mb-5">
+                      {item.description}
+                    </p>
+                  </div>
+                  <a
+                    href="#service-booking-form"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#fdbb11] group-hover:gap-2.5 transition-all font-primary"
+                  >
+                    <span>Explore scope</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. PUBLISHED CLIENT RESULTS (Before/After Bar Cards) */}
+      <section
+        id="results-we-can-show"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+                PUBLISHED CLIENT RESULTS
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary mb-3">
+                Results we can show you
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 font-primary">
+                Reported performance shifts from real Meta &amp; Google accounts we manage. Bars
+                show directional Before vs. After impact.
+              </p>
+            </div>
+            <a
+              href="#service-booking-form"
+              className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-[#fdbb11] hover:underline font-primary"
+            >
+              <span>Request full case breakdown</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-10">
+            {CLIENT_RESULTS.map((result) => (
+              <div
+                key={result.client}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between hover:border-[#fdbb11]/35 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 font-primary">
+                      {result.channel}
+                    </span>
+                    <span className="rounded-full bg-[#fdbb11]/15 border border-[#fdbb11]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#fdbb11]">
+                      {result.direction === "down" ? "Cost Reduced" : "Scaled"}
+                    </span>
+                  </div>
+
+                  <p className="text-3xl sm:text-4xl font-bold text-[#fdbb11] font-primary mb-1">
+                    {result.metric}
+                  </p>
+                  <p className="text-sm font-semibold text-white font-primary mb-1">
+                    {result.client}
+                  </p>
+                  <p className="text-xs text-neutral-400 font-primary mb-6">{result.subMetric}</p>
+                </div>
+
+                {/* Before / After Visual Bars */}
+                <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+                  <div>
+                    <div className="flex justify-between text-[11px] text-neutral-400 font-primary mb-1">
+                      <span>Before</span>
+                      <span className="truncate max-w-[190px]">{result.beforeLabel}</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-neutral-500"
+                        style={{ width: `${result.barBefore}%` }}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-[11px] text-white font-primary mb-1">
+                      <span className="text-[#fdbb11] font-semibold">After</span>
+                      <span className="truncate max-w-[190px]">{result.afterLabel}</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#fdbb11]"
+                        style={{ width: `${result.barAfter}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Second Opinion Callout Strip */}
+          <div className="rounded-2xl border border-white/12 bg-white/[0.03] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm sm:text-base font-semibold text-white font-primary">
+              Ad costs climbing while results stall? Ask us for a senior second opinion.
+            </p>
+            <a
+              href="#service-booking-form"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#07080d] hover:bg-[#e5a70b] transition-colors font-primary"
+            >
+              <span>Talk to Our Team</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      {/* 7. HOW THE OPTIONS COMPARE (3-Column Comparison Table) */}
+      <section
+        id="comparison"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="max-w-2xl mb-10">
+            <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+              AGENCY, IN-HOUSE OR BOTH
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary mb-3">
+              How the options compare
+            </h2>
+            <p className="text-base text-neutral-400 font-primary">
+              Many clients keep an internal marketing lead and partner with us for creative volume,
+              cross-channel buying, and clean attribution.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-3xl border border-white/12 bg-white/[0.02]">
+            <table className="w-full min-w-[680px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.03]">
+                  <th className="py-4 px-5 text-xs font-semibold uppercase tracking-wider text-neutral-400 font-primary">
+                    Dimension
+                  </th>
+                  <th className="py-4 px-5 text-sm font-bold text-[#fdbb11] font-primary bg-[#fdbb11]/[0.06]">
+                    The Digital Pillar
+                  </th>
+                  <th className="py-4 px-5 text-sm font-semibold text-white font-primary">
+                    In-house team
+                  </th>
+                  <th className="py-4 px-5 text-sm font-semibold text-white font-primary">
+                    Generalist agency
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.08] text-sm font-primary">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.dimension} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="py-4 px-5 font-semibold text-white">{row.dimension}</td>
+                    <td className="py-4 px-5 text-white bg-[#fdbb11]/[0.04]">
+                      <span className="inline-flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#fdbb11] shrink-0 mt-0.5" />
+                        <span>{row.tdp}</span>
+                      </span>
+                    </td>
+                    <td className="py-4 px-5 text-neutral-400">{row.inHouse}</td>
+                    <td className="py-4 px-5 text-neutral-400">{row.generalist}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Container>
+      </section>
+
+      {/* 8. CLIENTS AND RECOGNITION (Stats + 3 Testimonials) */}
+      <section
+        id="trusted-by-growth-teams"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="max-w-2xl mb-10">
+            <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+              CLIENTS AND RECOGNITION
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary">
+              Trusted by growth teams
+            </h2>
+          </div>
+
+          {/* 4-Column Stat Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
+            {RECOGNITION_STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6"
+              >
+                <p className="text-3xl sm:text-4xl font-bold text-[#fdbb11] font-primary mb-1">
+                  {stat.value}
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-300 font-primary">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 3 Testimonial Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {TESTIMONIALS.map((item) => (
+              <div
+                key={item.company}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between"
+              >
+                <p className="text-sm text-neutral-300 leading-relaxed font-primary mb-6">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <div className="pt-4 border-t border-white/[0.08]">
+                  <p className="text-sm font-bold text-white font-primary">{item.author}</p>
+                  <p className="text-xs text-neutral-400 font-primary">{item.company}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 9. HOW WE WORK (4-Step Timeline) */}
+      <section
+        id="how-we-work"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+      >
+        <Container size="lg">
+          <div className="max-w-2xl mb-12">
+            <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
+              HOW WE WORK
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary">
+              From first call to scale
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {PROCESS_STEPS.map((item, idx) => (
+              <div
+                key={item.step}
+                className="relative rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="inline-flex items-center rounded-full border border-[#fdbb11]/30 bg-[#fdbb11]/10 px-3 py-1 text-xs font-bold text-[#fdbb11] font-primary">
+                      {item.step}
+                    </span>
+                    <span className="text-xs font-mono text-neutral-500">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white font-primary mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed font-primary">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 10. FAQ */}
+      {data.faq && <ServiceFaq faq={data.faq} />}
+
+      {/* 11. CLOSE & ENQUIRY FORM */}
+      <ServiceCloseAndForm
+        serviceName={data.name}
+        serviceSlug={data.slug}
+        close={data.close}
+      />
+    </main>
+  );
+}
