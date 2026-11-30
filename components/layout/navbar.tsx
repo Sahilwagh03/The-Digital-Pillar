@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
@@ -57,8 +57,36 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const lenis = useLenis();
+
+  useEffect(() => {
+    setIsServicesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isServicesOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setIsServicesOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isServicesOpen]);
 
   // When full-screen mobile menu is open, force dark theme so logo & buttons are white
   const effectiveTheme = isMenuOpen ? "dark" : theme;
@@ -99,7 +127,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-transparent pointer-events-none">
+      <header
+        ref={headerRef}
+        className="fixed top-0 left-0 right-0 z-50 w-full bg-transparent pointer-events-none"
+      >
         <Container size="lg">
           <div className="relative flex items-center justify-between py-4 sm:py-6">
             {/* Logo */}
@@ -136,11 +167,13 @@ export function Navbar() {
                       onMouseEnter={handleServicesEnter}
                       onMouseLeave={handleServicesLeave}
                     >
-                      <Link
-                        href={item.href}
-                        onClick={() => setIsServicesOpen(false)}
+                      <button
+                        type="button"
+                        onClick={() => setIsServicesOpen((prev) => !prev)}
+                        aria-expanded={isServicesOpen}
+                        aria-haspopup="true"
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-200",
+                          "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-200 cursor-pointer",
                           isActive || isServicesOpen
                             ? "text-[#fdbb11]"
                             : isDark
@@ -155,7 +188,7 @@ export function Navbar() {
                             isServicesOpen && "rotate-180"
                           )}
                         />
-                      </Link>
+                      </button>
                     </div>
                   );
                 }
