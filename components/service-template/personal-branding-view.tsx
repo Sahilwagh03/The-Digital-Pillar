@@ -24,7 +24,6 @@ import {
   Video,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceFaq } from "./service-faq";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceCloseAndForm } from "./service-close-form";
@@ -537,8 +536,9 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                   <motion.div
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -4 }}
                     transition={{ duration: 0.45 }}
-                    className="col-span-7 relative h-full min-h-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f18]"
+                    className="col-span-7 relative h-full min-h-0 overflow-hidden rounded-2xl border border-white/10 hover:border-[#fdbb11]/35 bg-[#0d0f18] transition-colors duration-300"
                   >
                     {heroMedia[1].src ? (
                       <video
@@ -904,55 +904,6 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
         </Container>
       </section>
 
-      {/* 7. 6-Step Horizontal Connected Timeline (Admiral Media-inspired) */}
-      <section className="border-y border-white/10 bg-white/[0.015] py-16 sm:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11]">
-              HOW WE LAUNCH
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              From positioning call to inbound in six steps
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-white/70">
-              Your rebuilt profiles and first voice-captured content go live in weeks two to three—without eating your calendar.
-            </p>
-          </div>
-
-          {/* Horizontal Timeline on Desktop / Vertical Rail on Mobile */}
-          <div className="relative mt-12">
-            <div className="grid grid-cols-1 gap-8 border-l border-white/15 pl-6 lg:grid-cols-6 lg:gap-5 lg:border-l-0 lg:pl-0">
-              {SPRINT_STEPS.map((step, idx) => (
-                <div key={step.number} className="relative">
-                  {/* Connector line between nodes on desktop (stops at 06) */}
-                  {idx < SPRINT_STEPS.length - 1 && (
-                    <div className="hidden lg:block absolute top-4 left-8 -right-5 h-px bg-white/15" />
-                  )}
-
-                  {/* Node dot */}
-                  <div className="relative z-10 hidden lg:flex h-8 w-8 items-center justify-center rounded-full border border-[#fdbb11] bg-[#07080d] text-xs font-semibold text-[#fdbb11]">
-                    {step.number}
-                  </div>
-                  <div className="lg:hidden absolute -left-[31px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#fdbb11] bg-[#07080d]" />
-
-                  <div className="lg:mt-5">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#fdbb11]">
-                      {step.timing}
-                    </span>
-                    <h3 className="mt-1 text-base font-semibold text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/65">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {/* 8. Sticky Left + Stacked Editorial Rows (Three Levers) + Hairline Category Matrix */}
       <section className="py-16 sm:py-20">
         <Container>
@@ -1038,122 +989,6 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
           </div>
         </Container>
       </section>
-
-      {/* 9. Why Leaders Choose Us (Left-Accented List) + 6 Shortlist Questions + Ownership Ledger */}
-      <section className="border-y border-white/10 bg-white/[0.015] py-16 sm:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11]">
-              WHY LEADERS CHOOSE US
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Built for founders who can&apos;t afford generic content
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
-            {WHY_CHOOSE_TDP.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="border-l-2 border-[#fdbb11]/60 pl-5"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Icon className="h-4 w-4 text-[#fdbb11]" />
-                    <h3 className="text-base font-semibold text-white">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* 6 Shortlist Questions Accordion + Ownership Ledger */}
-          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h3 className="text-xl sm:text-2xl font-semibold text-white">
-                6 questions to ask before hiring any personal branding agency
-              </h3>
-              <p className="mt-2 text-sm text-white/65">
-                Use this checklist on every agency call—including ours.
-              </p>
-
-              <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
-                {SHORTLIST_QUESTIONS.map((item, idx) => {
-                  const isOpen = openQuestionIdx === idx;
-                  return (
-                    <div key={item.q}>
-                      <button
-                        type="button"
-                        onClick={() => setOpenQuestionIdx(isOpen ? null : idx)}
-                        className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-white cursor-pointer"
-                      >
-                        <span>
-                          <span className="mr-2 font-mono text-[#fdbb11]">0{idx + 1}.</span>
-                          {item.q}
-                        </span>
-                        <ChevronDown
-                          className={cn(
-                            "h-4 w-4 shrink-0 text-white/60 transition-transform",
-                            isOpen && "rotate-180 text-[#fdbb11]"
-                          )}
-                        />
-                      </button>
-                      {isOpen && (
-                        <div className="pb-4 pl-7 text-sm leading-relaxed text-white/70">
-                          {item.a}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="border border-[#fdbb11]/30 bg-[#fdbb11]/[0.04] p-6 sm:p-8 rounded-2xl">
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#fdbb11]">
-                  OWNERSHIP &amp; HANDOVER GUARANTEE
-                </div>
-                <h3 className="mt-2 text-xl font-semibold text-white">
-                  What stays 100% yours
-                </h3>
-                <div className="mt-5 divide-y divide-white/10">
-                  {OWNERSHIP_GUARANTEES.map((g) => (
-                    <div key={g.title} className="flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#fdbb11]" />
-                      <div>
-                        <div className="text-sm font-semibold text-white">
-                          {g.title}
-                        </div>
-                        <p className="mt-0.5 text-xs leading-relaxed text-white/65">
-                          {g.detail}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 pt-5 border-t border-white/10">
-                  <Link
-                    href="/contact"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#fdbb11] px-6 py-3 text-sm font-semibold text-[#07080d] transition-all hover:bg-[#fec93d]"
-                  >
-                    Get Your Free Authority Plan <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 10. Brand Marquee */}
-      <BrandsWeMoved />
 
       {/* 11. FAQ (with Honest INR Market Ranges) */}
       <ServiceFaq faq={data.faq} />

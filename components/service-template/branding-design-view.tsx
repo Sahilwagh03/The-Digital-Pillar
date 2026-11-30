@@ -20,7 +20,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceFeaturedWork } from "./service-featured-work";
@@ -84,75 +84,93 @@ type CapabilityCategory = "All" | "Strategy" | "Visual System" | "Collateral & P
 const CAPABILITIES: {
   title: string;
   timeline: string;
+  spanStart: number;
+  spanWidth: number;
   category: Exclude<CapabilityCategory, "All">;
   description: string;
   deliverables: string[];
 }[] = [
-  {
-    title: "Brand Strategy & Positioning",
-    timeline: "2 – 4 weeks",
-    category: "Strategy",
-    description:
-      "We audit your market, competitors, and buyer perception to define a sharp positioning wedge that lets you command higher margins.",
-    deliverables: ["Category & competitor audit", "Positioning statement", "Audience persona map"],
-  },
-  {
-    title: "Naming & Verbal Identity",
-    timeline: "2 – 5 weeks",
-    category: "Strategy",
-    description:
-      "Memorable brand naming, taglines, and a practical tone-of-voice system so every headline, deck, and post sounds unmistakably yours.",
-    deliverables: ["Name & domain exploration", "Tagline & messaging pillars", "Voice & tone rules"],
-  },
-  {
-    title: "Brand Idea & Creative Platform",
-    timeline: "1 – 3 weeks",
-    category: "Strategy",
-    description:
-      "The conceptual metaphor and visual territory that anchors every campaign, launch, and physical space before any pixel is finalized.",
-    deliverables: ["Word mapping", "Visual moodboards", "Creative territory lock"],
-  },
-  {
-    title: "Logo Design & Mark Architecture",
-    timeline: "2 – 6 weeks",
-    category: "Visual System",
-    description:
-      "Timeless primary marks, responsive secondary lockups, and clear-space grids engineered to stay crisp from favicons to billboards.",
-    deliverables: ["3 curated directions", "Primary & icon lockups", "Print + digital vector suite"],
-  },
-  {
-    title: "Visual Language & Design System",
-    timeline: "3 – 8 weeks",
-    category: "Visual System",
-    description:
-      "Color psychology, typography hierarchy, grid rules, and graphic motifs unified into one scalable system across web, social, and print.",
-    deliverables: ["RGB / HEX / CMYK palette", "Typography scale & pairings", "Layout & grid templates"],
-  },
-  {
-    title: "Illustrations, Iconography & Motion",
-    timeline: "2 – 4 weeks",
-    category: "Visual System",
-    description:
-      "Bespoke icon families, brand illustrations, and animated logo stings that give your digital product and reels unmistakable character.",
-    deliverables: ["Custom icon set", "Editorial graphics", "Animated logo & motion rules"],
-  },
-  {
-    title: "Packaging, Print & Social Collateral",
-    timeline: "2 – 5 weeks",
-    category: "Collateral & Portals",
-    description:
-      "The daily assets your customers hold and scroll — packaging dielines, menus, pitch decks, business cards, and social kit templates.",
-    deliverables: ["Packaging & store graphics", "Pitch deck & stationery", "Editable social templates"],
-  },
-  {
-    title: "Brand Playbook & Ongoing Support",
-    timeline: "1 – 2 weeks / Ongoing",
-    category: "Collateral & Portals",
-    description:
-      "A clear, practical brand book with do's, don'ts, and real-world mockups so internal teams and vendors never drift off-brand.",
-    deliverables: ["Interactive / PDF brand book", "Usage do's & don'ts", "Optional design retainer"],
-  },
-];
+    {
+      title: "Brand Strategy & Positioning",
+      timeline: "2 – 4 weeks",
+      spanStart: 0,
+      spanWidth: 38,
+      category: "Strategy",
+      description:
+        "We audit your market, competitors, and buyer perception to define a sharp positioning wedge that lets you command higher margins.",
+      deliverables: ["Category & competitor audit", "Positioning statement", "Audience persona map"],
+    },
+    {
+      title: "Naming & Verbal Identity",
+      timeline: "2 – 5 weeks",
+      spanStart: 8,
+      spanWidth: 42,
+      category: "Strategy",
+      description:
+        "Memorable brand naming, taglines, and a practical tone-of-voice system so every headline, deck, and post sounds unmistakably yours.",
+      deliverables: ["Name & domain exploration", "Tagline & messaging pillars", "Voice & tone rules"],
+    },
+    {
+      title: "Brand Idea & Creative Platform",
+      timeline: "1 – 3 weeks",
+      spanStart: 12,
+      spanWidth: 28,
+      category: "Strategy",
+      description:
+        "The conceptual metaphor and visual territory that anchors every campaign, launch, and physical space before any pixel is finalized.",
+      deliverables: ["Word mapping", "Visual moodboards", "Creative territory lock"],
+    },
+    {
+      title: "Logo Design & Mark Architecture",
+      timeline: "2 – 6 weeks",
+      spanStart: 22,
+      spanWidth: 48,
+      category: "Visual System",
+      description:
+        "Timeless primary marks, responsive secondary lockups, and clear-space grids engineered to stay crisp from favicons to billboards.",
+      deliverables: ["3 curated directions", "Primary & icon lockups", "Print + digital vector suite"],
+    },
+    {
+      title: "Visual Language & Design System",
+      timeline: "3 – 8 weeks",
+      spanStart: 32,
+      spanWidth: 58,
+      category: "Visual System",
+      description:
+        "Color psychology, typography hierarchy, grid rules, and graphic motifs unified into one scalable system across web, social, and print.",
+      deliverables: ["RGB / HEX / CMYK palette", "Typography scale & pairings", "Layout & grid templates"],
+    },
+    {
+      title: "Illustrations, Iconography & Motion",
+      timeline: "2 – 4 weeks",
+      spanStart: 44,
+      spanWidth: 34,
+      category: "Visual System",
+      description:
+        "Bespoke icon families, brand illustrations, and animated logo stings that give your digital product and reels unmistakable character.",
+      deliverables: ["Custom icon set", "Editorial graphics", "Animated logo & motion rules"],
+    },
+    {
+      title: "Packaging, Print & Social Collateral",
+      timeline: "2 – 5 weeks",
+      spanStart: 54,
+      spanWidth: 40,
+      category: "Collateral & Portals",
+      description:
+        "The daily assets your customers hold and scroll — packaging dielines, menus, pitch decks, business cards, and social kit templates.",
+      deliverables: ["Packaging & store graphics", "Pitch deck & stationery", "Editable social templates"],
+    },
+    {
+      title: "Brand Playbook & Ongoing Support",
+      timeline: "1 – 2 weeks / Ongoing",
+      spanStart: 72,
+      spanWidth: 28,
+      category: "Collateral & Portals",
+      description:
+        "A clear, practical brand book with do's, don'ts, and real-world mockups so internal teams and vendors never drift off-brand.",
+      deliverables: ["Interactive / PDF brand book", "Usage do's & don'ts", "Optional design retainer"],
+    },
+  ];
 
 const CRAFT_PROCESS = [
   {
@@ -311,7 +329,7 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
   return (
     <main className="min-h-screen flex flex-col bg-[#07080d] text-white">
       {/* 1. HERO: Editorial Split + Single "Let's talk" CTA + Stat Proof Strip (Ramotion + Lollypop) */}
-      <section className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24 border-b border-white/[0.06]">
+      <section className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36 border-b border-white/[0.06]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-[#fdbb11]/[0.06] blur-[140px]"
@@ -422,7 +440,11 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
                 </div>
 
                 {/* Floating Craft Badge */}
-                <div className="mt-3 flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#07080d]/90 px-4 py-3">
+                <motion.div
+                  whileHover={{ y: -3, scale: 1.01 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  className="group mt-3 flex items-center justify-between rounded-2xl border border-white/[0.08] hover:border-[#fdbb11]/35 bg-[#07080d]/90 px-4 py-3 transition-colors duration-300"
+                >
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.18em] text-[#fdbb11] font-semibold">
                       Full Identity Systems
@@ -431,10 +453,10 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
                       Strategy + Marks + Collateral + Brand Playbook
                     </p>
                   </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fdbb11]/15 text-[#fdbb11]">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fdbb11]/15 text-[#fdbb11] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                     <Gem className="h-4 w-4" />
                   </span>
-                </div>
+                </motion.div>
               </div>
             </motion.div>
           </div>
@@ -457,7 +479,7 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
 
       {/* 2. FEATURED CLIENTS LOGO WALL + EMBEDDED STATS (Ramotion Row 2) */}
       <section id="featured-clients" className="py-16 lg:py-20 border-b border-white/[0.06]">
-        <BrandsWeMoved />
+        <BrandsWeMoved compact />
 
         <Container className="mt-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -534,43 +556,103 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {filteredCapabilities.map((cap) => (
-              <div
-                key={cap.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0c0e17] p-6 sm:p-7 transition-colors hover:border-[#fdbb11]/35"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
-                      {cap.category}
-                    </span>
-                    <span className="inline-flex items-center rounded-full border border-[#fdbb11]/30 bg-[#fdbb11]/10 px-3 py-1 text-xs font-semibold text-[#fdbb11]">
-                      {cap.timeline}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-heading text-xl sm:text-2xl font-bold text-white">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-white/65 leading-relaxed">
-                    {cap.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-2 pt-4 border-t border-white/[0.06]">
-                  {cap.deliverables.map((del) => (
-                    <span
-                      key={del}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.04] px-2.5 py-1 text-xs text-white/75"
-                    >
-                      <Check className="h-3 w-3 text-[#fdbb11]" />
-                      {del}
-                    </span>
-                  ))}
-                </div>
+          {/* Visual Studio Sprint Roadmap & Capability Matrix */}
+          <div className="rounded-3xl border border-white/[0.08] bg-[#0c0e17]/80 overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+            {/* Desktop 8-Week Sprint Ruler */}
+            <div className="hidden lg:grid lg:grid-cols-12 items-center border-b border-white/[0.08] bg-white/[0.02] px-7 py-3.5 text-[11px] font-mono uppercase tracking-[0.16em] text-white/45">
+              <div className="col-span-5">Capability Track</div>
+              <div className="col-span-4 grid grid-cols-4 text-center">
+                <span>W1–W2</span>
+                <span>W3–W4</span>
+                <span>W5–W6</span>
+                <span>W7–W8</span>
               </div>
-            ))}
+              <div className="col-span-3 text-right">Key Deliverables</div>
+            </div>
+
+            {/* Interactive Capability Tracks */}
+            <div className="divide-y divide-white/[0.07]">
+              <AnimatePresence mode="popLayout">
+                {filteredCapabilities.map((cap, idx) => (
+                  <motion.div
+                    layout
+                    key={cap.title}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.3, delay: idx * 0.03 }}
+                    className="group grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center px-5 sm:px-7 py-6 transition-colors duration-300 hover:bg-white/[0.025]"
+                  >
+                    {/* Left: Index + Category + Title + Description */}
+                    <div className="lg:col-span-5 flex items-start gap-4">
+                      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#07080d] font-mono text-xs font-bold text-[#fdbb11] transition-colors group-hover:border-[#fdbb11]/50 group-hover:bg-[#fdbb11]/10">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#fdbb11]/80">
+                          {cap.category}
+                        </span>
+                        <h3 className="mt-1 font-heading text-lg sm:text-xl font-bold text-white group-hover:text-[#fdbb11] transition-colors">
+                          {cap.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs sm:text-sm text-white/60 leading-relaxed">
+                          {cap.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Middle: Visual Gantt Timeline Track */}
+                    <div className="lg:col-span-4 flex flex-col gap-2">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-white/40 lg:hidden">
+                          Timeline
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fdbb11]/30 bg-[#fdbb11]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#fdbb11] ml-auto lg:ml-0">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#fdbb11] group-hover:animate-ping" />
+                          {cap.timeline}
+                        </span>
+                      </div>
+
+                      <div className="relative h-3 w-full rounded-full bg-white/[0.05] border border-white/[0.06] overflow-hidden">
+                        {/* Subtle quarter gridlines */}
+                        <div className="pointer-events-none absolute inset-0 grid grid-cols-4 divide-x divide-white/[0.06]">
+                          <div />
+                          <div />
+                          <div />
+                          <div />
+                        </div>
+                        {/* Proportional Duration Bar */}
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.6, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                          style={{
+                            left: `${cap.spanStart}%`,
+                            width: `${cap.spanWidth}%`,
+                            transformOrigin: "left",
+                          }}
+                          className="absolute inset-y-0.5 rounded-full bg-gradient-to-r from-[#e5a70b] via-[#fdbb11] to-[#ffe07d] shadow-[0_0_12px_rgba(253,187,17,0.45)] group-hover:brightness-110 transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Right: Deliverables */}
+                    <div className="lg:col-span-3 flex flex-wrap lg:justify-end gap-1.5">
+                      {cap.deliverables.map((del) => (
+                        <span
+                          key={del}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-[11px] text-white/75 group-hover:border-[#fdbb11]/25 transition-colors"
+                        >
+                          <Check className="h-3 w-3 shrink-0 text-[#fdbb11]" />
+                          {del}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
           </div>
 
           <div className="mt-10 flex justify-center">
@@ -715,92 +797,6 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
 
       {/* 6. CASE STUDIES / GEMS FROM OUR PAST */}
       <ServiceFeaturedWork featuredWork={data.featuredWork} />
-
-      {/* 7. WHAT OUR PARTNERS SAY (Named Testimonials — Ramotion Row 7) */}
-      <section className="py-16 lg:py-24 bg-[#0c0e17]/50 border-y border-white/[0.06]">
-        <Container>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11]">
-                WHAT OUR PARTNERS SAY
-              </p>
-              <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight">
-                Trusted by founders &amp; brand leaders
-              </h2>
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#fdbb11]/30 bg-[#fdbb11]/10 px-4 py-2 text-xs font-semibold text-[#fdbb11]">
-              <Star className="h-3.5 w-3.5 fill-[#fdbb11]" />
-              4.9 / 5 Average Partner Rating
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {TESTIMONIALS.map((item) => (
-              <div
-                key={item.company}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#07080d] p-7"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-[#fdbb11] mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-[#fdbb11]" />
-                    ))}
-                  </div>
-                  <p className="text-base text-white/85 leading-relaxed">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-bold text-white">{item.author}</p>
-                    <p className="text-xs text-white/55">{item.company}</p>
-                  </div>
-                  <span className="rounded-full bg-white/[0.05] px-3 py-1 text-xs font-semibold text-[#fdbb11]">
-                    {item.result}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 8. BRAND IDENTITY BENEFITS (Ramotion Row 8) */}
-      <section className="py-16 lg:py-24 border-b border-white/[0.06]">
-        <Container>
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11]">
-              BRAND IDENTITY BENEFITS
-            </p>
-            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight">
-              Why cohesive brand design compounds over time
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {BENEFITS.map((benefit) => {
-              const Icon = benefit.icon;
-              return (
-                <div
-                  key={benefit.title}
-                  className="rounded-2xl border border-white/[0.08] bg-[#0c0e17] p-6"
-                >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#fdbb11]/10 text-[#fdbb11]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 font-heading text-lg font-bold text-white">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-white/60 leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
 
       {/* 9. FAQ (Timelines & Deliverables — No Price Table) */}
       <ServiceFaq faq={data.faq} />

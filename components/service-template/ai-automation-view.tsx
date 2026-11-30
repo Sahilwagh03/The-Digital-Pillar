@@ -6,12 +6,15 @@ import {
   ArrowRight,
   Bot,
   Check,
+  Code2,
   Cpu,
   Database,
   Layers,
   MessageSquare,
+  Mic,
   ShieldCheck,
-  Star,
+  Terminal,
+  Webhook,
   Workflow,
   X,
   Zap,
@@ -90,52 +93,96 @@ const CASE_STUDIES = [
   },
 ];
 
-const TECH_STACK_CATEGORIES = [
+interface TechTool {
+  name: string;
+  logo?: string;
+  icon?: typeof Database;
+}
+
+const TECH_STACK_CATEGORIES: {
+  category: string;
+  tag: string;
+  icon: typeof Database;
+  tools: TechTool[];
+}[] = [
   {
-    category: "CRM",
-    icon: Database,
-    tools: ["HubSpot", "Zoho CRM", "Monday.com", "GoHighLevel"],
-  },
-  {
-    category: "Project Management",
-    icon: Layers,
-    tools: ["Monday.com", "Airtable", "ClickUp", "Notion"],
-  },
-  {
-    category: "Custom Scripting",
-    icon: Cpu,
-    tools: ["JavaScript / TS", "Python", "RAG Pipelines", "Webhooks & REST"],
+    category: "Automation & Messaging",
+    tag: "ORCHESTRATION",
+    icon: Workflow,
+    tools: [
+      { name: "n8n", logo: "/images/ai-logos/n8n.svg" },
+      { name: "Make.com", logo: "/images/ai-logos/make.svg" },
+      { name: "Zapier", logo: "/images/ai-logos/zapier.svg" },
+      { name: "WhatsApp API", logo: "/images/ai-logos/whatsapp.svg" },
+    ],
   },
   {
     category: "Artificial Intelligence",
+    tag: "LLM & VOICE",
     icon: Bot,
-    tools: ["Claude", "ChatGPT / OpenAI", "Voice AI", "Prompt Guardrails"],
+    tools: [
+      { name: "Claude", logo: "/images/ai-logos/claude.svg" },
+      { name: "OpenAI / GPT", logo: "/images/ai-logos/openai.svg" },
+      { name: "Voice AI", icon: Mic },
+      { name: "Prompt Guardrails", icon: ShieldCheck },
+    ],
   },
   {
-    category: "Automation & Messaging",
-    icon: Workflow,
-    tools: ["Make.com", "n8n", "Zapier", "WhatsApp Business API"],
+    category: "CRM & Revenue Ops",
+    tag: "PIPELINES",
+    icon: Database,
+    tools: [
+      { name: "HubSpot", logo: "/images/ai-logos/hubspot.svg" },
+      { name: "Zoho CRM", icon: Database },
+      { name: "GoHighLevel", icon: Zap },
+      { name: "Monday.com", icon: Layers },
+    ],
+  },
+  {
+    category: "Workspaces & Data",
+    tag: "STATE & OPS",
+    icon: Layers,
+    tools: [
+      { name: "Airtable", logo: "/images/ai-logos/airtable.svg" },
+      { name: "Notion", icon: Layers },
+      { name: "ClickUp", icon: Activity },
+      { name: "Monday.com", icon: Database },
+    ],
+  },
+  {
+    category: "Custom Engineering",
+    tag: "CODE & APIS",
+    icon: Cpu,
+    tools: [
+      { name: "TypeScript / JS", icon: Code2 },
+      { name: "Python", icon: Terminal },
+      { name: "RAG Pipelines", icon: Cpu },
+      { name: "Webhooks & REST", icon: Webhook },
+    ],
   },
 ];
 
-const PARTNERSHIP_BADGES = [
+const ARCHITECTURE_PILLARS = [
   {
-    badge: "WORKFLOW ARCHITECTURE",
-    title: "Make.com & n8n Specialists",
+    badge: "ORCHESTRATION LAYER",
+    logos: ["/images/ai-logos/n8n.svg", "/images/ai-logos/make.svg"],
+    title: "n8n & Make.com Workflows",
     detail:
-      "Production-grade multi-step scenarios with error handling, retries, and zero silent failures across your entire stack.",
+      "Deterministic multi-step pipelines with retry queues, dead-letter error handling, and webhook signature verification.",
   },
   {
-    badge: "ENTERPRISE AI",
+    badge: "REASONING & RAG",
+    logos: ["/images/ai-logos/claude.svg", "/images/ai-logos/openai.svg"],
     title: "Claude & OpenAI Systems",
     detail:
-      "Deterministic LLM routing, structured JSON outputs, and brand-grounded RAG knowledge bases built for reliability.",
+      "Structured JSON schemas, tool-calling agents, and vector-backed RAG grounded in your internal SOPs and catalog.",
   },
   {
-    badge: "CRM & WHATSAPP OPS",
-    title: "HubSpot, Zoho & WhatsApp API",
+    badge: "DATA & MESSAGING",
+    logos: ["/images/ai-logos/hubspot.svg", "/images/ai-logos/whatsapp.svg"],
+    title: "HubSpot, Airtable & WhatsApp API",
     detail:
-      "Built directly inside your own accounts so you retain 100% data ownership, full access, and zero vendor lock-in.",
+      "Deployed directly inside your own cloud, CRM, and API keys—giving you 100% ownership and zero vendor lock-in.",
   },
 ];
 
@@ -294,7 +341,118 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
         </Container>
       </section>
 
-      {/* 2. OUR APPROACH — 4-Phase Done-for-You Process */}
+      {/* 2. TECHNOLOGY WE SPECIALIZE IN — Tech-Oriented Architecture Stack */}
+      <section
+        id="tech-stack"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
+      >
+        <Container size="lg">
+          <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+            <span className="inline-block text-xs font-mono font-semibold tracking-[0.16em] uppercase text-[#fdbb11] mb-3">
+              SYSTEM ARCHITECTURE &amp; TECH STACK
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12]">
+              Technology we{" "}
+              <span className="text-[#fdbb11]">specialize in.</span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-neutral-300 font-primary">
+              Production-grade orchestration, LLM reasoning, and CRM pipelines
+              engineered directly inside your own infrastructure.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+            {TECH_STACK_CATEGORIES.map((group) => {
+              const CategoryIcon = group.icon;
+              return (
+                <div
+                  key={group.category}
+                  className="group rounded-2xl bg-[#0c0e17]/85 border border-white/10 hover:border-[#fdbb11]/35 p-5 transition-colors duration-300"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#fdbb11]/85">
+                      {group.tag}
+                    </span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#fdbb11]/12 text-[#fdbb11]">
+                      <CategoryIcon className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-white font-primary mb-4">
+                    {group.category}
+                  </h3>
+
+                  <div className="space-y-2">
+                    {group.tools.map((tool) => {
+                      const ToolIcon = tool.icon;
+                      return (
+                        <div
+                          key={tool.name}
+                          className="flex items-center gap-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] px-2.5 py-2 text-xs text-neutral-200 transition-colors group-hover:border-white/15"
+                        >
+                          {tool.logo ? (
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/[0.07] p-1">
+                              <img
+                                src={tool.logo}
+                                alt={tool.name}
+                                className="h-full w-full object-contain"
+                              />
+                            </span>
+                          ) : ToolIcon ? (
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#fdbb11]/10 text-[#fdbb11]">
+                              <ToolIcon className="w-3 h-3" />
+                            </span>
+                          ) : null}
+                          <span className="font-medium truncate">{tool.name}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Core Infrastructure & Stack Architecture */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {ARCHITECTURE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl bg-[#0c0e17]/90 border border-white/10 hover:border-[#fdbb11]/35 p-6 transition-colors duration-300"
+              >
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.16em] text-[#fdbb11]">
+                    {pillar.badge}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {pillar.logos.map((logo) => (
+                      <span
+                        key={logo}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] p-1.5"
+                      >
+                        <img
+                          src={logo}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-full w-full object-contain"
+                        />
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <h4 className="text-base font-bold text-white font-primary mb-2">
+                  {pillar.title}
+                </h4>
+                <p className="text-xs sm:text-sm text-neutral-300 font-primary leading-relaxed">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 3. OUR APPROACH — 4-Phase Done-for-You Process */}
       <section
         data-nav-theme="dark"
         className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
@@ -406,91 +564,6 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
                 </div>
               </article>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 5. TECHNOLOGY WE SPECIALIZE IN + PARTNERSHIPS */}
-      <section
-        data-nav-theme="dark"
-        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
-      >
-        <Container size="lg">
-          <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
-            <span className="inline-block text-xs font-semibold tracking-[0.12em] uppercase text-[#fdbb11] mb-3">
-              TECH STACK
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12]">
-              Technology we{" "}
-              <span className="text-[#fdbb11]">specialize in.</span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-neutral-300 font-primary">
-              Get the perfect technology setup for your business—connected to
-              the tools you already use.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
-            {TECH_STACK_CATEGORIES.map((group) => {
-              const Icon = group.icon;
-              return (
-                <div
-                  key={group.category}
-                  className="rounded-2xl bg-[#0c0e17]/80 border border-white/10 p-5"
-                >
-                  <div className="flex items-center gap-2.5 mb-4">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fdbb11]/15 text-[#fdbb11]">
-                      <Icon className="w-4 h-4" />
-                    </span>
-                    <h3 className="text-sm font-bold text-white font-primary">
-                      {group.category}
-                    </h3>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 text-xs text-neutral-300"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Partnerships Sub-section */}
-          <div className="pt-8 border-t border-white/10">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="inline-block text-xs font-semibold tracking-[0.12em] uppercase text-[#fdbb11] mb-2">
-                PARTNERSHIPS &amp; PLATFORM MASTERY
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white font-primary">
-                Certified expertise across{" "}
-                <span className="text-[#fdbb11]">modern automation stacks.</span>
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {PARTNERSHIP_BADGES.map((partner) => (
-                <div
-                  key={partner.title}
-                  className="rounded-3xl bg-[#0c0e17]/90 border border-[#fdbb11]/25 p-6 sm:p-7"
-                >
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#fdbb11] mb-2">
-                    {partner.badge}
-                  </span>
-                  <h4 className="text-lg font-bold text-white font-primary mb-2">
-                    {partner.title}
-                  </h4>
-                  <p className="text-sm text-neutral-300 font-primary leading-relaxed">
-                    {partner.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </Container>
       </section>
@@ -624,115 +697,8 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
         </Container>
       </section>
 
-      {/* 8. VERIFIED CLIENT REVIEWS (Axe: Clutch Reviews) */}
-      <section
-        data-nav-theme="dark"
-        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
-      >
-        <Container size="lg">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
-            <div>
-              <span className="inline-block text-xs font-semibold tracking-[0.12em] uppercase text-[#fdbb11] mb-2">
-                VERIFIED REVIEWS
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-primary">
-                Trusted by{" "}
-                <span className="text-[#fdbb11]">operators &amp; founders.</span>
-              </h2>
-            </div>
-
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#fdbb11]/35 bg-[#fdbb11]/10 px-4 py-2 self-start">
-              <div className="flex items-center gap-0.5 text-[#fdbb11]">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-3.5 h-3.5 fill-current" />
-                ))}
-              </div>
-              <span className="text-xs font-bold text-white">
-                4.9 / 5 Verified Rating
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {VERIFIED_REVIEWS.map((review) => (
-              <div
-                key={review.company}
-                className="rounded-3xl bg-[#0c0e17]/80 border border-white/10 p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-0.5 text-[#fdbb11]">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star key={s} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-                      <ShieldCheck className="w-3 h-3" />
-                      Verified Review
-                    </span>
-                  </div>
-                  <p className="text-sm text-neutral-200 leading-relaxed">
-                    &ldquo;{review.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-white/10">
-                  <p className="text-xs font-bold text-white">{review.role}</p>
-                  <p className="text-[11px] text-neutral-400">{review.company}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* 9. FAQ */}
       <ServiceFaq faq={data.faq} />
-
-      {/* 10. REACH OPERATIONAL EXCELLENCE — Not Hiring Us vs. Versus Hiring Us + Booking Form */}
-      <section
-        data-nav-theme="dark"
-        className="w-full pt-12 sm:pt-16 pb-4 border-t border-white/10"
-      >
-        <Container size="lg">
-          <div className="rounded-3xl bg-[#0c0e17]/90 border border-white/10 p-7 sm:p-10">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="inline-block text-xs font-semibold tracking-[0.12em] uppercase text-[#fdbb11] mb-2">
-                REACH OPERATIONAL EXCELLENCE
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-primary">
-                You&apos;re a few systems away from{" "}
-                <span className="text-[#fdbb11]">doubling your capacity.</span>
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-white/[0.02] border border-white/10 p-6">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-neutral-400 mb-3">
-                  <Activity className="w-4 h-4 text-red-400" />
-                  Not Hiring Us
-                </span>
-                <p className="text-sm text-neutral-300 leading-relaxed">
-                  Waste time on manual follow-ups, break fragile DIY workflows,
-                  get low team adoption, and miss hidden operational
-                  opportunities.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-[#fdbb11]/[0.06] border border-[#fdbb11]/35 p-6">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#fdbb11] mb-3">
-                  <MessageSquare className="w-4 h-4" />
-                  Versus Hiring Us
-                </span>
-                <p className="text-sm text-neutral-200 leading-relaxed">
-                  Actually solve bottlenecks, ship 10X faster in 7–14 days, and
-                  give your team clean processes they love using.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
 
       <ServiceCloseAndForm
         serviceName={data.name}

@@ -39,7 +39,7 @@ export function ServiceHeroMedia({
           <div
             key={item.id || `${item.src}-${index}`}
             className={cn(
-              "group service-img overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl border border-white/[0.08] bg-neutral-950 shadow-2xl transition-all duration-500 hover:border-[#fdbb11]/30",
+              "group service-img overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl border border-white/[0.08] bg-neutral-950 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:border-[#fdbb11]/35 hover:shadow-[0_24px_60px_rgba(253,187,17,0.12)]",
               stepClass
             )}
           >

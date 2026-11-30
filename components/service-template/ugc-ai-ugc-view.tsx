@@ -395,15 +395,19 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
                 <div className="relative w-full max-w-[460px] h-[380px] sm:h-[420px] flex items-center justify-center">
                   {/* Left Flanking Card */}
                   {prevTake && (
-                    <button
+                    <motion.button
                       type="button"
+                      animate={{ y: [0, -5, 0] }}
+                      transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                      whileHover={{ y: -8, scale: 1.03, opacity: 0.9 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() =>
                         handleSelectTake(
                           (safeTakeIdx - 1 + heroTakes.length) % heroTakes.length
                         )
                       }
                       aria-label={`Switch to ${prevTake.title}`}
-                      className="hidden sm:block absolute left-3 md:left-5 w-[165px] sm:w-[185px] h-[295px] sm:h-[330px] -rotate-6 rounded-[2rem] p-[5px] bg-black/90 border border-white/10 opacity-55 hover:opacity-80 transition-all duration-300 shadow-2xl cursor-pointer z-0"
+                      className="hidden sm:block absolute left-3 md:left-5 w-[165px] sm:w-[185px] h-[295px] sm:h-[330px] -rotate-6 rounded-[2rem] p-[5px] bg-black/90 border border-white/10 opacity-55 shadow-2xl cursor-pointer z-0"
                     >
                       <div className="w-full h-full rounded-[1.7rem] overflow-hidden bg-[#07080d]">
                         <img
@@ -412,16 +416,20 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
                           className="w-full h-full object-cover brightness-75"
                         />
                       </div>
-                    </button>
+                    </motion.button>
                   )}
 
                   {/* Right Flanking Card */}
                   {nextTake && (
-                    <button
+                    <motion.button
                       type="button"
+                      animate={{ y: [0, 5, 0] }}
+                      transition={{ duration: 4.9, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                      whileHover={{ y: -8, scale: 1.03, opacity: 0.9 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => handleSelectTake((safeTakeIdx + 1) % heroTakes.length)}
                       aria-label={`Switch to ${nextTake.title}`}
-                      className="hidden sm:block absolute right-3 md:right-5 w-[165px] sm:w-[185px] h-[295px] sm:h-[330px] rotate-6 rounded-[2rem] p-[5px] bg-black/90 border border-white/10 opacity-55 hover:opacity-80 transition-all duration-300 shadow-2xl cursor-pointer z-0"
+                      className="hidden sm:block absolute right-3 md:right-5 w-[165px] sm:w-[185px] h-[295px] sm:h-[330px] rotate-6 rounded-[2rem] p-[5px] bg-black/90 border border-white/10 opacity-55 shadow-2xl cursor-pointer z-0"
                     >
                       <div className="w-full h-full rounded-[1.7rem] overflow-hidden bg-[#07080d]">
                         <img
@@ -430,7 +438,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
                           className="w-full h-full object-cover brightness-75"
                         />
                       </div>
-                    </button>
+                    </motion.button>
                   )}
 
                   {/* Center Active Smartphone Frame */}
@@ -465,7 +473,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
 
                       {/* Top Take Indicator Pill */}
                       <div className="absolute top-9 left-3.5 z-20 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#07080d]/80 backdrop-blur-md border border-white/15">
-                        <span className="w-2 h-2 rounded-full bg-[#fdbb11] shadow-[0_0_8px_#fdbb11]" />
+                        <span className="w-2 h-2 rounded-full bg-[#fdbb11] shadow-[0_0_8px_#fdbb11] animate-pulse" />
                         <span className="text-[10px] font-bold uppercase tracking-wider text-white">
                           TAKE {safeTakeIdx + 1} OF {heroTakes.length}
                         </span>
@@ -553,7 +561,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
       <ServiceProofBar proofBar={data.proofBar} />
 
       {/* 3. Brand Marquee */}
-      <BrandsWeMoved />
+      <BrandsWeMoved compact />
 
       {/* 4. Filterable UGC & AI UGC Ad Library (Admiral Media inspired) */}
       <section id="featured-work" className="py-16 md:py-24 border-t border-white/[0.06]">

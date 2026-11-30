@@ -213,7 +213,193 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
       {/* 1. HERO — Original ServiceHero (compact so website previews are visible above the fold) */}
       <ServiceHero hero={data.hero} compact />
 
-      {/* 2. BETTER STRATEGY DIAGNOSIS — Huemor Row 4 */}
+      {/* 2. INSTANT WEBSITE ESTIMATE — Self-Serve Estimator to remove price friction */}
+      <section
+        id="website-estimator"
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
+      >
+        <Container size="lg">
+          <div className="max-w-3xl mb-10">
+            <span className="inline-block text-xs font-semibold tracking-[0.08em] uppercase text-[#fdbb11] mb-3">
+              INSTANT WEBSITE ESTIMATE
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12] mb-3">
+              Transparent Investment,{" "}
+              <span className="text-[#fdbb11]">Zero Guesswork</span>
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-300 font-primary">
+              Select your build type, page scope, and growth add-ons to see a
+              realistic budget band and launch timeline before we ever get on a
+              call.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Configurator */}
+            <div className="lg:col-span-7 h-full flex flex-col justify-between space-y-7 rounded-3xl bg-[#0c0e17]/80 border border-white/10 p-6 sm:p-8">
+              {/* Step 1: Build Type */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-3">
+                  1. Website Type
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {BUILD_TYPES.map((type) => {
+                    const active = buildTypeId === type.id;
+                    return (
+                      <button
+                        key={type.id}
+                        type="button"
+                        onClick={() => setBuildTypeId(type.id)}
+                        className={cn(
+                          "text-left rounded-2xl p-4 border transition-all cursor-pointer",
+                          active
+                            ? "bg-[#fdbb11]/10 border-[#fdbb11] text-white"
+                            : "bg-white/[0.02] border-white/10 text-neutral-300 hover:border-white/25"
+                        )}
+                      >
+                        <p className="text-sm font-bold font-primary mb-1">
+                          {type.label}
+                        </p>
+                        <p className="text-xs text-neutral-400 leading-snug">
+                          {type.desc}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 2: Page Scope */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-3">
+                  2. Page Scope
+                </p>
+                <div className="grid grid-cols-3 gap-3">
+                  {PAGE_SCOPES.map((scope) => {
+                    const active = pageScopeId === scope.id;
+                    return (
+                      <button
+                        key={scope.id}
+                        type="button"
+                        onClick={() => setPageScopeId(scope.id)}
+                        className={cn(
+                          "rounded-2xl py-3 px-4 border text-xs sm:text-sm font-semibold transition-all cursor-pointer",
+                          active
+                            ? "bg-[#fdbb11] border-[#fdbb11] text-[#07080d]"
+                            : "bg-white/[0.02] border-white/10 text-neutral-300 hover:border-white/25"
+                        )}
+                      >
+                        {scope.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 3: Add-ons */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-3">
+                  3. Growth & Conversion Add-Ons
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {ADDON_OPTIONS.map((addon) => {
+                    const active = selectedAddons.includes(addon.id);
+                    return (
+                      <button
+                        key={addon.id}
+                        type="button"
+                        onClick={() => toggleAddon(addon.id)}
+                        className={cn(
+                          "flex items-center justify-between gap-3 rounded-2xl p-3.5 border text-left transition-all cursor-pointer",
+                          active
+                            ? "bg-[#fdbb11]/10 border-[#fdbb11]/60 text-white"
+                            : "bg-white/[0.02] border-white/10 text-neutral-300 hover:border-white/25"
+                        )}
+                      >
+                        <span className="text-xs sm:text-sm font-medium">
+                          {addon.label}
+                        </span>
+                        <span
+                          className={cn(
+                            "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                            active
+                              ? "bg-[#fdbb11] border-[#fdbb11] text-[#07080d]"
+                              : "border-white/20 text-transparent"
+                          )}
+                        >
+                          <Check className="w-3 h-3" />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Live Output */}
+            <div className="lg:col-span-5 h-full flex flex-col justify-between rounded-3xl bg-[#0c0e17]/95 border border-[#fdbb11]/40 p-7 sm:p-8 shadow-[0_0_40px_rgba(253,187,17,0.08)]">
+              <div>
+                <span className="inline-block text-xs font-semibold tracking-[0.08em] uppercase text-[#fdbb11] mb-2">
+                  ESTIMATED INVESTMENT BAND
+                </span>
+                <p className="text-4xl sm:text-5xl font-bold text-white font-primary mb-2">
+                  {estimate.minLabel} – {estimate.maxLabel}
+                </p>
+                <p className="text-sm text-neutral-400 mb-6">
+                  Estimated launch timeline:{" "}
+                  <span className="text-white font-semibold">
+                    {estimate.timeline}
+                  </span>
+                </p>
+
+                <div className="space-y-3 border-t border-white/10 pt-5 mb-7 text-sm">
+                  <div className="flex items-center justify-between text-neutral-300">
+                    <span>Selected tier</span>
+                    <span className="font-semibold text-white">
+                      {estimate.buildLabel}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-neutral-300">
+                    <span>Page scope</span>
+                    <span className="font-semibold text-white">
+                      {estimate.scopeLabel}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-neutral-300">
+                    <span>Growth add-ons</span>
+                    <span className="font-semibold text-white">
+                      {estimate.addonCount} selected
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-neutral-300">
+                    <span>Ownership</span>
+                    <span className="font-semibold text-[#fdbb11]">
+                      100% Code & CMS Handover
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <Link
+                  href="#service-booking-form"
+                  className="inline-flex items-center justify-center gap-2 w-full py-4 rounded-full bg-[#fdbb11] hover:bg-[#e5a800] text-[#07080d] font-bold text-sm sm:text-base transition-colors"
+                >
+                  Book A Strategy Session
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <p className="text-[11px] text-neutral-400 text-center mt-3">
+                  Includes a free site structure & conversion plan before you
+                  commit.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 3. BETTER STRATEGY DIAGNOSIS — Huemor Row 4 */}
       <section
         data-nav-theme="dark"
         className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
@@ -461,192 +647,6 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
         ctaText={data.framework.ctaText || data.hero.primaryCtaLabel}
         ctaHref={data.framework.ctaHref || "#service-booking-form"}
       />
-
-      {/* 9. INSTANT WEBSITE ESTIMATE — Self-Serve Estimator to remove price friction */}
-      <section
-        id="website-estimator"
-        data-nav-theme="dark"
-        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
-      >
-        <Container size="lg">
-          <div className="max-w-3xl mb-10">
-            <span className="inline-block text-xs font-semibold tracking-[0.08em] uppercase text-[#fdbb11] mb-3">
-              INSTANT WEBSITE ESTIMATE
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12] mb-3">
-              Transparent Investment,{" "}
-              <span className="text-[#fdbb11]">Zero Guesswork</span>
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-300 font-primary">
-              Select your build type, page scope, and growth add-ons to see a
-              realistic budget band and launch timeline before we ever get on a
-              call.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left Configurator */}
-            <div className="lg:col-span-7 h-full flex flex-col justify-between space-y-7 rounded-3xl bg-[#0c0e17]/80 border border-white/10 p-6 sm:p-8">
-              {/* Step 1: Build Type */}
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-3">
-                  1. Website Type
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {BUILD_TYPES.map((type) => {
-                    const active = buildTypeId === type.id;
-                    return (
-                      <button
-                        key={type.id}
-                        type="button"
-                        onClick={() => setBuildTypeId(type.id)}
-                        className={cn(
-                          "text-left rounded-2xl p-4 border transition-all cursor-pointer",
-                          active
-                            ? "bg-[#fdbb11]/10 border-[#fdbb11] text-white"
-                            : "bg-white/[0.02] border-white/10 text-neutral-300 hover:border-white/25"
-                        )}
-                      >
-                        <p className="text-sm font-bold font-primary mb-1">
-                          {type.label}
-                        </p>
-                        <p className="text-xs text-neutral-400 leading-snug">
-                          {type.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Step 2: Page Scope */}
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-3">
-                  2. Page Scope
-                </p>
-                <div className="grid grid-cols-3 gap-3">
-                  {PAGE_SCOPES.map((scope) => {
-                    const active = pageScopeId === scope.id;
-                    return (
-                      <button
-                        key={scope.id}
-                        type="button"
-                        onClick={() => setPageScopeId(scope.id)}
-                        className={cn(
-                          "rounded-2xl py-3 px-4 border text-xs sm:text-sm font-semibold transition-all cursor-pointer",
-                          active
-                            ? "bg-[#fdbb11] border-[#fdbb11] text-[#07080d]"
-                            : "bg-white/[0.02] border-white/10 text-neutral-300 hover:border-white/25"
-                        )}
-                      >
-                        {scope.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Step 3: Add-ons */}
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-3">
-                  3. Growth & Conversion Add-Ons
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {ADDON_OPTIONS.map((addon) => {
-                    const active = selectedAddons.includes(addon.id);
-                    return (
-                      <button
-                        key={addon.id}
-                        type="button"
-                        onClick={() => toggleAddon(addon.id)}
-                        className={cn(
-                          "flex items-center justify-between gap-3 rounded-2xl p-3.5 border text-left transition-all cursor-pointer",
-                          active
-                            ? "bg-[#fdbb11]/10 border-[#fdbb11]/60 text-white"
-                            : "bg-white/[0.02] border-white/10 text-neutral-300 hover:border-white/25"
-                        )}
-                      >
-                        <span className="text-xs sm:text-sm font-medium">
-                          {addon.label}
-                        </span>
-                        <span
-                          className={cn(
-                            "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                            active
-                              ? "bg-[#fdbb11] border-[#fdbb11] text-[#07080d]"
-                              : "border-white/20 text-transparent"
-                          )}
-                        >
-                          <Check className="w-3 h-3" />
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Live Output */}
-            <div className="lg:col-span-5 h-full flex flex-col justify-between rounded-3xl bg-[#0c0e17]/95 border border-[#fdbb11]/40 p-7 sm:p-8 shadow-[0_0_40px_rgba(253,187,17,0.08)]">
-              <div>
-                <span className="inline-block text-xs font-semibold tracking-[0.08em] uppercase text-[#fdbb11] mb-2">
-                  ESTIMATED INVESTMENT BAND
-                </span>
-                <p className="text-4xl sm:text-5xl font-bold text-white font-primary mb-2">
-                  {estimate.minLabel} – {estimate.maxLabel}
-                </p>
-                <p className="text-sm text-neutral-400 mb-6">
-                  Estimated launch timeline:{" "}
-                  <span className="text-white font-semibold">
-                    {estimate.timeline}
-                  </span>
-                </p>
-
-                <div className="space-y-3 border-t border-white/10 pt-5 mb-7 text-sm">
-                  <div className="flex items-center justify-between text-neutral-300">
-                    <span>Selected tier</span>
-                    <span className="font-semibold text-white">
-                      {estimate.buildLabel}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-neutral-300">
-                    <span>Page scope</span>
-                    <span className="font-semibold text-white">
-                      {estimate.scopeLabel}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-neutral-300">
-                    <span>Growth add-ons</span>
-                    <span className="font-semibold text-white">
-                      {estimate.addonCount} selected
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-neutral-300">
-                    <span>Ownership</span>
-                    <span className="font-semibold text-[#fdbb11]">
-                      100% Code & CMS Handover
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <Link
-                  href="#service-booking-form"
-                  className="inline-flex items-center justify-center gap-2 w-full py-4 rounded-full bg-[#fdbb11] hover:bg-[#e5a800] text-[#07080d] font-bold text-sm sm:text-base transition-colors"
-                >
-                  Book A Strategy Session
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <p className="text-[11px] text-neutral-400 text-center mt-3">
-                  Includes a free site structure & conversion plan before you
-                  commit.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
 
       {/* 10. WEB DESIGN FAQ */}
       <ServiceFaq faq={data.faq} />

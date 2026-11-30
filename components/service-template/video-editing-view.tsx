@@ -289,7 +289,7 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
               transition={{ duration: 0.5, delay: 0.12 }}
               className="lg:col-span-6"
             >
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+              <div className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 hover:border-[#fdbb11]/35 bg-black transition-all duration-300 hover:shadow-[0_20px_50px_rgba(253,187,17,0.1)]">
                 {activeMedia?.src ? (
                   <video
                     ref={heroVideoRef}
@@ -312,7 +312,7 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
                   type="button"
                   onClick={() => setIsMuted((m) => !m)}
                   aria-label={isMuted ? "Unmute video" : "Mute video"}
-                  className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white hover:text-[#fdbb11] transition-colors"
+                  className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white hover:text-[#fdbb11] hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 >
                   {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                 </button>
@@ -326,7 +326,7 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
       <ServiceProofBar proofBar={data.proofBar} />
 
       {/* 3. BRAND MARQUEE */}
-      <BrandsWeMoved />
+      <BrandsWeMoved compact />
 
       {/* 4. 3-STEP HOW IT WORKS */}
       <section

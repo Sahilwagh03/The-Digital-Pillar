@@ -25,7 +25,6 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { MediaCard } from "@/components/ui/media-card";
-import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFaq } from "./service-faq";
 import { ServiceData } from "@/constants/services";
@@ -379,11 +378,13 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
                   const badge = HERO_METRIC_BADGES[idx] || HERO_METRIC_BADGES[0];
 
                   return (
-                    <div
+                    <motion.div
                       key={item.id}
                       onMouseEnter={() => setActiveHeroCard(idx)}
+                      whileHover={{ y: -6 }}
+                      transition={{ type: "spring", stiffness: 280, damping: 22 }}
                       className={cn(
-                        "group relative overflow-hidden rounded-2xl border bg-[#0d0f17] transition-all duration-300",
+                        "group relative overflow-hidden rounded-2xl border bg-[#0d0f17] transition-colors duration-300 cursor-pointer",
                         isCenter
                           ? "border-[#fdbb11]/60 shadow-[0_0_30px_rgba(253,187,17,0.18)] scale-[1.03] z-10 aspect-[9/15]"
                           : "border-white/10 opacity-85 hover:opacity-100 aspect-[9/14]"
@@ -417,7 +418,7 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
                           {badge.label}
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -447,9 +448,6 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
 
       {/* 2. PROOF BAR */}
       <ServiceProofBar proofBar={data.proofBar} />
-
-      {/* 3. BRAND MARQUEE */}
-      <BrandsWeMoved />
 
       {/* 4. 3-PILLAR OPERATING SYSTEM (Ubiquitous: Strategy, Logistics, Performance) */}
       <section
