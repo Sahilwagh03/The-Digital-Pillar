@@ -117,12 +117,22 @@ export function FeaturedWorkCardsInline({
 
         <div
           ref={scrollRef}
-          className="flex gap-5 sm:gap-7 overflow-x-auto no-scrollbar scroll-smooth py-8 -mx-4 px-4 sm:mx-0 sm:px-0 cursor-grab active:cursor-grabbing"
+          className={cn(
+            "py-8",
+            items.length <= 3
+              ? "flex gap-5 overflow-x-auto no-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible"
+              : "flex gap-5 sm:gap-7 overflow-x-auto no-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 cursor-grab active:cursor-grabbing"
+          )}
         >
           {items.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="w-[300px] sm:w-[370px] lg:w-[410px] h-[520px] sm:h-[580px] shrink-0 rounded-3xl overflow-hidden relative group border border-white/10 bg-neutral-950 transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between p-6 sm:p-8"
+              className={cn(
+                "h-[500px] sm:h-[550px] rounded-3xl overflow-hidden relative group border border-white/10 bg-neutral-950 transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between p-5 sm:p-6 lg:p-7",
+                items.length <= 3
+                  ? "w-[300px] sm:w-[360px] shrink-0 lg:w-auto lg:min-w-0"
+                  : "w-[300px] sm:w-[370px] lg:w-[410px] shrink-0"
+              )}
             >
               <MediaCard
                 src={item.videoSrc || item.imageSrc}
@@ -139,20 +149,15 @@ export function FeaturedWorkCardsInline({
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 flex items-start justify-between gap-2">
-                <span className="text-[11px] font-mono tracking-wider uppercase text-neutral-200 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[10px] sm:text-[11px] font-mono tracking-wider uppercase text-neutral-200 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
                   {item.category}
                 </span>
 
                 {item.metric && (
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fdbb11]/15 border border-[#fdbb11]/35 text-[#fdbb11] text-xs font-mono font-semibold backdrop-blur-md shadow-[0_0_12px_rgba(253,187,17,0.25)]">
-                    <TrendingUp className="w-3.5 h-3.5" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fdbb11]/15 border border-[#fdbb11]/35 text-[#fdbb11] text-[10px] sm:text-[11px] font-mono font-semibold backdrop-blur-md shadow-[0_0_12px_rgba(253,187,17,0.25)] whitespace-nowrap">
+                    <TrendingUp className="w-3 h-3 shrink-0" />
                     <span>{item.metric}</span>
-                    {item.metricLabel && (
-                      <span className="text-[10px] text-neutral-300 font-normal ml-0.5">
-                        &bull; {item.metricLabel}
-                      </span>
-                    )}
                   </div>
                 )}
               </div>

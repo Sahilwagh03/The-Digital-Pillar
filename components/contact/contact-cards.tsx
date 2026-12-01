@@ -28,7 +28,7 @@ export function ContactCards() {
     <section
       id="contact-info-cards"
       data-nav-theme="dark"
-      className="relative w-full bg-transparent text-white pt-6 sm:pt-8 lg:pt-12 pb-12 sm:pb-16 lg:pb-32 border-t border-white/5"
+      className="relative w-full bg-transparent text-white pt-6 sm:pt-8 lg:pt-12 border-t border-white/5"
     >
       <Container size="lg">
         <motion.div

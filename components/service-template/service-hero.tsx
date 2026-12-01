@@ -7,16 +7,30 @@ import { Container } from "@/components/ui/container";
 import { ServiceHeroData } from "@/constants/services";
 import { ServiceHeroMedia } from "./service-hero-media";
 import { ServiceHeroStackedCards } from "./service-hero-stacked-cards";
-import { ServiceHeroPhoneStories } from "./service-hero-phone-stories";
+import {
+  ServiceHeroPhoneStories,
+  type PhoneStoryMetaItem,
+} from "./service-hero-phone-stories";
 import { cn } from "@/lib/utils";
 
 interface ServiceHeroProps {
   hero: ServiceHeroData;
   compact?: boolean;
   leftBottom?: React.ReactNode;
+  phoneStoriesMeta?: PhoneStoryMetaItem[];
+  phoneStoriesBadge?: {
+    title: string;
+    subtitle: string;
+  };
 }
 
-export function ServiceHero({ hero, compact = false, leftBottom }: ServiceHeroProps) {
+export function ServiceHero({
+  hero,
+  compact = false,
+  leftBottom,
+  phoneStoriesMeta,
+  phoneStoriesBadge,
+}: ServiceHeroProps) {
   const fullHeadline = `${hero.titleLine1} ${hero.titleLine2}`.trim();
   const primaryCtaLabel = hero.primaryCtaLabel || "Book a free call";
   const secondaryCtaLabel = hero.secondaryCtaLabel || "See our work";
@@ -227,7 +241,11 @@ export function ServiceHero({ hero, compact = false, leftBottom }: ServiceHeroPr
             >
               {hero.media && hero.media.length > 0 && (
                 isPhoneRightLayout ? (
-                  <ServiceHeroPhoneStories media={hero.media} />
+                  <ServiceHeroPhoneStories
+                    media={hero.media}
+                    storyMeta={phoneStoriesMeta}
+                    partnerBadge={phoneStoriesBadge}
+                  />
                 ) : (
                   <ServiceHeroStackedCards
                     media={hero.media}

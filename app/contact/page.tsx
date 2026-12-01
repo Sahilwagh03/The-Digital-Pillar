@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   ContactHero,
-  ContactFormSection,
   ContactCards,
 } from "@/components/contact";
 
@@ -31,7 +30,6 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen flex flex-col bg-transparent text-white">
       <ContactHero />
-      <ContactFormSection />
       <ContactCards />
     </main>
   );

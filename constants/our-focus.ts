@@ -59,7 +59,7 @@ export const OUR_FOCUS_CONTENT: OurFocusContent = {
     {
       id: "ugc",
       number: "04",
-      title: "UGC and AI UGC",
+      title: "AI UGC",
       imageSrc: "/images/services/ugc.jpg",
       imageAlt: "Creator UGC and generated AI UGC ad content",
       descriptionLines: [
@@ -119,7 +119,7 @@ export const OUR_FOCUS_CONTENT: OurFocusContent = {
     {
       id: "content-creation",
       number: "09",
-      title: "Content Creation",
+      title: "Content Strategy",
       imageSrc: "/images/services/creator-content.jpg",
       imageAlt: "Photo and video shoots for brands",
       descriptionLines: [

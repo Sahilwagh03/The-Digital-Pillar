@@ -8,9 +8,21 @@ import { Volume2, VolumeX } from "lucide-react";
 import { ServiceHeroMediaItem } from "@/constants/services";
 import { cn } from "@/lib/utils";
 
+export interface PhoneStoryMetaItem {
+  pill: string;
+  headline: string;
+  metric: string;
+  metricLabel: string;
+}
+
 interface ServiceHeroPhoneStoriesProps {
   media: ServiceHeroMediaItem[];
   className?: string;
+  storyMeta?: PhoneStoryMetaItem[];
+  partnerBadge?: {
+    title: string;
+    subtitle: string;
+  };
 }
 
 const STORY_DURATION_MS = 5500;
@@ -46,6 +58,8 @@ const STORY_META = [
 export function ServiceHeroPhoneStories({
   media,
   className,
+  storyMeta,
+  partnerBadge,
 }: ServiceHeroPhoneStoriesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -55,7 +69,10 @@ export function ServiceHeroPhoneStories({
 
   const total = media.length;
   const activeItem = media[activeIndex] || media[0];
-  const activeMeta = STORY_META[activeIndex % STORY_META.length];
+  const metaList = storyMeta && storyMeta.length > 0 ? storyMeta : STORY_META;
+  const activeMeta = metaList[activeIndex % metaList.length];
+  const badgeTitle = partnerBadge?.title || "Meta, Reels & LinkedIn";
+  const badgeSubtitle = partnerBadge?.subtitle || "Full-funnel social engine";
 
   const goNext = useCallback(() => {
     setProgress(0);
@@ -132,10 +149,10 @@ export function ServiceHeroPhoneStories({
           </div>
           <div className="leading-tight">
             <p className="text-[11px] font-bold text-neutral-900 font-primary whitespace-nowrap">
-              Meta, Reels &amp; LinkedIn
+              {badgeTitle}
             </p>
             <p className="text-[10px] text-neutral-500 font-primary whitespace-nowrap">
-              Full-funnel social engine
+              {badgeSubtitle}
             </p>
           </div>
         </motion.div>

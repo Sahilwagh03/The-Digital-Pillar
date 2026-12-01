@@ -130,7 +130,7 @@ export const BUSINESS_TYPES = [
   "Startup & Tech",
   "Local Business",
   "Personal Branding",
-  "Content Creation",
+  "Content Strategy",
   "Other Industry",
 ];
 

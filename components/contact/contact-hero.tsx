@@ -1,219 +1,344 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { motion } from "motion/react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { ChevronDown, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
-import { CONTACT_HERO_DATA, ContactHeroCardItem } from "@/constants/contact";
 import {
-  contactHeroContainerVariants,
-  contactHeroTagVariants,
-  contactHeroHeadlineVariants,
-  contactHeroSubtitleVariants,
-  contactHeroCardsContainerVariants,
-  contactHeroCardVariants,
-  contactHeroBadgeVariants,
-} from "@/animation/contact";
+  CONTACT_HERO_DATA,
+  BUSINESS_TYPES,
+  PROJECT_TIMELINES,
+} from "@/constants/contact";
 import { cn } from "@/lib/utils";
 
-/**
- * Speech Bubble Pill Badge with Downward Pointer Tail
- */
-function SpeechBubbleBadge({
-  text,
-  variant = "brand",
-}: {
-  text: string;
-  variant?: "brand" | "blue" | "green";
-}) {
-  const isBlue = variant === "blue";
-  const isGreen = variant === "green";
-  const bgClass = isBlue
-    ? "bg-blue-500 shadow-[0_8px_20px_-3px_rgba(59,130,246,0.55)] text-white"
-    : isGreen
-    ? "bg-emerald-500 shadow-[0_8px_20px_-3px_rgba(16,185,129,0.55)] text-white"
-    : "bg-[#fdbb11] shadow-[0_8px_20px_-3px_rgba(253,187,17,0.55)] text-black";
-  const fillClass = isBlue
-    ? "fill-blue-500"
-    : isGreen
-    ? "fill-emerald-500"
-    : "fill-[#fdbb11]";
-
-  return (
-    <motion.div
-      variants={contactHeroBadgeVariants}
-      animate={{ y: [0, -3.5, 0] }}
-      transition={{
-        y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
-      }}
-      className="absolute -top-12 sm:-top-14 md:-top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none select-none"
-    >
-      <div
-        className={cn(
-          "relative inline-flex items-center justify-center rounded-full px-3.5 py-1.5 sm:px-4 sm:py-1.5",
-          "text-[11px] sm:text-xs md:text-[13px] font-bold tracking-tight whitespace-nowrap leading-none",
-          bgClass
-        )}
-      >
-        <span>{text}</span>
-
-        {/* Crisp Downward Pointer Tail */}
-        <svg
-          className={cn(
-            "absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-2.5 overflow-visible",
-            fillClass
-          )}
-          viewBox="0 0 14 10"
-        >
-          <path d="M0 0 L7 10 L14 0 Z" />
-        </svg>
-      </div>
-    </motion.div>
-  );
-}
-
-/**
- * Single Fanned Deck Card
- */
-function FannedCard({
-  card,
-  index,
-}: {
-  card: ContactHeroCardItem;
-  index: number;
-}) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  // Z-index ascending from left to right (Card 0 behind Card 1 behind Card 2 ...)
-  const baseZIndex = (index + 1) * 5;
-
-  return (
-    <div
-      className={cn(
-        "relative shrink-0 transition-transform duration-300 ease-out",
-        index > 0 && "-ml-7 xs:-ml-9 sm:-ml-14 md:-ml-18 lg:-ml-22 xl:-ml-24"
-      )}
-      style={{
-        zIndex: isHovered ? 70 : baseZIndex,
-      }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* Speech Bubble attached to specific cards (Card 1 and Card 6) */}
-      {card.badge && (
-        <SpeechBubbleBadge
-          text={card.badge.text}
-          variant={card.badge.variant}
-        />
-      )}
-
-      {/* Card Body */}
-      <motion.div
-        variants={contactHeroCardVariants}
-        animate={{
-          rotate: isHovered ? 0 : card.rotation,
-          y: isHovered ? -18 : card.yOffset,
-          scale: isHovered ? 1.06 : 1,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 340,
-          damping: 24,
-        }}
-        className={cn(
-          "relative cursor-pointer overflow-hidden",
-          "rounded-2xl sm:rounded-[1.35rem] lg:rounded-[1.5rem]",
-          "w-[96px] xs:w-[120px] sm:w-[160px] md:w-[195px] lg:w-[225px] xl:w-[245px]",
-          "aspect-square",
-          "bg-neutral-900 ring-1 ring-white/10 hover:ring-[#fdbb11]/50",
-          "shadow-[0_20px_45px_-8px_rgba(0,0,0,0.8)]",
-          "hover:shadow-[0_32px_65px_-12px_rgba(0,0,0,0.95),0_0_30px_rgba(253,187,17,0.18)]"
-        )}
-      >
-        <Image
-          src={card.src}
-          alt={card.alt}
-          fill
-          priority
-          sizes="(max-width: 640px) 140px, (max-width: 1024px) 210px, 260px"
-          className="object-cover object-center select-none pointer-events-none transition-transform duration-500 hover:scale-105"
-        />
-
-        {/* Subtle glass edge reflection */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/10 pointer-events-none" />
-      </motion.div>
-    </div>
-  );
-}
+type AudienceType = "brands" | "creator";
 
 export function ContactHero() {
-  const { tag, headline, description, cards } = CONTACT_HERO_DATA;
+  const { tag, headline, description } = CONTACT_HERO_DATA;
+
+  const [audience, setAudience] = useState<AudienceType>("brands");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    contact: "",
+    businessType: "",
+    projectTimeline: "",
+    message: "",
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleChange = (
+    e: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbyTYrkxE6VcvM3yJLwdHDH3k9QgQa3-uchW-riMMv4Ui0iJnr6EdTazqpo1A-4vFk1x/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            audience,
+            ...formData,
+            submittedAt: new Date().toISOString(),
+          }),
+        }
+      );
+    } catch {
+      // Continue even if network error
+    } finally {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setFormData({
+          name: "",
+          email: "",
+          contact: "",
+          businessType: "",
+          projectTimeline: "",
+          message: "",
+        });
+      }, 5000);
+    }
+  };
 
   return (
     <section
       id="contact-hero"
       data-nav-theme="dark"
-      className="relative w-full min-h-[92vh] lg:min-h-screen flex flex-col justify-center items-center overflow-hidden bg-transparent text-white pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-24 md:pb-28"
+      className="relative w-full overflow-hidden bg-transparent text-white pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16"
     >
-      {/* Main Content Area */}
-      <div className="relative z-10 w-full flex flex-col items-center justify-center gap-8 sm:gap-12 md:gap-14">
-        {/* Top Headline Block */}
-        <Container size="lg" className="w-full flex flex-col items-center text-center">
+      {/* Subtle Ambient Gold Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#fdbb11]/[0.06] blur-[130px]"
+      />
+
+      <Container size="lg" className="relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Hero Copy + Team Image */}
           <motion.div
-            variants={contactHeroContainerVariants}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col items-center max-w-4xl mx-auto px-2 sm:px-4 w-full"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex flex-col justify-start"
           >
             {tag && (
-              <motion.span
-                variants={contactHeroTagVariants}
-                className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]"
-              >
+              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
                 {tag}
-              </motion.span>
+              </span>
             )}
 
-            {/* Headline with Masked Reveal Matching Home Hero Sizing */}
-            <div className="overflow-hidden pt-1 pb-3 sm:pb-4 -mb-3 sm:-mb-4 w-full flex justify-center">
-              <motion.h1
-                variants={contactHeroHeadlineVariants}
-                className="text-[2.75rem] xs:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.15] font-primary text-center text-balance"
-              >
-                {headline}
-              </motion.h1>
-            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] text-white leading-[1.08] font-primary text-balance mb-4">
+              {headline}
+            </h1>
 
-            {/* Subtitle */}
             {description && (
-              <motion.p
-                variants={contactHeroSubtitleVariants}
-                className="mt-2.5 sm:mt-4 text-xs xs:text-sm sm:text-base md:text-lg text-neutral-400 font-normal leading-relaxed max-w-lg mx-auto font-primary text-center text-pretty px-2"
-              >
+              <p className="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed max-w-lg font-primary text-pretty">
                 {description}
-              </motion.p>
+              </p>
             )}
           </motion.div>
-        </Container>
 
-        {/* Fanned Cards Deck with Speech Bubbles */}
-        <motion.div
-          variants={contactHeroCardsContainerVariants}
-          initial="hidden"
-          animate="visible"
-          className="w-full flex items-end justify-center relative pb-2 px-4 overflow-visible"
-        >
-          <div className="flex items-end justify-center max-w-full">
-            {cards.map((card, index) => (
-              <FannedCard
-                key={card.id}
-                card={card}
-                index={index}
-              />
-            ))}
-          </div>
-        </motion.div>
-      </div>
+          {/* Right Column: Audience Switcher & Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0e17]/80 p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
+          >
+            {/* Pill Selector (FOR BRANDS / FOR CREATOR) */}
+            <div className="flex items-center gap-3 mb-6 sm:mb-8">
+              <button
+                type="button"
+                onClick={() => setAudience("brands")}
+                className={cn(
+                  "rounded-full px-5 py-2 text-xs uppercase tracking-wider font-semibold transition-all duration-300 cursor-pointer active:scale-95",
+                  audience === "brands"
+                    ? "bg-[#fdbb11] text-black font-bold shadow-[0_0_20px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b]"
+                    : "bg-transparent text-neutral-300 border border-neutral-700 hover:border-[#fdbb11]/50 hover:text-[#fdbb11]"
+                )}
+              >
+                FOR BRANDS
+              </button>
+              <button
+                type="button"
+                onClick={() => setAudience("creator")}
+                className={cn(
+                  "rounded-full px-5 py-2 text-xs uppercase tracking-wider font-semibold transition-all duration-300 cursor-pointer active:scale-95",
+                  audience === "creator"
+                    ? "bg-[#fdbb11] text-black font-bold shadow-[0_0_20px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b]"
+                    : "bg-transparent text-neutral-300 border border-neutral-700 hover:border-[#fdbb11]/50 hover:text-[#fdbb11]"
+                )}
+              >
+                FOR CREATOR
+              </button>
+            </div>
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5 w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Field: Name */}
+                <div className="flex flex-col">
+                  <label
+                    htmlFor="contact-name"
+                    className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Jane Cooper"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary"
+                  />
+                </div>
+
+                {/* Field: Email */}
+                <div className="flex flex-col">
+                  <label
+                    htmlFor="contact-email"
+                    className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="Jane123@gmail.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary"
+                  />
+                </div>
+              </div>
+
+              {/* Row: Contact & Business Type */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Contact */}
+                <div className="flex flex-col">
+                  <label
+                    htmlFor="contact-phone"
+                    className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                  >
+                    Contact
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="contact"
+                    type="tel"
+                    placeholder="Your Phone Number"
+                    value={formData.contact}
+                    onChange={handleChange}
+                    className="w-full bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary"
+                  />
+                </div>
+
+                {/* Business Type */}
+                <div className="flex flex-col">
+                  <label
+                    htmlFor="contact-business-type"
+                    className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                  >
+                    Business Type
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="contact-business-type"
+                      name="businessType"
+                      value={formData.businessType}
+                      onChange={handleChange}
+                      className="w-full appearance-none bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 pr-10 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary cursor-pointer"
+                    >
+                      <option value="" className="bg-[#07080d] text-neutral-500">
+                        Select...
+                      </option>
+                      {BUSINESS_TYPES.map((type) => (
+                        <option
+                          key={type}
+                          value={type}
+                          className="bg-[#111118] text-white"
+                        >
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-neutral-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Field: Project Timeline */}
+              <div className="flex flex-col">
+                <label
+                  htmlFor="contact-timeline"
+                  className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                >
+                  Project Timeline
+                </label>
+                <div className="relative">
+                  <select
+                    id="contact-timeline"
+                    name="projectTimeline"
+                    value={formData.projectTimeline}
+                    onChange={handleChange}
+                    className="w-full appearance-none bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 pr-10 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary cursor-pointer"
+                  >
+                    <option value="" className="bg-[#07080d] text-neutral-500">
+                      When do you want to start?
+                    </option>
+                    {PROJECT_TIMELINES.map((time) => (
+                      <option
+                        key={time}
+                        value={time}
+                        className="bg-[#111118] text-white"
+                      >
+                        {time}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-neutral-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              {/* Field: Message */}
+              <div className="flex flex-col">
+                <label
+                  htmlFor="contact-message"
+                  className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={3}
+                  placeholder="Leave your message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="w-full bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all resize-y min-h-[96px] font-primary"
+                />
+              </div>
+
+              {/* Action: Send Message */}
+              <div className="pt-2 flex flex-col items-start gap-3">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="group relative inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-7 py-3.5 text-xs sm:text-sm uppercase font-bold tracking-wider text-black shadow-[0_0_24px_rgba(253,187,17,0.3)] transition-all duration-300 hover:bg-[#e5a70b] active:scale-95 cursor-pointer disabled:opacity-50"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-black" />
+                      <span>SENDING...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SEND MESSAGE</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </>
+                  )}
+                </button>
+
+                <AnimatePresence>
+                  {isSubmitted && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      className="flex items-center gap-2 text-xs text-[#fdbb11] font-semibold"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#fdbb11]" />
+                      <span>Thank you! Your message has been sent successfully.</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      </Container>
     </section>
   );
 }

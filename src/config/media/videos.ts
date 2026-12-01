@@ -1118,12 +1118,143 @@ export const videos: Record<string, MediaVideoItem> = {
     aspectRatio: "9:16",
     tags: ["drive-migrated", "restaurant", "social-media", "ugc"],
   },
+
+  // Migrated from Google Drive: 1JwC3DjwLYSAcVAMYJfiS2nATvc5uhcyV
+  tdpPbReel20: {
+    id: "tdpPbReel20",
+    title: "Personal Branding - Reel 20",
+    category: "personal-branding",
+    caption: "PERSONAL BRANDING // Reel 20",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp_pb_reel_20-7733_2iD0IMo1_.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp_pb_reel_20-thumb_l8Ey6fD02.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "personal-branding", "founder"],
+  },
+
+  // Migrated from Google Drive: 1vH5X15BsCn0coiOO1sEAHDx3gdHOrFtP
+  tdpPbReel21: {
+    id: "tdpPbReel21",
+    title: "Personal Branding - Reel 21",
+    category: "personal-branding",
+    caption: "PERSONAL BRANDING // Reel 21",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp_pb_reel_21-6614_-JRxZHBNn.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp_pb_reel_21-thumb_WxTXeg0YF.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "personal-branding", "founder"],
+  },
+
+  // Migrated from Google Drive: 1AClItSLaeWz-nk83UwXHBBIetE4J6FMD
+  restUgc02: {
+    id: "restUgc02",
+    title: "Restaurant UGC - Reel 02",
+    category: "restaurant",
+    caption: "RESTAURANT // Creator UGC",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp_rest_ugc_02-5240__Gj-89ZqVO.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp_rest_ugc_02-thumb_HCUYCqMUZ.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "restaurant", "ugc", "dining"],
+  },
+
+  // Migrated from Google Drive: 1T95pAQLR8QyDLuW-W_qtbDhOi3iiBGLe
+  restUgc03: {
+    id: "restUgc03",
+    title: "Restaurant UGC - Reel 03",
+    category: "restaurant",
+    caption: "RESTAURANT // Creator UGC",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp_rest_ugc_03-7909_hJbO74oTgg.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp_rest_ugc_03-thumb_ZF6QxRQuh.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "restaurant", "ugc", "dining"],
+  },
+
+  // Migrated from Google Drive: 10IFHfJKLmnna6qnHPjaa-G-VD-0PjbbN
+  restUgc04: {
+    id: "restUgc04",
+    title: "Restaurant UGC - Reel 04",
+    category: "restaurant",
+    caption: "RESTAURANT // Creator UGC",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-rest-ugc-04-4535_my8CtAT1jF.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-rest-ugc-04-thumb_0gRdbVh24.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "restaurant", "ugc", "dining"],
+  },
+
+  // Migrated from Google Drive: 108OApWR2b6yxg-hR4yrgvRYdYvNnO3ol
+  restUgc05: {
+    id: "restUgc05",
+    title: "Restaurant UGC - Reel 05",
+    category: "restaurant",
+    caption: "RESTAURANT // Creator UGC",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-rest-ugc-05-5326_dA_adz0bf.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-rest-ugc-05-thumb_ADTqy7cXEg.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "restaurant", "ugc", "dining"],
+  },
+
+  // Migrated from Google Drive: 17jG-Jd7ziWDWXxZLrq6T7M_k5_WJhErV
+  restUgc06: {
+    id: "restUgc06",
+    title: "Restaurant UGC - Reel 06",
+    category: "restaurant",
+    caption: "RESTAURANT // Creator UGC",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-rest-ugc-06-6225_IgAm_Art_.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-rest-ugc-06-thumb_lj5yl55Aq.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "restaurant", "ugc", "dining"],
+  },
+
+  // Migrated from Google Drive: 1FmktcGOfZa-p-UUEJb0cdyCwwemKQc0U
+  tdpResortReel05: {
+    id: "tdpResortReel05",
+    title: "Hospitality & Resorts - Reel 05",
+    category: "resorts",
+    caption: "RESORT // Luxury Stays",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-resort-reel-05-9949_pQc_H7PJB.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-resort-reel-05-thumb_XNj5EPIYD.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "resorts", "hospitality", "luxury-stay"],
+  },
+
+  // Migrated from Google Drive: 1IP-ueOwEf0Q0lyy0Qafy-GfzpckQEjhr
+  tdpResortReel06: {
+    id: "tdpResortReel06",
+    title: "Hospitality & Resorts - Reel 06",
+    category: "resorts",
+    caption: "RESORT // Luxury Stays",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-resort-reel-06-4534_04gixXK-4.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-resort-reel-06-thumb_8ycWkPlLK.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "resorts", "hospitality", "luxury-stay"],
+  },
+
+  // Migrated from Google Drive: 1B5Mv9Mspmxk3kUpHJ2KLk9oW2nONvc3H
+  tdpResortReel07: {
+    id: "tdpResortReel07",
+    title: "Hospitality & Resorts - Reel 07",
+    category: "resorts",
+    caption: "RESORT // Luxury Stays",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-resort-reel-07-3582_f4iWXrkBJX.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-resort-reel-07-thumb_0xYbAaoVl.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "resorts", "hospitality", "luxury-stay"],
+  },
+
+  // Migrated from Google Drive: 1yWGOkwkTprfQtWY9J-F093GVRAlLW_u9
+  otherUgc01: {
+    id: "otherUgc01",
+    title: "Other - UGC Reel 01",
+    category: "lifestyle",
+    caption: "LIFESTYLE // Creator UGC",
+    videoUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/videos/tdp-other-ugc-01-4592_lnOCk7w_q.mp4",
+    thumbnailUrl: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/tdp-other-ugc-01-thumb_kR2_Lkj5Bd.jpg",
+    aspectRatio: "9:16",
+    tags: ["drive-migrated", "lifestyle", "ugc"],
+  },
 };
 
 /** Grouped videos by industry vertical */
 export const videosByCategory: Record<VideoCategory, MediaVideoItem[]> = {
   "fashion": [
-    videos.armaniExchange,
     videos.saareeReel0220May,
     videos.copyOfTeo06,
     videos.tunics03,
@@ -1159,12 +1290,21 @@ export const videosByCategory: Record<VideoCategory, MediaVideoItem[]> = {
     videos.reelNo22,
     videos.resturent2,
     videos.reelNo8,
+    videos.restUgc01,
+    videos.restUgc02,
+    videos.restUgc03,
+    videos.restUgc04,
+    videos.restUgc05,
+    videos.restUgc06,
   ],
   "resorts": [
     videos.marbella04,
     videos.marbella03,
     videos.marbella02,
     videos.marbella01,
+    videos.tdpResortReel05,
+    videos.tdpResortReel06,
+    videos.tdpResortReel07,
   ],
   "real-estate": [
     videos.tdpRealEstParadisePunawale04,
@@ -1196,6 +1336,8 @@ export const videosByCategory: Record<VideoCategory, MediaVideoItem[]> = {
     videos.reel5HowToCheckTheQualityYourFoodFab13,
     videos.reel4SurpriseVisitToCloudKitchenFab13,
     videos.reel3SwipeMachinesFab13,
+    videos.tdpPbReel20,
+    videos.tdpPbReel21,
   ],
   "products": [
     videos.tdpProdReel01,
@@ -1230,6 +1372,7 @@ export const videosByCategory: Record<VideoCategory, MediaVideoItem[]> = {
   "lifestyle": [
     videos.other10291,
     videos.other3VirtikaHairCrFinal3,
+    videos.otherUgc01,
   ],
   "showreels": [
     videos.projectDemo,
@@ -1265,7 +1408,7 @@ export function getAllCategories(): VideoCategoryMeta[] {
  * Curated high-impact video collection specifically engineered for the Scroll Stopper section
  */
 export const featuredScrollStopperVideos: MediaVideoItem[] = [
-  videos.armaniExchange,
+  videos.ela03,
   videos.benneBaeFoodstudio,
   videos.paradisePunawale,
   videos.reel7LaunchPlanningFab14,
