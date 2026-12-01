@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUp, CheckCircle2, FileSearch, MapPin, MessageSquareHea
 import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
+import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceWhatYouGet } from "./service-what-you-get";
@@ -560,36 +561,10 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
       {/* 9. Signature System & Guardrails */}
       <ServiceSignature signature={data.signature} />
 
-      {/* 10. Client Proof & Local Testimonials */}
+      {/* 10. Client Proof & Video Client Reviews */}
       <ServiceClientProof clientProof={data.clientProof} />
 
-      <section
-        id="testimonials"
-        data-nav-theme="dark"
-        className="w-full bg-transparent text-white pb-14 sm:pb-20"
-      >
-        <Container size="lg">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {LOCAL_TESTIMONIALS.map((item, idx) => (
-              <div
-                key={item.client}
-                className={cn(
-                  "rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between",
-                  idx === 0 && "lg:col-span-2"
-                )}
-              >
-                <p className="text-sm text-neutral-300 leading-relaxed font-primary mb-5">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-                <div className="pt-4 border-t border-white/[0.08]">
-                  <p className="text-sm font-bold text-white font-primary">{item.client}</p>
-                  <p className="text-xs text-neutral-400 font-primary">{item.sector}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <ClientStories />
 
       {/* 11. Dedicated Local SEO Team Grid (Whitespark 14-Specialist Layout) */}
       <section

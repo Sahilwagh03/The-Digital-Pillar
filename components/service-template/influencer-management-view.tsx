@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { ClientStories } from "@/components/sections/client-stories";
 import {
   ArrowRight,
   BarChart3,
@@ -702,47 +703,15 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
         </Container>
       </section>
 
-      {/* 7. NAMED REVIEWS & TRADITIONAL VS TDP COMPARISON */}
+      {/* 7. CLIENT VIDEO REVIEWS & TRADITIONAL VS TDP COMPARISON */}
+      <ClientStories />
+
       <section
         id="reviews-comparison"
         data-nav-theme="dark"
         className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10 bg-[#0a0c12]/60"
       >
         <Container size="lg">
-          <div className="mb-14">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#fdbb11] mb-3">
-              CLIENT REVIEWS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-8">
-              Trusted by brands that demand{" "}
-              <span className="text-[#fdbb11]">measurable return.</span>
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {NAMED_REVIEWS.map((review) => (
-                <div
-                  key={review.company}
-                  className="rounded-2xl border border-white/10 bg-[#0d0f17] p-6 sm:p-7 flex flex-col justify-between"
-                >
-                  <div>
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#fdbb11] mb-4">
-                      {review.tag}
-                    </span>
-                    <p className="text-sm sm:text-base text-white/85 leading-relaxed mb-6">
-                      &ldquo;{review.quote}&rdquo;
-                    </p>
-                  </div>
-                  <div className="border-t border-white/10 pt-4">
-                    <div className="text-sm font-bold text-white">
-                      {review.company}
-                    </div>
-                    <div className="text-xs text-white/55">{review.name}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* 2-Column Comparison */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="rounded-2xl border border-white/10 bg-[#0d0f17]/70 p-6 sm:p-8">
