@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Check, Minus, Volume2, VolumeX, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
+import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
@@ -544,39 +545,8 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
         </Container>
       </section>
 
-      {/* 8. CLIENT TESTIMONIALS */}
-      <section
-        data-nav-theme="dark"
-        className="relative w-full py-16 sm:py-24 border-t border-white/[0.08]"
-      >
-        <Container size="lg">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#fdbb11] mb-3">
-              88% REPEAT WORK
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] font-primary">
-              No lock-ins. Yet brands stay.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {EXECUTIVE_TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between"
-              >
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-5">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="text-xs">
-                  <span className="font-semibold text-white">{t.name}</span>
-                  <span className="text-neutral-500"> — {t.role}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* 8. CLIENT VIDEO REVIEWS */}
+      <ClientStories />
 
       {/* 9. COMPARISON TABLE (DIY vs AI vs In-House vs TDP) */}
       <section

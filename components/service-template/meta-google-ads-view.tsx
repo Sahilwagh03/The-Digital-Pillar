@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
+import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
@@ -844,7 +845,7 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
         </Container>
       </section>
 
-      {/* 8. CLIENTS AND RECOGNITION (Stats + 3 Testimonials) */}
+      {/* 8. CLIENTS AND RECOGNITION (Stats + Video Client Reviews) */}
       <section
         id="trusted-by-growth-teams"
         data-nav-theme="dark"
@@ -861,7 +862,7 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
           </div>
 
           {/* 4-Column Stat Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {RECOGNITION_STATS.map((stat) => (
               <div
                 key={stat.label}
@@ -874,26 +875,10 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
               </div>
             ))}
           </div>
-
-          {/* 3 Testimonial Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {TESTIMONIALS.map((item) => (
-              <div
-                key={item.company}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col justify-between"
-              >
-                <p className="text-sm text-neutral-300 leading-relaxed font-primary mb-6">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-                <div className="pt-4 border-t border-white/[0.08]">
-                  <p className="text-sm font-bold text-white font-primary">{item.author}</p>
-                  <p className="text-xs text-neutral-400 font-primary">{item.company}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </Container>
       </section>
+
+      <ClientStories />
 
       {/* 9. HOW WE WORK (4-Step Timeline) */}
       <section
