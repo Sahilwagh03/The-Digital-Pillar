@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
   description:
-    "Explore all 11 growth services at The Digital Pillar: Social Media Marketing, Performance Marketing, GMB & Local SEO, UGC & AI UGC, Personal Branding, Website Development, AI Automation, Branding & Design, Content Creation, Video Editing, and Influencer Management.",
+    "Explore all 11 growth services at The Digital Pillar: Social Media Marketing, Performance Marketing, GMB & Local SEO, AI UGC, Personal Branding, Website Development, AI Automation, Branding & Design, Content Strategy, Video Editing, and Influencer Management.",
   alternates: {
     canonical: "/services",
   },

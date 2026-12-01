@@ -56,6 +56,11 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
   {
     index: "04",
+    label: "CAREERS",
+    href: "/careers",
+  },
+  {
+    index: "05",
     label: "CONTACT",
     href: "/contact",
   },
@@ -114,7 +119,7 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
     category: "Content & Video",
     items: [
       {
-        title: "Content Creation",
+        title: "Content Strategy",
         description: "A month of photo & video content shot in a day",
         href: "/services/content-creation",
         iconName: "Film",
@@ -126,7 +131,7 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
         iconName: "Scissors",
       },
       {
-        title: "UGC & AI UGC",
+        title: "AI UGC",
         description: "Creator-style content that sells at speed",
         href: "/services/ugc",
         iconName: "Sparkles",

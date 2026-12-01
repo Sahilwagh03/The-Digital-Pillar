@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
@@ -17,7 +18,6 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
-import { ServiceHero } from "./service-hero";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
@@ -269,9 +269,18 @@ const PROCESS_STEPS = [
 ];
 
 export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
+  const [withAdsEngine, setWithAdsEngine] = useState(true);
   const [checkedItems, setCheckedItems] = useState<boolean[]>(
     () => READINESS_CHECKS.map(() => false)
   );
+
+  const adFunnelMetrics = useMemo(() => {
+    const clicks = withAdsEngine ? 4800 : 2400;
+    const engaged = withAdsEngine ? 3450 : 1150;
+    const leads = withAdsEngine ? 240 : 68;
+    const revenue = withAdsEngine ? "₹4,50,000" : "₹1,40,000";
+    return { clicks, engaged, leads, revenue };
+  }, [withAdsEngine]);
 
   const toggleCheck = (index: number) => {
     setCheckedItems((prev) => prev.map((v, i) => (i === index ? !v : v)));
@@ -287,45 +296,165 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
         : "Strong setup: you are ready for aggressive budget scaling and cross-channel expansion.";
 
   return (
-    <main className="min-h-screen flex flex-col bg-transparent">
-      {/* 1. HERO SECTION — Standard phone-right layout */}
-      <ServiceHero
-        hero={{
-          ...data.hero,
-          layout: "phone-right",
-          secondaryCtaHref: "#results-we-can-show",
-        }}
-        leftBottom={
-          <div className="mt-8 sm:mt-10 pt-6 border-t border-white/10 w-full max-w-xl">
-            <div className="grid grid-cols-3 gap-4 sm:gap-6">
-              <div>
-                <p className="text-xl sm:text-2xl font-bold text-[#fdbb11] font-primary">
-                  4.5X
-                </p>
-                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
-                  Avg. blended ROAS
-                </p>
+    <main className="min-h-screen flex flex-col bg-transparent text-white">
+      {/* 1. HERO SECTION — 2-Column Split with Interactive Paid Acquisition Funnel Lift Card */}
+      <section
+        data-nav-theme="dark"
+        className="relative w-full pt-20 sm:pt-24 lg:pt-24 pb-10 sm:pb-14 overflow-hidden"
+      >
+        <Container size="lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Copy */}
+            <div className="lg:col-span-7 lg:pt-2">
+              {data.hero.tag && (
+                <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary mb-3 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
+                  {data.hero.tag}
+                </span>
+              )}
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.06] font-primary mb-4">
+                {data.hero.titleLine1}{" "}
+                <span className="text-[#fdbb11] drop-shadow-[0_0_24px_rgba(253,187,17,0.28)]">
+                  {data.hero.titleLine2}
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-neutral-300 font-primary leading-relaxed max-w-2xl mb-7">
+                {data.hero.subtitle}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="#service-booking-form"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-7 py-3.5 text-sm font-bold text-black hover:bg-[#e5a70b] transition-colors shadow-[0_0_28px_rgba(253,187,17,0.32)] font-primary"
+                >
+                  <span>{data.hero.primaryCtaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="#results-we-can-show"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:border-[#fdbb11]/50 hover:text-[#fdbb11] transition-colors font-primary"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  <span>{data.hero.secondaryCtaLabel || "See client results"}</span>
+                </Link>
               </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
-                  ₹120Cr+
-                </p>
-                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
-                  Pipeline &amp; sales
-                </p>
+
+              {/* Hero Proof Strip + Platform Capabilities */}
+              <div className="mt-8 pt-6 border-t border-white/10 w-full max-w-xl">
+                <div className="grid grid-cols-3 gap-4 sm:gap-6">
+                  <div>
+                    <p className="text-xl sm:text-2xl font-bold text-[#fdbb11] font-primary">
+                      4.5X
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                      Avg. blended ROAS
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xl sm:text-2xl font-bold text-white font-primary">
+                      ₹120Cr+
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                      Pipeline &amp; sales
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xl sm:text-2xl font-bold text-white font-primary">
+                      -48%
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                      Avg. CPA reduction
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
-                  -48%
-                </p>
-                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
-                  Avg. CPA reduction
+            </div>
+
+            {/* Right Interactive Paid Acquisition Funnel Lift Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-white/12 bg-white/[0.03] p-6 sm:p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div>
+                    <span className="block text-[11px] font-mono uppercase tracking-widest text-[#fdbb11]">
+                      WHAT PAID ACQUISITION IS WORTH
+                    </span>
+                    <h2 className="text-base sm:text-lg font-bold text-white font-primary mt-0.5">
+                      Per ₹1,00,000 monthly ad spend
+                    </h2>
+                  </div>
+                  <div className="inline-flex rounded-full border border-white/15 bg-black/40 p-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setWithAdsEngine(false)}
+                      className={cn(
+                        "rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer",
+                        !withAdsEngine ? "bg-white/15 text-white" : "text-neutral-400 hover:text-white"
+                      )}
+                    >
+                      Boosted
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setWithAdsEngine(true)}
+                      className={cn(
+                        "rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer",
+                        withAdsEngine ? "bg-[#fdbb11] text-black" : "text-neutral-400 hover:text-white"
+                      )}
+                    >
+                      TDP Engine
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {[
+                    {
+                      label: "Qualified Ad Clicks",
+                      val: adFunnelMetrics.clicks.toLocaleString("en-IN"),
+                      pct: withAdsEngine ? 100 : 52,
+                    },
+                    {
+                      label: "High-Intent Landing Views",
+                      val: adFunnelMetrics.engaged.toLocaleString("en-IN"),
+                      pct: withAdsEngine ? 74 : 34,
+                    },
+                    {
+                      label: "Qualified Leads / Orders",
+                      val: adFunnelMetrics.leads.toLocaleString("en-IN"),
+                      pct: withAdsEngine ? 58 : 20,
+                    },
+                    {
+                      label: "Blended Revenue / Pipeline",
+                      val: adFunnelMetrics.revenue,
+                      pct: withAdsEngine ? 84 : 26,
+                    },
+                  ].map((step) => (
+                    <div key={step.label} className="rounded-xl border border-white/10 bg-black/30 p-3.5">
+                      <div className="flex items-center justify-between text-xs sm:text-sm mb-2">
+                        <span className="text-neutral-300 font-primary">{step.label}</span>
+                        <span className="font-mono font-bold text-[#fdbb11]">{step.val}</span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#e5a70b] to-[#fdbb11] transition-all duration-500"
+                          style={{ width: `${step.pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="mt-4 text-xs text-neutral-400 font-primary">
+                  {withAdsEngine
+                    ? "Weekly hook testing + server-side CAPI + bid discipline turns the same ad spend into 3.2x more pipeline."
+                    : "Running unsegmented broad ads without CAPI or creative testing leaks 65%+ of your budget."}
                 </p>
               </div>
             </div>
           </div>
-        }
-      />
+        </Container>
+      </section>
 
       {/* 2. BRAND MARQUEE */}
       <BrandsWeMoved compact />

@@ -71,11 +71,11 @@ export const CLIENT_STORIES_CONTENT: ClientStoriesContent = {
     },
     {
       id: "story-3",
-      name: "Armani Exchange",
+      name: "Tunics Modern",
       role: "Commercial Fashion Campaign",
-      company: "Armani Exchange",
-      thumbnail: videos.armaniExchange?.thumbnailUrl || "/images/client-stories/dev.jpg",
-      videoUrl: videos.armaniExchange?.videoUrl || "/videos/client-testimonial.mp4",
+      company: "Tunics Modern",
+      thumbnail: videos.tunics03?.thumbnailUrl || "/images/client-stories/dev.jpg",
+      videoUrl: videos.tunics03?.videoUrl || "/videos/client-testimonial.mp4",
       quote:
         "They don't just edit videos—they engineer high-retention content that consistently beats the algorithm.",
     },

@@ -1297,20 +1297,20 @@ export const LOCAL_SEO_DATA: ServiceData = {
 
 export const UGC_DATA: ServiceData = {
   slug: "ugc",
-  name: "UGC and AI UGC",
-  metaTitle: "UGC & AI UGC Ad Content Engine | The Digital Pillar",
+  name: "AI UGC",
+  metaTitle: "AI UGC Ad Content Engine | The Digital Pillar",
   metaDescription:
-    "Creator style content that sells, made at the speed you need it. Real creator shoots and generated UGC built for paid ads and feed.",
+    "AI UGC ad creatives that sell, made at the speed you need. Human-checked AI UGC built for paid ads and feed.",
   hero: {
-    tag: "UGC AND AI UGC",
-    titleLine1: "UGC & AI UGC built for ROAS,",
+    tag: "AI UGC",
+    titleLine1: "AI UGC built for ROAS,",
     titleLine2: "not vanity views.",
     headlineHighlight: "built for ROAS,",
     subtitle:
-      "Performance-engineered creator ads and human-checked AI takes built around hooks, CPA, and rapid split-testing—so your paid social never hits creative fatigue.",
+      "Performance-engineered AI UGC ads and human-checked takes built around hooks, CPA, and rapid split-testing—so your paid social never hits creative fatigue.",
     bannerImage: "/images/service-template/hero-discs.jpg",
-    bannerAlt: "UGC and AI UGC creator performance ads",
-    primaryCtaLabel: "Get a free UGC audit",
+    bannerAlt: "AI UGC performance ads",
+    primaryCtaLabel: "Get a free AI UGC audit",
     secondaryCtaLabel: "See the ad library",
     media: [
       {
@@ -1347,7 +1347,7 @@ export const UGC_DATA: ServiceData = {
       "First step: Free UGC & hook audit • Choose real creators, AI Creative Factory speed, or a hybrid testing mix.",
   },
   marquee: {
-    text: "UGC & AI UGC PERFORMANCE CREATIVE",
+    text: "AI UGC PERFORMANCE CREATIVE",
     repeat: 6,
   },
   whatYouGet: {
@@ -1499,7 +1499,7 @@ export const UGC_DATA: ServiceData = {
   },
   featuredWork: {
     layout: "phone-scroll",
-    tag: "UGC & AI UGC REELS",
+    tag: "AI UGC REELS",
     headline: "Ads & reels built to convert",
     subtitle: "Inspect the hooks, pacing, and formats we run for paid social and feed.",
     items: [
@@ -1824,6 +1824,38 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
     subtitle: "Founders and industry leaders turning real experience into category trust.",
     items: [
       {
+        id: "pb-reel-20",
+        title: "Founder Narrative & Authority Deep-Dive",
+        client: "Executive Authority Series",
+        category: "Founder Voice",
+        metric: "4.6X Engagement",
+        metricLabel: "Save & Share Lift",
+        imageSrc: videos.tdpPbReel20?.thumbnailUrl || "/images/services/content-strategy.jpg",
+        imageAlt: "Founder narrative authority reel",
+        videoSrc: videos.tdpPbReel20?.videoUrl,
+        poster: videos.tdpPbReel20?.thumbnailUrl,
+        href: "/services/personal-branding",
+        description:
+          "Long-form founder perspective edited into crisp, high-retention vertical authority clips.",
+        deliverables: ["Voice Capture", "Story Arc", "Vertical Edit"],
+      },
+      {
+        id: "pb-tech",
+        title: "Conversational Executive Commentary",
+        client: "Numayan Tech",
+        category: "B2B Authority",
+        metric: "+350K Reach",
+        metricLabel: "Organic Views",
+        imageSrc: videos.numayanNo8?.thumbnailUrl || "/images/services/content-strategy.jpg",
+        imageAlt: "Executive tech commentary video",
+        videoSrc: videos.numayanNo8?.videoUrl,
+        poster: videos.numayanNo8?.thumbnailUrl,
+        href: "/services/content-strategy",
+        description:
+          "Distilled complex expertise into natural, high-retention videos without studio stiffness.",
+        deliverables: ["Voice Capture", "LinkedIn + IG", "Editorial Calendar"],
+      },
+      {
         id: "pb-manish",
         title: "0 to 100K Organic Founder Authority Engine",
         client: "Manish Pinjani • Restaurateur",
@@ -1842,22 +1874,20 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
         deliverables: ["Positioning", "Weekly Reels", "Profile Conversion"],
       },
       {
-        id: "pb-ops",
-        title: "Operational Reality & Inspection Series",
-        client: "Chulbul QSR • Founder Series",
-        category: "Operations & Trust",
-        metric: "3X Revenue",
-        metricLabel: "Brand Scale",
-        imageSrc:
-          videos.reel2HinjewadiChulbulSurpriseVisitFab14?.thumbnailUrl ||
-          "/images/services/social-media.jpg",
-        imageAlt: "Founder surprise outlet inspection video",
-        videoSrc: videos.reel2HinjewadiChulbulSurpriseVisitFab14?.videoUrl,
-        poster: videos.reel2HinjewadiChulbulSurpriseVisitFab14?.thumbnailUrl,
-        href: "/services/restaurant",
+        id: "pb-reel-21",
+        title: "Leadership Point-of-View & Inbound Hook",
+        client: "Executive Authority Series",
+        category: "Inbound Engine",
+        metric: "+280% Profile Visits",
+        metricLabel: "Inbound Discovery",
+        imageSrc: videos.tdpPbReel21?.thumbnailUrl || "/images/services/content-strategy.jpg",
+        imageAlt: "Leadership point-of-view reel",
+        videoSrc: videos.tdpPbReel21?.videoUrl,
+        poster: videos.tdpPbReel21?.thumbnailUrl,
+        href: "/services/personal-branding",
         description:
-          "Documented real standards and founder inspections to build public trust and franchise demand.",
-        deliverables: ["Voice Capture", "Field Reels", "Franchise Authority"],
+          "Opinion-led founder commentary designed to attract qualified DMs and inbound conversations.",
+        deliverables: ["Hook Scripting", "Motion Captions", "CTA Funnel"],
       },
       {
         id: "pb-fmcg",
@@ -1878,20 +1908,22 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
         deliverables: ["Hook Scripting", "Talking Head", "Inbound CTA"],
       },
       {
-        id: "pb-tech",
-        title: "Conversational Executive Commentary",
-        client: "Numayan Tech",
-        category: "B2B Authority",
-        metric: "+350K Reach",
-        metricLabel: "Organic Views",
-        imageSrc: videos.numayanNo8?.thumbnailUrl || "/images/services/content-strategy.jpg",
-        imageAlt: "Executive tech commentary video",
-        videoSrc: videos.numayanNo8?.videoUrl,
-        poster: videos.numayanNo8?.thumbnailUrl,
-        href: "/services/content-strategy",
+        id: "pb-ops",
+        title: "Operational Reality & Inspection Series",
+        client: "Chulbul QSR • Founder Series",
+        category: "Operations & Trust",
+        metric: "3X Revenue",
+        metricLabel: "Brand Scale",
+        imageSrc:
+          videos.reel2HinjewadiChulbulSurpriseVisitFab14?.thumbnailUrl ||
+          "/images/services/social-media.jpg",
+        imageAlt: "Founder surprise outlet inspection video",
+        videoSrc: videos.reel2HinjewadiChulbulSurpriseVisitFab14?.videoUrl,
+        poster: videos.reel2HinjewadiChulbulSurpriseVisitFab14?.thumbnailUrl,
+        href: "/services/restaurant",
         description:
-          "Distilled complex expertise into natural, high-retention videos without studio stiffness.",
-        deliverables: ["Voice Capture", "LinkedIn + IG", "Editorial Calendar"],
+          "Documented real standards and founder inspections to build public trust and franchise demand.",
+        deliverables: ["Voice Capture", "Field Reels", "Franchise Authority"],
       },
     ],
   },
@@ -2610,17 +2642,17 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
       {
         id: "branding-hero-left",
         type: "video",
-        src: videos.armaniExchange?.videoUrl || "",
-        poster: videos.armaniExchange?.thumbnailUrl || "/stichora-stone.jpg",
+        src: videos.ela03?.videoUrl || "",
+        poster: videos.ela03?.thumbnailUrl || "/stichora-stone.jpg",
         alt: "Luxury brand identity craft video",
       },
       {
         id: "branding-hero-middle",
         type: "video",
-        src: videos.reel13BrandingImplementationFab14?.videoUrl || videos.armaniExchange?.videoUrl || "",
+        src: videos.reel13BrandingImplementationFab14?.videoUrl || videos.ela03?.videoUrl || "",
         poster:
           videos.reel13BrandingImplementationFab14?.thumbnailUrl ||
-          videos.armaniExchange?.thumbnailUrl ||
+          videos.ela03?.thumbnailUrl ||
           "",
         alt: "Brand implementation and design system motion",
       },
@@ -2806,14 +2838,14 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
       },
       {
         id: "branding-armani",
-        title: "Armani Exchange Editorial Identity",
+        title: "Ela Couture Editorial Identity",
         category: "Luxury Fashion",
-        metric: "3.1M Views",
+        metric: "1.8M Views",
         metricLabel: "Campaign Reach",
-        imageSrc: videos.armaniExchange?.thumbnailUrl || "/stichora.jpg",
-        imageAlt: "Armani Exchange luxury fashion editorial identity",
-        videoSrc: videos.armaniExchange?.videoUrl,
-        poster: videos.armaniExchange?.thumbnailUrl,
+        imageSrc: videos.ela03?.thumbnailUrl || "/stichora.jpg",
+        imageAlt: "Ela Couture luxury fashion editorial identity",
+        videoSrc: videos.ela03?.videoUrl,
+        poster: videos.ela03?.thumbnailUrl,
         href: "/services/fashion",
         span: "half",
       },
@@ -2903,14 +2935,15 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
 
 export const CONTENT_CREATION_DATA: ServiceData = {
   slug: "content-creation",
-  name: "Content Creation & Strategy",
-  metaTitle: "Content Creation & Strategy Services | The Digital Pillar",
+  name: "Content Strategy",
+  metaTitle: "Content Strategy Services | The Digital Pillar",
   metaDescription:
     "Content strategy and production services great brands trust. Combining KOB topic analysis, art-directed shoots, and GEO-ready content to drive compounding pipeline and ROI.",
   showSignature: true,
   showIndustryProofWithBento: true,
   hero: {
-    titleLine1: "Content strategy & creation",
+    tag: "CONTENT STRATEGY",
+    titleLine1: "Content strategy",
     titleLine2: "great brands trust.",
     headlineHighlight: "great brands trust.",
     subtitle:
@@ -2932,9 +2965,9 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         id: "cc-hero-middle",
         type: "video",
         badge: "COMMERCIAL",
-        src: videos.armaniExchange?.videoUrl || "",
-        poster: videos.armaniExchange?.thumbnailUrl || "",
-        alt: "Armani Exchange commercial reel",
+        src: videos.tunics03?.videoUrl || "",
+        poster: videos.tunics03?.thumbnailUrl || "",
+        alt: "Tunics commercial fashion reel",
       },
       {
         id: "cc-hero-right",
@@ -3326,15 +3359,15 @@ export const CONTENT_CREATION_DATA: ServiceData = {
     items: [
       {
         id: "cc-work-1",
-        title: "Armani Exchange Commercial Shoot",
+        title: "Tunics Modern Commercial Shoot",
         category: "COMMERCIAL CAMPAIGN",
-        metric: "3.1M Views",
-        metricLabel: "Campaign Reach",
+        metric: "14.8% ER",
+        metricLabel: "Campaign Engagement",
         imageSrc: "/stichora-app.jpg",
-        imageAlt: "Armani Exchange Campaign",
-        videoSrc: videos.armaniExchange?.videoUrl,
-        poster: videos.armaniExchange?.thumbnailUrl,
-        client: "Armani Exchange",
+        imageAlt: "Tunics Modern Commercial Campaign",
+        videoSrc: videos.tunics03?.videoUrl,
+        poster: videos.tunics03?.thumbnailUrl,
+        client: "Tunics Modern",
         deliverables: ["Cinema Direction", "Social Cuts", "Color Grading"],
         description: "Runway-tier commercial cuts and lookbook assets built for feed and ads.",
       },
@@ -3459,10 +3492,10 @@ export const VIDEO_EDITING_DATA: ServiceData = {
       {
         id: "ve-hero-left",
         type: "video",
-        badge: "0 → 100K FOLLOWERS",
-        src: videos.connectScript1?.videoUrl || "",
-        poster: videos.connectScript1?.thumbnailUrl || "/images/service-template/reels/reel-4.jpg",
-        alt: "Founder talking-head reel driving 100K followers",
+        badge: "+410% SHARES",
+        src: videos.product5BikesreelFinal?.videoUrl || "",
+        poster: videos.product5BikesreelFinal?.thumbnailUrl || "/images/service-template/reels/reel-6.jpg",
+        alt: "High-tempo sound-designed reel edit",
       },
       {
         id: "ve-hero-middle",
@@ -3475,10 +3508,10 @@ export const VIDEO_EDITING_DATA: ServiceData = {
       {
         id: "ve-hero-right",
         type: "video",
-        badge: "+410% SHARES",
-        src: videos.product5BikesreelFinal?.videoUrl || "",
-        poster: videos.product5BikesreelFinal?.thumbnailUrl || "/images/service-template/reels/reel-6.jpg",
-        alt: "High-tempo sound-designed reel edit",
+        badge: "0 → 100K FOLLOWERS",
+        src: videos.connectScript1?.videoUrl || "",
+        poster: videos.connectScript1?.thumbnailUrl || "/images/service-template/reels/reel-4.jpg",
+        alt: "Founder talking-head reel driving 100K followers",
       },
     ],
   },

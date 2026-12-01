@@ -127,10 +127,10 @@ export const DEFAULT_SERVICE_HERO_MEDIA: ServiceHeroMediaItem[] = [
     id: "hero-media-middle",
     type: "video",
     src:
-      videos.armaniExchange?.videoUrl ||
+      videos.ela03?.videoUrl ||
       "https://videos.pexels.com/video-files/853889/853889-hd_1920_1080_25fps.mp4",
     poster:
-      videos.armaniExchange?.thumbnailUrl ||
+      videos.ela03?.thumbnailUrl ||
       "https://i.pinimg.com/736x/2e/16/f6/2e16f648bce37594a027137d4aaa2ea2.jpg",
     alt: "Services Hero Motion Reel",
   },
@@ -429,15 +429,15 @@ export const CORE_SERVICES: CoreServiceSummary[] = [
     id: "ugc",
     number: "04",
     slug: "ugc",
-    title: "UGC and AI UGC",
-    tag: "CREATOR & GENERATED ADS",
+    title: "AI UGC",
+    tag: "AI GENERATED ADS",
     shortDescription:
-      "Creator-style videos that stop the scroll and move product, shot or generated fast.",
+      "AI-generated creator-style videos that stop the scroll and move product at scale.",
     fullDescription:
-      "Real creator shoots and rapid generated UGC checked by real editors, delivered with scroll-stopping hooks and ad-ready cuts.",
-    deliverables: ["Creator UGC", "Generated UGC", "Ad Ready Cuts", "Hooks & Scripts"],
+      "Rapid AI UGC checked by real editors, delivered with scroll-stopping hooks and ad-ready cuts.",
+    deliverables: ["AI UGC", "Hook Variations", "Ad Ready Cuts", "Hooks & Scripts"],
     imageSrc: "/images/services/ugc.jpg",
-    imageAlt: "UGC & AI UGC Production",
+    imageAlt: "AI UGC Production",
     metric: "3.8X",
     metricLabel: "Higher Ad CTR",
   },
@@ -509,15 +509,15 @@ export const CORE_SERVICES: CoreServiceSummary[] = [
     id: "content-creation",
     number: "09",
     slug: "content-creation",
-    title: "Content Creation",
-    tag: "SHOOTS & PRODUCTION",
+    title: "Content Strategy",
+    tag: "STRATEGY & PRODUCTION",
     shortDescription:
       "Photo and video shoots that give your brand a month of content in a single planned day.",
     fullDescription:
       "Planned shot lists covering product photography, reels, ads, and brand films — edited, sized, and organised for your team.",
     deliverables: ["Photography", "Video", "Direction", "Organised Delivery"],
     imageSrc: "/images/services/creator-content.jpg",
-    imageAlt: "Content Creation Shoots",
+    imageAlt: "Content Strategy Shoots",
     metric: "10M+",
     metricLabel: "Organic Views Delivered",
   },
@@ -776,7 +776,7 @@ export function getServiceBySlug(rawSlug: string): ServiceData {
                     : "showreels";
 
   const fallbackVideos = getVideosByCategory(matchedCategory);
-  const v1 = fallbackVideos[0] || videos.armaniExchange;
+  const v1 = fallbackVideos[0] || videos.ela03;
   const v2 = fallbackVideos[1] || videos.benneBaeFoodstudio;
   const v3 = fallbackVideos[2] || videos.productEnergy;
   const v4 = fallbackVideos[3] || videos.paradisePunawale;

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
+import { ServiceHero } from "./service-hero";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
@@ -140,9 +141,6 @@ const BUYER_GUIDE_CARDS = [
 ];
 
 export function ContentStrategyView({ data }: ContentStrategyViewProps) {
-  // Interactive Hero Funnel Simulator state
-  const [withStrategy, setWithStrategy] = useState(true);
-
   // Interactive Traffic & Content ROI Calculator state
   const [monthlyVisitors, setMonthlyVisitors] = useState(25000);
   const [convRate, setConvRate] = useState(1.8);
@@ -150,14 +148,6 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
 
   // Industry proof tabs state
   const [selectedIndustry, setSelectedIndustry] = useState(0);
-
-  const funnelMetrics = useMemo(() => {
-    const reach = 100000;
-    const engaged = withStrategy ? 14200 : 6400;
-    const leads = withStrategy ? 850 : 260;
-    const customers = withStrategy ? 170 : 42;
-    return { reach, engaged, leads, customers };
-  }, [withStrategy]);
 
   const roiCalc = useMemo(() => {
     const currentLeads = Math.round((monthlyVisitors * convRate) / 100);
@@ -179,112 +169,69 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
 
   return (
     <main className="min-h-screen flex flex-col bg-transparent text-white">
-      {/* 1. HERO: 2-Column Split with Interactive Funnel Lift Card */}
-      <section
-        data-nav-theme="dark"
-        className="relative w-full pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 overflow-hidden"
-      >
-        <Container size="lg">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-7">
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.06] font-primary mb-5">
-                {data.hero.titleLine1}{" "}
-                <span className="text-[#fdbb11] drop-shadow-[0_0_24px_rgba(253,187,17,0.28)]">
-                  {data.hero.titleLine2}
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-neutral-300 font-primary leading-relaxed max-w-2xl mb-8">
-                {data.hero.subtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="#service-booking-form"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-7 py-3.5 text-sm font-bold text-black hover:bg-[#e5a70b] transition-colors shadow-[0_0_28px_rgba(253,187,17,0.32)] font-primary"
-                >
-                  <span>{data.hero.primaryCtaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="#roi-calculator"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:border-[#fdbb11]/50 hover:text-[#fdbb11] transition-colors font-primary"
-                >
-                  <Calculator className="w-4 h-4" />
-                  <span>Get a free ROI analysis</span>
-                </Link>
+      {/* 1. HERO: Phone-Right Story Showcase */}
+      <ServiceHero
+        hero={{
+          ...data.hero,
+          layout: "phone-right",
+          secondaryCtaHref: "#roi-calculator",
+          secondaryCtaLabel: "Get a free ROI analysis",
+        }}
+        phoneStoriesBadge={{
+          title: "KOB + Art-Directed Shoots",
+          subtitle: "Cinema-grade content engine",
+        }}
+        phoneStoriesMeta={[
+          {
+            pill: "ELA COUTURE · EDITORIAL",
+            headline: "1.8M+ organic views from luxury fashion films",
+            metric: "3.4X",
+            metricLabel: "content ROI, 6 mos",
+          },
+          {
+            pill: "TUNICS MODERN · COMMERCIAL",
+            headline: "Cinema-grade campaign reels built to convert",
+            metric: "10M+",
+            metricLabel: "organic views",
+          },
+          {
+            pill: "HERITAGE · BRAND FILM",
+            headline: "Story-driven visual production that compounds",
+            metric: "₹14Cr+",
+            metricLabel: "pipeline driven",
+          },
+        ]}
+        leftBottom={
+          <div className="mt-8 sm:mt-10 pt-6 border-t border-white/10 w-full max-w-xl">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6">
+              <div>
+                <p className="text-xl sm:text-2xl font-bold text-[#fdbb11] font-primary">
+                  ₹14Cr+
+                </p>
+                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                  Pipeline driven
+                </p>
               </div>
-            </div>
-
-            {/* Right Interactive Funnel Lift Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-white/12 bg-white/[0.03] p-6 sm:p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <div>
-                    <span className="block text-[11px] font-mono uppercase tracking-widest text-[#fdbb11]">
-                      WHAT STRATEGIC CONTENT IS WORTH
-                    </span>
-                    <h2 className="text-base sm:text-lg font-bold text-white font-primary mt-0.5">
-                      Per 100,000 monthly views
-                    </h2>
-                  </div>
-                  <div className="inline-flex rounded-full border border-white/15 bg-black/40 p-1">
-                    <button
-                      type="button"
-                      onClick={() => setWithStrategy(false)}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer",
-                        !withStrategy ? "bg-white/15 text-white" : "text-neutral-400 hover:text-white"
-                      )}
-                    >
-                      Random
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setWithStrategy(true)}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer",
-                        withStrategy ? "bg-[#fdbb11] text-black" : "text-neutral-400 hover:text-white"
-                      )}
-                    >
-                      KOB + Shoot
-                    </button>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  {[
-                    { label: "Organic & Paid Reach", val: funnelMetrics.reach.toLocaleString("en-IN"), pct: 100 },
-                    { label: "High-Intent Engaged Readers", val: funnelMetrics.engaged.toLocaleString("en-IN"), pct: withStrategy ? 72 : 34 },
-                    { label: "Qualified Leads / Enquiries", val: funnelMetrics.leads.toLocaleString("en-IN"), pct: withStrategy ? 54 : 18 },
-                    { label: "Paying Customers", val: funnelMetrics.customers.toLocaleString("en-IN"), pct: withStrategy ? 38 : 10 },
-                  ].map((step) => (
-                    <div key={step.label} className="rounded-xl border border-white/10 bg-black/30 p-3.5">
-                      <div className="flex items-center justify-between text-xs sm:text-sm mb-2">
-                        <span className="text-neutral-300 font-primary">{step.label}</span>
-                        <span className="font-mono font-bold text-[#fdbb11]">{step.val}</span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#e5a70b] to-[#fdbb11] transition-all duration-500"
-                          style={{ width: `${step.pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="mt-4 text-xs text-neutral-400 font-primary">
-                  {withStrategy
-                    ? "KOB topic selection + art-directed production turns the same traffic into 4x more paying customers."
-                    : "Posting without buyer intent or visual differentiation leaks 75%+ of potential pipeline."}
+              <div>
+                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
+                  10M+
+                </p>
+                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                  Organic views
+                </p>
+              </div>
+              <div>
+                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
+                  3.4X
+                </p>
+                <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">
+                  Avg. content ROI
                 </p>
               </div>
             </div>
           </div>
-        </Container>
-      </section>
+        }
+      />
 
       {/* 2. TRUST STRIP */}
       <BrandsWeMoved compact />

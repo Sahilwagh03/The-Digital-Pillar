@@ -57,7 +57,7 @@ export const HERO_CONTENT: HeroContent = {
     href: "/contact",
   },
   images: [
-    { src: optHeroThumb(videos.armaniExchange?.thumbnailUrl, "/stichora-app.jpg"), alt: "Armani Exchange Campaign" },
+    { src: optHeroThumb(videos.ela03?.thumbnailUrl, "/stichora-app.jpg"), alt: "Ela Couture Runway Campaign" },
     { src: optHeroThumb(videos.marbella01?.thumbnailUrl, "/stichora-dark.jpg"), alt: "Marbella Resort Showcase" },
     { src: optHeroThumb(videos.benneBaeFoodstudio?.thumbnailUrl, "/why-choose-us.jpg"), alt: "Benne Bae Foodstudio" },
     { src: optHeroThumb(videos.productEnergy?.thumbnailUrl, "/stichora-stone.jpg"), alt: "Energy Drink DTC Commercial" },
