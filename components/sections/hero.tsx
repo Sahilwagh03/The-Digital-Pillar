@@ -70,7 +70,7 @@ export function Hero() {
     <section
       id="hero"
       data-nav-theme="dark"
-      className="relative w-full min-h-[92vh] sm:min-h-screen flex flex-col justify-between overflow-hidden bg-transparent pt-16 sm:pt-20 pb-2 sm:pb-4"
+      className="relative w-full sm:min-h-screen flex flex-col justify-start sm:justify-between overflow-hidden bg-transparent pt-24 sm:pt-20 pb-4 sm:pb-4"
     >
       {/* Box Design: Unified Blueprint Grid & Perfectly Nested Floating Glass Cells */}
       <div
@@ -136,7 +136,7 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative z-10 flex flex-col w-full flex-1 justify-center">
+      <div className="relative z-10 flex flex-col w-full sm:flex-1 justify-start sm:justify-center">
         <Container size="lg" className="w-full flex flex-col items-center gap-2.5 sm:gap-3.5 text-center relative z-20">
           <motion.div
             variants={heroContainerVariants}
@@ -260,8 +260,8 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* 6. Interactive Bottom Scroll Indicator (Pinned at Bottom Center) */}
-      <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
+      {/* 6. Interactive Bottom Scroll Indicator (Flow below grid on mobile, pinned at bottom on desktop) */}
+      <div className="relative mt-2 sm:mt-0 sm:absolute sm:bottom-4 sm:left-1/2 sm:-translate-x-1/2 z-30 pointer-events-auto flex justify-center">
         <button
           type="button"
           onClick={handleScrollDown}

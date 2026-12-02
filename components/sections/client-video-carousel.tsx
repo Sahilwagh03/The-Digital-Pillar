@@ -351,19 +351,19 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
         </div>
 
         {/* Carousel Indicator Dots & Mobile Navigation Arrows */}
-        <div className="flex items-center justify-center gap-2 sm:gap-2 mt-6 sm:mt-10">
+        <div className="flex items-center justify-center gap-2 sm:gap-2 mt-6 sm:mt-10 px-2 sm:px-0 max-w-full">
           {/* Mobile Prev Arrow Button */}
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous client story"
-            className="flex sm:hidden w-11 h-11 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
+            className="flex sm:hidden w-9 h-9 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
           >
-            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+            <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
           </button>
 
           {/* Dots */}
-          <div className="flex items-center gap-1 sm:gap-1.5">
+          <div className="flex items-center gap-0.5 sm:gap-1.5">
             {stories.map((_, idx) => {
               const isActive = idx === activeDotIndex;
               return (
@@ -377,12 +377,12 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
                     setTimerResetKey((prev) => prev + 1);
                   }}
                   aria-label={`Go to slide ${idx + 1}`}
-                  className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
+                  className="p-1 min-w-[20px] min-h-[36px] sm:p-2 sm:min-w-[36px] flex items-center justify-center cursor-pointer"
                 >
                   <span
                     className={`h-2 rounded-full transition-all duration-300 block ${
                       isActive
-                        ? "w-8 bg-[#fdbb11] shadow-[0_0_10px_rgba(253,187,17,0.5)]"
+                        ? "w-6 sm:w-8 bg-[#fdbb11] shadow-[0_0_10px_rgba(253,187,17,0.5)]"
                         : "w-2 bg-white/20 hover:bg-white/50"
                     }`}
                   />
@@ -396,9 +396,9 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
             type="button"
             onClick={handleNext}
             aria-label="Next client story"
-            className="flex sm:hidden w-11 h-11 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
+            className="flex sm:hidden w-9 h-9 rounded-full bg-[#fdbb11] hover:bg-white text-black items-center justify-center shadow-[0_4px_16px_rgba(253,187,17,0.4)] active:scale-90 transition-all cursor-pointer shrink-0"
           >
-            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
+            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
           </button>
         </div>
       </div>
