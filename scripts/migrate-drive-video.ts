@@ -203,7 +203,7 @@ interface ScannedVideo {
  * Reads existing TypeScript keys from config/media/videos.ts to prevent key collisions
  */
 function getExistingRegistryKeys(): Set<string> {
-  const configPath = path.resolve(process.cwd(), "src/config/media/videos.ts");
+  const configPath = path.resolve(process.cwd(), "config/media/videos.ts");
   const keys = new Set<string>();
   if (fs.existsSync(configPath)) {
     const content = fs.readFileSync(configPath, "utf-8");
@@ -597,7 +597,7 @@ async function runMigration() {
   fs.mkdirSync(tmpDir, { recursive: true });
 
   const existingKeys = getExistingRegistryKeys();
-  const configPath = path.resolve(process.cwd(), "src/config/media/videos.ts");
+  const configPath = path.resolve(process.cwd(), "config/media/videos.ts");
   const existingConfigContent = fs.existsSync(configPath) ? fs.readFileSync(configPath, "utf-8") : "";
 
   try {
@@ -720,11 +720,11 @@ async function runMigration() {
       console.log("=======================================================");
 
       if (allRegistrySnippets.length > 0) {
-        console.log("\nRegistry entries ready for 'src/config/media/videos.ts':\n");
+        console.log("\nRegistry entries ready for 'config/media/videos.ts':\n");
         console.log(allRegistrySnippets.join("\n"));
 
         const appendAnswer = await askQuestion(
-          "\nWould you like to automatically append these entries to 'src/config/media/videos.ts'? (y/N): "
+          "\nWould you like to automatically append these entries to 'config/media/videos.ts'? (y/N): "
         );
 
         if (appendAnswer.toLowerCase() === "y") {
@@ -790,7 +790,7 @@ async function runMigration() {
       console.log("  MIGRATION SUCCESSFUL! 🎉");
       console.log("=======================================================\n");
 
-      console.log("TypeScript registry entry ready for 'src/config/media/videos.ts':\n");
+      console.log("TypeScript registry entry ready for 'config/media/videos.ts':\n");
       console.log(singleResult.registrySnippet);
       console.log("\nUsage in your components:");
       console.log(`  import { VideoPlayer } from "@/components/media/VideoPlayer";`);
@@ -798,11 +798,11 @@ async function runMigration() {
       console.log(`  <VideoPlayer video={videos.${singleResult.registryKey}} />\n`);
 
       const appendAnswer = await askQuestion(
-        "Would you like to automatically append this entry to 'src/config/media/videos.ts'? (y/N): "
+        "Would you like to automatically append this entry to 'config/media/videos.ts'? (y/N): "
       );
 
       if (appendAnswer.toLowerCase() === "y") {
-        const configPath = path.resolve(process.cwd(), "src/config/media/videos.ts");
+        const configPath = path.resolve(process.cwd(), "config/media/videos.ts");
         if (fs.existsSync(configPath)) {
           let content = fs.readFileSync(configPath, "utf-8");
           const closingIndex = content.lastIndexOf("};");

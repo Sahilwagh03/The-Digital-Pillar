@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { withImageKitOriginalVideo } from "@/src/lib/imagekit";
+import { withImageKitOriginalVideo } from "@/lib/imagekit";
 
 export type MediaType = "image" | "video";
 

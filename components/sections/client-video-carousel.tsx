@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide
 import { motion } from "motion/react";
 import { ClientVideoStory } from "@/constants/client-stories";
 import { ClientLogo } from "@/components/ui/client-logo";
-import { buildImageKitUrl, withImageKitOriginalVideo } from "@/src/lib/imagekit";
+import { buildImageKitUrl, withImageKitOriginalVideo } from "@/lib/imagekit";
 
 interface ClientVideoCarouselProps {
   stories: ClientVideoStory[];

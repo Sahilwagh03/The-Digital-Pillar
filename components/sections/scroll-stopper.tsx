@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { SCROLL_STOPPER_CONTENT } from "@/constants/scroll-stopper";
 import videos from "@/config/media/videos";
-import { buildImageKitUrl } from "@/src/lib/imagekit";
+import { buildImageKitUrl } from "@/lib/imagekit";
 import { useRingDimensions } from "@/hooks/useRingDimensions";
 import { useRingAnimation } from "@/hooks/useRingAnimation";
 import { StopperCardItem, CardSpec } from "./scroll-stopper-card";

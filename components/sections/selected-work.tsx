@@ -7,7 +7,7 @@ import { ClientLogo } from '@/components/ui/client-logo';
 import { SELECTED_WORK_CONTENT, FeaturedProject } from '@/constants/selected-work';
 import { useSelectedWorkAnimation } from '@/animation/selected-work';
 import { OurFocus } from '@/components/sections/our-focus';
-import { buildImageKitUrl } from '@/src/lib/imagekit';
+import { buildImageKitUrl } from '@/lib/imagekit';
 
 interface ProjectCardProps {
   project: FeaturedProject;

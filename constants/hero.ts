@@ -1,5 +1,5 @@
 import videos from "@/config/media/videos";
-import { buildImageKitUrl } from "@/src/lib/imagekit";
+import { buildImageKitUrl } from "@/lib/imagekit";
 
 const optHeroThumb = (url?: string, fallback = "/hero-bg.jpg") =>
   url ? buildImageKitUrl(url, { width: 450, quality: 75, format: "auto" }) : fallback;
