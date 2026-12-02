@@ -239,7 +239,7 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
       {/* 3. WHAT IT DOES: 2-Column Editorial + Dominant Money Metric */}
       <section
         data-nav-theme="dark"
-        className="relative w-full py-14 sm:py-20 lg:py-24 border-t border-white/[0.08]"
+        className="relative w-full py-14 sm:py-20 lg:py-24"
       >
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

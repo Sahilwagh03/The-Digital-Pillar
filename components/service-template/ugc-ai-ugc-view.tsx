@@ -564,7 +564,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
       <BrandsWeMoved compact />
 
       {/* 4. Filterable UGC & AI UGC Ad Library (Admiral Media inspired) */}
-      <section id="featured-work" className="py-16 md:py-24 border-t border-white/[0.06]">
+      <section id="featured-work" className="py-16 md:py-24">
         <Container>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>

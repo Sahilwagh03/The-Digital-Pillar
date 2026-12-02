@@ -402,7 +402,7 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
       <section
         id="free-checkers"
         data-nav-theme="dark"
-        className="w-full bg-transparent text-white py-14 sm:py-20 border-t border-white/[0.08]"
+        className="w-full bg-transparent text-white py-14 sm:py-20"
       >
         <Container size="lg">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 sm:mb-12">

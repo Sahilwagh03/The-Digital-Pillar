@@ -11,18 +11,18 @@ export function BrandsWeMoved({ compact = false }: BrandsWeMovedProps) {
     ? "flex shrink-0 items-center gap-10 sm:gap-14 md:gap-20 pr-10 sm:pr-14 md:pr-20"
     : "flex shrink-0 items-center gap-12 sm:gap-16 md:gap-24 pr-12 sm:pr-16 md:pr-24";
   const itemClassName = compact
-    ? "relative flex items-center justify-center shrink-0 h-12 sm:h-14 md:h-16 px-2.5 sm:px-4"
+    ? "relative flex items-center justify-center shrink-0 h-20 sm:h-24 md:h-28 px-3 sm:px-4"
     : "relative flex items-center justify-center shrink-0 h-20 sm:h-24 md:h-28 px-3 sm:px-5";
   const imageClassName = compact
-    ? "max-h-10 sm:max-h-12 md:max-h-14 w-auto h-auto object-contain select-none brightness-0 invert opacity-60 hover:opacity-100 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(253,187,17,0.35)] transition-all duration-300"
+    ? "max-h-16 sm:max-h-20 md:max-h-24 w-auto h-auto object-contain select-none brightness-0 invert opacity-60 hover:opacity-100 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(253,187,17,0.35)] transition-all duration-300"
     : "max-h-16 sm:max-h-20 md:max-h-24 w-auto h-auto object-contain select-none brightness-0 invert opacity-60 hover:opacity-100 hover:scale-105 hover:drop-shadow-[0_0_15px_rgba(253,187,17,0.35)] transition-all duration-300";
 
   return (
     <section
       id="brands-we-moved"
       data-nav-theme="dark"
-      className={`relative w-full bg-transparent text-white overflow-hidden border-t border-white/[0.06] ${
-        compact ? "py-8 sm:py-10 lg:py-12" : "py-12 sm:py-20 lg:py-32"
+      className={`relative w-full bg-transparent text-white overflow-hidden ${
+        compact ? "py-8 sm:py-10 lg:py-12" : "border-t border-white/[0.06] py-12 sm:py-20 lg:py-32"
       }`}
     >
       <Container size="lg">

@@ -333,7 +333,7 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
       <section
         id="how-it-works"
         data-nav-theme="dark"
-        className="relative w-full py-16 sm:py-24 border-t border-white/[0.08]"
+        className="relative w-full py-16 sm:py-24"
       >
         <Container size="lg">
           <div className="max-w-xl mb-12">

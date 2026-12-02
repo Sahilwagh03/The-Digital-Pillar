@@ -464,7 +464,7 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
       <section
         id="what-we-do"
         data-nav-theme="dark"
-        className="w-full py-16 sm:py-24 bg-transparent text-white border-t border-white/[0.08]"
+        className="w-full py-16 sm:py-24 bg-transparent text-white"
       >
         <Container size="lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
