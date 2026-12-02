@@ -68,11 +68,12 @@ export default function NotFound() {
             className="space-y-3 max-w-xl"
           >
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white font-primary">
-              The pillar you are searching for has shifted
+              This page cannot be found
             </h1>
             <p className="text-sm sm:text-base text-white/60 font-secondary leading-relaxed max-w-lg mx-auto">
-              This route does not exist in our architectural blueprint or has been
-              relocated. Let us guide you back to solid digital ground.
+              The link you followed may be outdated or the page has been moved.
+              Head back to the homepage or browse our services to find what you
+              need.
             </p>
           </motion.div>
 

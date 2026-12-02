@@ -18,7 +18,7 @@ export const OUR_FOCUS_CONTENT: OurFocusContent = {
   tag: "SERVICES",
   title: "Our Focus",
   description:
-    "Eleven specialised growth, creative, and automation services engineered to compound inbound leads, authority, and revenue.",
+    "Eleven connected marketing, creative, and automation services built to bring qualified leads, stronger trust, and steady sales.",
   services: [
     {
       id: "social-media-marketing",

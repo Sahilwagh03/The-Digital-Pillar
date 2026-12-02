@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/ui/container';
+import { ClientLogo } from '@/components/ui/client-logo';
 import { SELECTED_WORK_CONTENT, FeaturedProject } from '@/constants/selected-work';
 import { useSelectedWorkAnimation } from '@/animation/selected-work';
 import { OurFocus } from '@/components/sections/our-focus';
@@ -48,6 +49,8 @@ function ProjectCard({ project }: ProjectCardProps) {
 
       {/* Content Overlayed at the Bottom */}
       <div className="relative z-10 flex flex-col justify-end">
+        <ClientLogo name={project.title} size="sm" className="mb-2.5 self-start bg-black/55" />
+
         {project.category && (
           <span className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.2em] text-[#fdbb11] uppercase mb-1.5 block drop-shadow-[0_0_12px_rgba(253,187,17,0.4)]">
             {project.category}

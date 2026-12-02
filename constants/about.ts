@@ -14,14 +14,14 @@ export interface AboutContent {
 export const ABOUT_CONTENT: AboutContent = {
   tag: "ABOUT",
   headline:
-    "The digital pillar is a growth-driven digital agency helping ambitious brands stand out through strategy, creativity, and performance.",
+    "The Digital Pillar is a Pune-based marketing agency helping businesses grow through clear strategy, creative production, and measurable performance.",
   leftStatements: [
-    "BUILT FOR IMPACT.",
-    "GUIDED BY STRATEGY.",
-    "DESIGNED TO GROW.",
+    "CLEAR STRATEGY.",
+    "IN-HOUSE PRODUCTION.",
+    "MEASURABLE GROWTH.",
   ],
   description:
-    "By combining research, creativity, and data-driven marketing, we help brands become more discoverable, memorable, and profitable.",
+    "By pairing audience research, video production, and performance marketing under one roof, we help businesses get found, earn trust, and convert enquiries.",
   cta: {
     label: "MORE ABOUT US",
     href: "/about",
@@ -44,9 +44,9 @@ export interface AboutHeroData {
 export const ABOUT_HERO_CONTENT: AboutHeroData = {
   tag: "ABOUT US",
   headlineLine1: "We build brands that",
-  headlineLine2: "people can't ignore.",
+  headlineLine2: "people remember.",
   description:
-    "From branding and design to digital marketing and technology, we bring strategy, creativity, and execution together to help ambitious businesses move forward.",
+    "From brand identity and video shoots to paid ads, web development, and AI workflows, our Pune team brings strategy and execution together so growing businesses get real commercial results.",
   scrollLabel: "Scroll to explore",
   backgroundImage: "/images/about/hero-team.jpg",
 };
@@ -71,10 +71,10 @@ export interface AboutExpectationsData {
 }
 
 export const ABOUT_EXPECTATIONS_CONTENT: AboutExpectationsData = {
-  headlineLine1: "What do you think of us?",
-  headlineLine2: "you can expect",
+  headlineLine1: "Working with us:",
+  headlineLine2: "what to expect",
   description:
-    "A growth agency with a mission. Everything revolves around us collaboration, result and naturally a healthy dose fun. Together with our customers we achieve milestones and we achieve real online growth.",
+    "We operate as an extension of your business. Every project is built on clear communication, practical creativity, and steady tracking against the numbers that matter to your revenue.",
   cta: {
     label: "EXPLORE OUR SERVICES",
     href: "/services",
@@ -83,52 +83,52 @@ export const ABOUT_EXPECTATIONS_CONTENT: AboutExpectationsData = {
     {
       id: "collaborate",
       number: "01",
-      title: "To collaborate",
-      subtitle: "Partnership & Transparency",
+      title: "Close Collaboration",
+      subtitle: "Direct Communication",
       description:
-        "We operate as an agile extension of your team, fostering open dialogue and deep alignment at every stage of growth.",
+        "You work directly with the strategists, editors, and media buyers running your campaigns, with clear weekly updates and zero handoff confusion.",
     },
     {
       id: "pleasure",
       number: "02",
-      title: "Pleasure",
-      subtitle: "Energy & Enthusiasm",
+      title: "Practical Creativity",
+      subtitle: "Made for Real Buyers",
       description:
-        "Great work thrives in great spirits. We bring genuine curiosity, creative spark, and a healthy dose of fun to every sprint.",
+        "We care about creative work that holds attention and explains your value clearly, not awards or filler concepts that miss the customer.",
     },
     {
       id: "result",
       number: "03",
-      title: "Result",
-      subtitle: "Performance & Impact",
+      title: "Accountable Results",
+      subtitle: "Enquiries & Revenue",
       description:
-        "Every campaign and digital experience is engineered to produce measurable commercial impact and sustainable market leadership.",
+        "Every campaign, website, and shoot is tracked against qualified leads, cost per acquisition, and return on ad spend.",
     },
   ],
 };
 
 export const ABOUT_FRAMEWORK_DATA: ServiceFrameworkData = {
-  tag: "",
-  headline: "What do you think of us?\nyou can expect",
+  tag: "HOW WE WORK",
+  headline: "Working with us:\nwhat to expect",
   description:
-    "A growth agency with a mission. Everything revolves around us collaboration, result and naturally a healthy dose fun. Together with our customers we achieve milestones and we achieve real online growth.",
+    "We work closely with every client as an extension of their team. Our focus is straightforward: clear communication, thoughtful creative work, and measurable business growth.",
   imageSrc: "",
-  imageAlt: "What you can expect from The Digital Pillar",
+  imageAlt: "What to expect when working with The Digital Pillar",
   steps: [
     {
       number: "01",
-      title: "To collaborate",
-      description: "",
+      title: "Close Collaboration",
+      description: "Direct access to the team planning, shooting, and managing your campaigns.",
     },
     {
       number: "02",
-      title: "Pleasure",
-      description: "",
+      title: "Practical Creativity",
+      description: "Content and design built around what actually catches your buyers' attention.",
     },
     {
       number: "03",
-      title: "Result",
-      description: "",
+      title: "Accountable Results",
+      description: "Monthly reporting tied to qualified leads, bookings, and return on spend.",
     },
   ],
 };
@@ -155,56 +155,56 @@ export const ABOUT_VALUES_DATA: ValuesSectionData = {
     {
       id: "excellence",
       number: "01",
-      title: "Excellence",
+      title: "Craft & Standards",
       description:
-        "We strive for excellence in everything we do. Whether it's providing top-quality products and services or delivering exceptional customer experiences, we always aim to exceed expectations.",
+        "Every shoot, ad account, and web page reflects your reputation. We sweat the details on pacing, copy, and tracking before anything goes live.",
       imageSrc: "/assets/star.svg",
-      imageAlt: "Excellence - 3D Isometric Star",
+      imageAlt: "Craft and Standards icon",
     },
     {
       id: "creativity",
       number: "02",
-      title: "Creativity",
+      title: "Useful Creativity",
       description:
-        "We believe that creativity is the key to innovation and success. That's why we encourage our team to think outside the box, experiment with new ideas, and explore new possibilities.",
+        "Good creative work solves a business problem. We test fresh angles and formats grounded in what your customers actually care about.",
       imageSrc: "/assets/bolt.svg",
-      imageAlt: "Creativity - 3D Isometric Energy Bolt",
+      imageAlt: "Useful Creativity icon",
     },
     {
       id: "partnership",
       number: "03",
-      title: "Partnership",
+      title: "Long-Term Partnership",
       description:
-        "Collaboration is at the heart of what we do. We value partnerships and seek to build strong, lasting relationships with our clients, vendors, and other agencies.",
+        "We build lasting working relationships with our clients and creators, staying focused on steady quarter-over-quarter growth rather than quick wins.",
       imageSrc: "/assets/network-node.svg",
-      imageAlt: "Partnership - 3D Isometric Network",
+      imageAlt: "Long-Term Partnership icon",
     },
     {
       id: "integrity",
       number: "04",
-      title: "Integrity",
+      title: "Clear Ownership",
       description:
-        "We hold ourselves to the highest ethical standards and are committed to doing the right thing, even when no one is watching. Trust and transparency are fundamental to the way we operate.",
+        "You keep full access and ownership of your ad accounts, websites, and raw creative files. Our reporting shows real numbers without hiding behind jargon.",
       imageSrc: "/assets/verified-user.svg",
-      imageAlt: "Integrity - 3D Isometric Shield",
+      imageAlt: "Clear Ownership icon",
     },
     {
       id: "teamwork",
       number: "05",
-      title: "Teamwork",
+      title: "One Integrated Team",
       description:
-        "We believe that great things are achieved through teamwork. We foster a culture of collaboration, communication, and mutual support, where every team member has a voice and is valued.",
+        "Strategists, videographers, editors, designers, and developers work together in our Pune studio so ideas move from brief to launch without vendor delays.",
       imageSrc: "/assets/group-work.svg",
-      imageAlt: "Teamwork - 3D Isometric Team Ring",
+      imageAlt: "One Integrated Team icon",
     },
     {
       id: "tech-driven",
       number: "06",
-      title: "Tech-Driven",
+      title: "Practical Technology",
       description:
-        "We are passionate about technology and how it can transform businesses and industries. We leverage the latest tools and platforms to drive innovation, efficiency, and growth.",
+        "From server-side ad tracking to WhatsApp lead automation, we use modern tools where they save time, speed up replies, and improve margins.",
       imageSrc: "/assets/rocket-launch.svg",
-      imageAlt: "Tech-Driven - 3D Isometric Rocket Launch",
+      imageAlt: "Practical Technology icon",
     },
   ],
 };
@@ -222,79 +222,79 @@ export const ABOUT_PILLARS_CONTENT: {
   description: string;
   pillars: AboutPillar[];
 } = {
-  tag: "OUR FOUNDATION",
-  title: "The Pillars That Drive Our Work",
+  tag: "OUR APPROACH",
+  title: "How We Build Lasting Growth",
   description:
-    "We blend timeless brand architecture with high-velocity digital execution. Here is how we build equity that lasts.",
+    "We combine positioning, creative production, and performance marketing under one roof. Here is how we turn marketing spend into measurable business value.",
   pillars: [
     {
       number: "01",
-      title: "Strategic Clarity",
-      tagline: "Insight before execution",
+      title: "Clear Positioning",
+      tagline: "Research before production",
       description:
-        "We uncover your unfair advantage, analyze real audience behavior, and position your brand to dominate instead of competing.",
+        "We study your offer, competitors, and buyer objections first so every campaign speaks directly to the customers you want to win.",
     },
     {
       number: "02",
-      title: "High-Velocity Creative",
-      tagline: "Visuals that demand attention",
+      title: "In-House Production",
+      tagline: "Built for modern feeds",
       description:
-        "In a world of infinite scrolls, mediocrity is invisible. We produce bold identities and scroll-stopping media that convert.",
+        "Our studio team shoots and edits Reels, brand films, and product visuals built to hold attention and explain your value quickly.",
     },
     {
       number: "03",
-      title: "Full-Funnel Engineering",
-      tagline: "End-to-end performance",
+      title: "Conversion Systems",
+      tagline: "From click to enquiry",
       description:
-        "From high-converting web architectures to paid acquisition pipelines, we eliminate friction across the entire user journey.",
+        "From fast websites to paid ad funnels and WhatsApp lead routing, we remove friction between first impression and booked conversation.",
     },
     {
       number: "04",
-      title: "Relentless Iteration",
-      tagline: "Obsessed with data & growth",
+      title: "Weekly Optimization",
+      tagline: "Guided by real numbers",
       description:
-        "We do not launch and leave. We continuously test, refine, and optimize based on concrete KPIs to scale your enterprise value.",
+        "We do not set campaigns and forget them. We test creative hooks, cut wasted spend, and refine pages based on lead quality and ROI.",
     },
   ],
 };
 
 export const ABOUT_STATS_CONTENT = {
-  tag: "PROVEN IMPACT",
-  title: "Numbers That Speak For Themselves",
+  tag: "TRACK RECORD",
+  title: "Results Across Our Client Work",
   stats: [
     {
       value: 250,
       suffix: "+",
-      label: "Digital Projects Delivered",
-      detail: "Across tech, D2C, real estate & luxury brands",
+      label: "Projects Delivered",
+      detail: "Across real estate, hospitality, D2C, and founder brands",
     },
     {
       value: 12,
       suffix: "x",
       label: "Average Reach Multiplier",
-      detail: "Through high-retention content & paid amplification",
+      detail: "Through short-form video and paid social campaigns",
     },
     {
-      value: 48,
-      prefix: "$",
-      suffix: "M+",
-      label: "Client Revenue Generated",
-      detail: "Measurable direct attribution and pipeline growth",
+      value: 120,
+      prefix: "₹",
+      suffix: "Cr+",
+      label: "Client Pipeline Influenced",
+      detail: "Across property, hospitality, and growth retainers",
     },
     {
       value: 98,
       suffix: "%",
-      label: "Long-Term Retention Rate",
-      detail: "Partners who scale with us quarter over quarter",
+      label: "Client Retention Rate",
+      detail: "Partners who continue scaling with us quarter after quarter",
     },
   ],
 };
 
 export const ABOUT_CTA_CONTENT = {
   tag: "GET IN TOUCH",
-  title: "Ready to build something people can't ignore?",
+  title: "Ready to build marketing that brings steady enquiries?",
   description:
-    "Whether you're starting from scratch or ready to scale to the next tier, let's explore how we can accelerate your trajectory.",
+    "Tell us about your business goals and current bottlenecks. Our team will walk you through a practical plan for your next quarter.",
   primaryCta: {
     label: "Work With Us",
     href: "/contact",
@@ -323,15 +323,15 @@ export interface AboutTeamData {
 
 export const ABOUT_TEAM_DATA: AboutTeamData = {
   tag: "OUR TEAM",
-  headlineLine1: "The Peoples behind",
-  headlineLine2: "your brands success",
+  headlineLine1: "The people behind",
+  headlineLine2: "your brand's growth",
   members: [
     {
       id: "mehul-garud-1",
       name: "Mehul Garud",
       role: "Founder & CEO",
       imageSrc: "/images/about/team-1.jpg",
-      imageAlt: "Mehul Garud - Founder & CEO",
+      imageAlt: "Mehul Garud, Founder and CEO at The Digital Pillar",
       size: "portrait",
     },
     {
@@ -339,7 +339,7 @@ export const ABOUT_TEAM_DATA: AboutTeamData = {
       name: "Mehul Garud",
       role: "Founder & CEO",
       imageSrc: "/images/about/team-2.jpg",
-      imageAlt: "Mehul Garud - Founder & CEO",
+      imageAlt: "Mehul Garud in the Pune studio",
       size: "portrait",
     },
     {
@@ -347,23 +347,23 @@ export const ABOUT_TEAM_DATA: AboutTeamData = {
       name: "Mehul Garud",
       role: "Founder & CEO",
       imageSrc: "/images/about/team-3.jpg",
-      imageAlt: "Mehul Garud - Founder & CEO",
+      imageAlt: "Mehul Garud leading client strategy",
       size: "portrait",
     },
     {
       id: "team-collab",
-      name: "Mehul Garud",
-      role: "Founder & CEO",
+      name: "Strategy & Creative Team",
+      role: "Campaign Planning & Production",
       imageSrc: "/images/about/team-4-wide.jpg",
-      imageAlt: "The Digital Pillar Team - Strategy & Creative Session",
+      imageAlt: "The Digital Pillar team during a campaign planning session",
       size: "wide",
     },
     {
       id: "leadership-team",
-      name: "Mehul Garud",
-      role: "Founder & CEO",
+      name: "The Digital Pillar Studio",
+      role: "Karvenagar, Pune",
       imageSrc: "/images/about/team-5-wide.jpg",
-      imageAlt: "The Digital Pillar Studio Workspace & Collective",
+      imageAlt: "The Digital Pillar creative and marketing workspace in Pune",
       size: "wide",
     },
   ],

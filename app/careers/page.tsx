@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { CareersContent } from "@/components/careers/careers-content";
 
 export const metadata: Metadata = {
-  title: "Careers | The Digital Pillar - Join Our Growth Studio in Pune",
+  title: "Careers at Our Pune Marketing Studio",
   description:
-    "Explore open roles in performance marketing, video editing, social media, web development, creator management, and AI automations at The Digital Pillar.",
+    "Explore careers in performance marketing, video editing, social media, web development, creator management, and AI automation at The Digital Pillar in Pune.",
   alternates: {
     canonical: "/careers",
   },

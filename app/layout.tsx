@@ -35,12 +35,11 @@ const getBaseUrl = () => {
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default:
-      "The Digital Pillar | Premier Digital Marketing & Growth Agency in Pune",
+    default: "Digital Marketing Agency in Pune | The Digital Pillar",
     template: "%s | The Digital Pillar",
   },
   description:
-    "Top-rated digital marketing, performance ads, personal branding, video production, and AI automation agency based in Karvenagar, Pune, Maharashtra. Scaling brands across Pune & Mumbai.",
+    "Full-service digital marketing agency in Karvenagar, Pune helping businesses grow with paid ads, social media, branding, web development, and AI automation.",
   keywords: [
     "Digital Marketing Agency in Pune",
     "Performance Marketing Agency Pune",
@@ -48,13 +47,12 @@ export const metadata: Metadata = {
     "Google Ads Management Pune",
     "Personal Branding Agency Pune",
     "Social Media Marketing Pune",
-    "Video Production House Pune",
+    "Video Production Pune",
     "Real Estate Marketing Agency Pune",
     "Restaurant Marketing Pune",
     "AI Automation Agency Pune",
-    "Growth Marketing Pune",
+    "Website Development Company Pune",
     "The Digital Pillar",
-    "Karvenagar Pune Marketing Agency",
   ],
   authors: [{ name: "The Digital Pillar", url: "https://thedigitalpillar.com" }],
   creator: "The Digital Pillar",
@@ -68,10 +66,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title:
-      "The Digital Pillar | Premier Digital Marketing & Growth Agency in Pune",
+    title: "Digital Marketing Agency in Pune | The Digital Pillar",
     description:
-      "Premier digital marketing, performance ads, personal branding, video production, and AI automation agency in Pune, Maharashtra. Driving high-ROAS growth.",
+      "Full-service digital marketing, paid ads, personal branding, video production, and AI automation agency in Pune, serving brands across Pune, Mumbai, and India.",
     url: "https://thedigitalpillar.com",
     siteName: "The Digital Pillar",
     locale: "en_IN",
@@ -81,15 +78,15 @@ export const metadata: Metadata = {
         url: "/why-choose-us.jpg",
         width: 1200,
         height: 630,
-        alt: "The Digital Pillar - Growth Agency in Pune",
+        alt: "The Digital Pillar digital marketing agency team in Pune",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Digital Pillar | Digital Marketing & Growth Agency in Pune",
+    title: "Digital Marketing Agency in Pune | The Digital Pillar",
     description:
-      "Top digital marketing, performance ads, and video production agency in Pune, Maharashtra.",
+      "Performance marketing, social media, branding, web development, and video production agency in Pune, Maharashtra.",
     images: ["/why-choose-us.jpg"],
   },
   verification: {

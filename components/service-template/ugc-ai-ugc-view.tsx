@@ -46,13 +46,13 @@ const ANATOMY_STAGES = [
   {
     id: "hook",
     step: "01",
-    time: "0 – 3s",
+    time: "0 to 3s",
     title: "Stop the Thumb",
-    subtitle: "Pattern-interrupt opening built for cold feeds",
+    subtitle: "Direct opening hook written for cold feeds",
     description:
-      "We open with a specific visual action, bold claim, or lived objection—never a slow logo intro. Every concept ships with 3–4 interchangeable opening hooks so media buyers can isolate what wins.",
+      "We open with a clear visual action, bold claim, or real buyer objection rather than a slow logo intro. Each concept ships with 3 to 4 interchangeable opening hooks so media buyers can isolate winners.",
     checks: [
-      "3–4 hook variations per core body script",
+      "3 to 4 hook variations per core body script",
       "Visual pattern interrupt + native caption hook",
       "Tested for 3-second thumbstop rate on Meta & TikTok",
     ],
@@ -60,25 +60,25 @@ const ANATOMY_STAGES = [
   {
     id: "body",
     step: "02",
-    time: "4 – 18s",
+    time: "4 to 18s",
     title: "Prove It with the Real Product",
     subtitle: "Zero fake UI or generic stock claims",
     description:
-      "Whether shot by a vetted creator or fronted by an AI presenter, the middle frame always cuts to real product footage, real app screens, or real texture—checked frame-by-frame by a human editor.",
+      "Whether shot by a vetted creator or fronted by an AI presenter, the middle section cuts directly to real product footage, real app screens, or real texture, reviewed frame-by-frame by an editor.",
     checks: [
       "Real product shots, unboxings, or live screen recordings",
-      "Objection-crushing proof stacked every 3–4 seconds",
+      "Clear proof points every 3 to 4 seconds",
       "Pacing cut to eliminate dead air and retention drop-off",
     ],
   },
   {
     id: "endcard",
     step: "03",
-    time: "19 – 30s",
+    time: "19 to 30s",
     title: "Make the Next Step Obvious",
-    subtitle: "Direct-response end card engineered for CTR",
+    subtitle: "Direct-response end card focused on CTR",
     description:
-      "We close with a clear offer, risk-reversal, and native CTA matched to your funnel—delivered in 9:16, 4:5, and 1:1 with clean safe zones for Meta, Reels, Shorts, and TikTok.",
+      "We close with a clear offer, risk-reversal, and direct CTA matched to your funnel, delivered in 9:16, 4:5, and 1:1 with clean safe zones for Meta, Reels, Shorts, and TikTok.",
     checks: [
       "Offer-led CTA aligned with landing page headline",
       "Delivered in 9:16, 4:5 & 1:1 with platform safe zones",
@@ -95,7 +95,7 @@ const PROVEN_HOOKS = [
   },
   {
     name: "Objection Crusher",
-    example: '"I thought generated UGC looked fake—until we tested this take."',
+    example: '"I thought generated UGC looked fake until we tested this cut."',
     useCase: "Overcoming skepticism in the first 3 seconds",
   },
   {
@@ -110,7 +110,7 @@ const PROVEN_HOOKS = [
   },
   {
     name: "POV Routine",
-    example: '"Day 14 using this—here is what actually changed."',
+    example: '"Day 14 using this: here is what actually changed."',
     useCase: "Skincare, wellness, apparel & daily-use DTC",
   },
   {
@@ -157,7 +157,7 @@ const NEVER_SHIPS = [
 
 const TDP_MODEL_POINTS = [
   "Structured around ROAS, CPA, and creative testing velocity",
-  "3–4 hook variations per concept so media buyers can split-test",
+  "3 to 4 hook variations per concept so media buyers can split-test",
   "Human-checked AI takes + vetted real creators in one pipeline",
   "Performance feedback loop: winners inform next month's scripts",
   "100% commercial ad & whitelisting rights included",
@@ -165,7 +165,7 @@ const TDP_MODEL_POINTS = [
 
 const TRADITIONAL_AGENCY_POINTS = [
   "Treats UGC like one-off lifestyle videos with no ad-buying lens",
-  "Single hook per video—if the first 3 seconds miss, the budget is wasted",
+  "Single hook per video: if the first 3 seconds miss, the budget is wasted",
   "Weeks of back-and-forth creator casting and shipping delays",
   "No post-launch iteration or creative fatigue replacement plan",
   "Hidden usage-rights fees or restrictive licensing windows",
@@ -194,7 +194,7 @@ const TESTING_LOOP = [
     number: "04",
     title: "ROAS Feedback Loop",
     description:
-      "We track thumbstop, hold rate, and CPA with your media team—then iterate winning hooks into the next batch.",
+      "We track thumbstop, hold rate, and CPA with your media team, then build winning hooks into the next batch.",
   },
 ];
 
@@ -211,10 +211,10 @@ const CREATIVE_PACKS = [
   {
     name: "AI Creative Factory",
     badge: "FASTEST TURNAROUND",
-    turnaround: "48–72 Hour Delivery",
+    turnaround: "48 to 72 Hour Delivery",
     idealFor: "Apps, SaaS & DTC teams needing rapid hook testing without shoot logistics.",
     deliverables: [
-      "8–12 AI UGC video concepts/month with multi-hook intros",
+      "8 to 12 AI UGC video concepts/month with multi-hook intros",
       "Real product / app screen integration + native captions",
       "Human editor QA on lip-sync, pacing & ad policy",
       "Delivered in 9:16, 4:5 & 1:1 ad-ready ratios",
@@ -228,8 +228,8 @@ const CREATIVE_PACKS = [
     idealFor: "Scaling paid social brands combining real creator trust with AI hook volume.",
     deliverables: [
       "Vetted real creator shoots + AI hook & localization variants",
-      "16–24 ad-ready video cuts/month built around ROAS targets",
-      "3–4 hook variations per winning angle for split-testing",
+      "16 to 24 ad-ready video cuts/month matched to ROAS targets",
+      "3 to 4 hook variations per winning angle for split-testing",
       "Monthly creative performance review & iteration roadmap",
     ],
     highlighted: true,
@@ -237,11 +237,11 @@ const CREATIVE_PACKS = [
   {
     name: "Creator UGC Batch",
     badge: "100% HUMAN CREATORS",
-    turnaround: "10–14 Day Production",
+    turnaround: "10 to 14 Day Production",
     idealFor: "Brands where physical texture, unboxing, or real customer stories lead.",
     deliverables: [
       "End-to-end creator sourcing, scripting & brief management",
-      "6–10 shot & edited creator videos with raw B-roll",
+      "6 to 10 shot & edited creator videos with raw B-roll",
       "Whitelisting / Spark Ad readiness + full commercial rights",
       "Multiple CTA end-cards for cold and retargeting funnels",
     ],
@@ -573,10 +573,10 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
                 LIVE AD LIBRARY
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-                Ads &amp; takes built to convert
+                Ads &amp; variations for testing
               </h2>
               <p className="mt-3 text-base sm:text-lg text-neutral-400 max-w-2xl">
-                Filter real creator shoots, AI-assisted takes, and hook-engineered cuts built for
+                Filter real creator shoots, AI-assisted takes, and hook variations used for
                 paid social testing.
               </p>
             </div>
@@ -744,7 +744,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
 
               <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4">
                 <span className="text-xs text-neutral-400">
-                  Want us to map 3–4 hook variations for your top product?
+                  Want us to map 3 to 4 hook variations for your top product?
                 </span>
                 <Link
                   href="#service-booking-form"
@@ -793,8 +793,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
               AI UGC or a real creator? Pick by the job.
             </h2>
             <p className="mt-3 text-base sm:text-lg text-neutral-400">
-              AI UGC does not replace real creators. It covers the jobs creators are slow or
-              expensive for—and we run both inside one performance test plan.
+              AI UGC does not replace real creators. It handles the high-volume hook testing creators are slow or expensive for, and we run both together in one testing plan.
             </p>
           </div>
 
@@ -1000,7 +999,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
               Pick the production track that fits your spend
             </h2>
             <p className="mt-3 text-base sm:text-lg text-neutral-400">
-              Start with a free UGC audit—we&apos;ll recommend the exact mix of creator shoots and
+              Start with a free UGC audit and we&apos;ll recommend the right mix of creator shoots and
               AI takes for your target CPA.
             </p>
           </div>

@@ -32,10 +32,10 @@ export interface FooterContent {
 }
 
 export const FOOTER_CONTENT: FooterContent = {
-  tagline: "Let's build work that inspires",
-  headlineLine1: "Ready to build",
-  headlineLine2: "something great?",
-  ctaText: "START A COLLABORATION",
+  tagline: "Built for measurable growth",
+  headlineLine1: "Ready to grow",
+  headlineLine2: "with purpose?",
+  ctaText: "DISCUSS YOUR PROJECT",
   ctaHref: "/contact",
   handle: "@thedigitalpillar",
   businessEnquiry: {
@@ -59,6 +59,7 @@ export const FOOTER_CONTENT: FooterContent = {
     links: [
       { label: "Social Media Marketing", href: "/services/social-media-marketing" },
       { label: "Performance Marketing", href: "/services/performance-marketing" },
+      { label: "Meta & Google Ads", href: "/services/meta-google-ads" },
       { label: "GMB & Local SEO", href: "/services/local-seo" },
       { label: "AI UGC", href: "/services/ugc" },
       { label: "Personal Branding", href: "/services/personal-branding" },

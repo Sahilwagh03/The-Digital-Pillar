@@ -58,6 +58,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         smoothWheel: true,
         wheelMultiplier: 1.0,
         touchMultiplier: 1.5,
+        anchors: true,
       }}
     >
       <ScrollController />

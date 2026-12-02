@@ -38,7 +38,7 @@ const PERKS = [
     icon: Sparkles,
     title: "Creative + Performance",
     description:
-      "Work at the intersection of cinema-grade storytelling, paid media, and AI systems.",
+      "Work at the intersection of short-form production, paid media, and practical automation.",
   },
   {
     icon: Zap,
@@ -93,8 +93,8 @@ export function CareersContent() {
           </h1>
           <p className="mt-5 sm:mt-6 text-base sm:text-lg text-neutral-300 max-w-2xl leading-relaxed">
             We&apos;re a team of performance marketers, filmmakers, designers,
-            and engineers in Pune building category-defining digital growth
-            systems.
+            and engineers in Pune building measurable growth campaigns and
+            digital systems for ambitious brands.
           </p>
         </motion.div>
 

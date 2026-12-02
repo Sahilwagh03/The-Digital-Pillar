@@ -15,37 +15,37 @@ import {
 } from "@/constants/services";
 
 export const metadata: Metadata = {
-  title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
+  title: "Digital Marketing Services in Pune",
   description:
-    "Explore all 11 growth services at The Digital Pillar: Social Media Marketing, Performance Marketing, GMB & Local SEO, AI UGC, Personal Branding, Website Development, AI Automation, Branding & Design, Content Strategy, Video Editing, and Influencer Management.",
+    "Explore 11 digital marketing services at The Digital Pillar: social media marketing, paid ads, local SEO, AI UGC, personal branding, web development, branding, and video editing.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Our Services & Capabilities | The Digital Pillar - Growth Agency Pune",
+    title: "Digital Marketing Services in Pune | The Digital Pillar",
     description:
-      "Explore our 11 core growth, creative, and AI automation services built to turn attention into enquiries.",
+      "Explore 11 connected digital marketing, creative production, web development, and AI automation services built to turn attention into qualified enquiries.",
     images: [
       {
         url: "/images/service-template/hero-discs.jpg",
         width: 1200,
         height: 630,
-        alt: "The Digital Pillar Services and Capabilities",
+        alt: "Digital marketing and creative services at The Digital Pillar",
       },
     ],
   },
 };
 
 const SERVICES_HERO_DATA: ServiceHeroData = {
-  tag: "SERVICES // THE TDP GROWTH SYSTEM",
-  titleLine1: "Services built to bring",
-  titleLine2: "enquiries, not vanity.",
-  headlineHighlight: "enquiries,",
+  tag: "DIGITAL MARKETING SERVICES",
+  titleLine1: "Services focused on",
+  titleLine2: "qualified leads and steady growth.",
+  headlineHighlight: "qualified leads",
   subtitle:
-    "Eleven connected services — from daily social, local SEO, and shoots to paid acquisition, custom websites, and AI automation.",
+    "Eleven specialized services covering social media, local search, content shoots, paid advertising, website design, and workflow automation.",
   bannerImage: "/images/service-template/hero-discs.jpg",
-  bannerAlt: "The Digital Pillar Services and Capabilities",
-  primaryCtaLabel: "Book my free call",
+  bannerAlt: "Digital marketing and creative services at The Digital Pillar",
+  primaryCtaLabel: "Book a Strategy Call",
   secondaryCtaLabel: "Explore all 11 services",
   secondaryCtaHref: "#all-services",
   media: DEFAULT_SERVICE_HERO_MEDIA,
@@ -59,42 +59,42 @@ const SERVICES_PROOF_BAR_DATA: ServiceProofBarData = {
     { value: "98%", label: "client retention rate" },
   ],
   postureNote:
-    "First step: Free 20-minute strategy call & audit. No pitch, no pressure • Built for Indian & global brands.",
+    "Start with a 20-minute call and account review so you see a clear scope before committing.",
 };
 
 const SERVICES_FRAMEWORK_DATA: ServiceFrameworkData = {
-  tag: "THE TDP GROWTH SYSTEM // HOW WE WORK",
-  headline: "How we work",
+  tag: "HOW WE WORK",
+  headline: "How projects move forward",
   description:
-    "Every service runs on the same four-step operating spine: diagnose where growth leaks, map a clear plan, build in-house, and report on real business numbers.",
+    "Every engagement follows a straightforward four-stage workflow so your team knows what is being reviewed, built, and measured.",
   imageSrc: "/images/service-template/framework-discs.jpg",
-  imageAlt: "Four step TDP Growth System",
-  ctaText: "Book my free call",
+  imageAlt: "Four-step digital marketing workflow",
+  ctaText: "Book a Strategy Call",
   ctaHref: "#service-booking-form",
   steps: [
     {
       number: "01",
-      title: "Audit",
+      title: "Understand Your Business",
       description:
-        "We read your current feed, ad account, website, or local rankings to find what is leaking leads.",
+        "We review your current channels, competitors, and sales goals to see where customer enquiries are getting stuck.",
     },
     {
       number: "02",
-      title: "Plan",
+      title: "Agree on the Plan",
       description:
-        "Clear deliverables, hooks, timeline, and scope approved up front before execution begins.",
+        "Before production or ad spend begins, we confirm the exact deliverables, creative direction, timeline, and budget.",
     },
     {
       number: "03",
-      title: "Produce & Build",
+      title: "Produce and Launch",
       description:
-        "In-house shoots, edits, ad builds, web engineering, and automations shipped fast.",
+        "Our in-house team handles photography, video editing, ad setup, web development, and automations under one schedule.",
     },
     {
       number: "04",
-      title: "Grow & Report",
+      title: "Review and Improve",
       description:
-        "Reviewed on cost per result, enquiries, and revenue — never vanity metrics.",
+        "Each month we examine lead quality, acquisition cost, and revenue impact to refine the next set of priorities.",
     },
   ],
 };
@@ -104,44 +104,44 @@ const SERVICES_FAQ_DATA: ServiceFaqData = {
   headlineLine1: "Questions,",
   headlineLine2: "Answered.",
   description:
-    "Plain answers on how our services work together, standalone sprints, timelines, and pricing.",
-  ctaText: "Book my free call",
+    "Direct answers on starting with a single service, timelines, production ownership, and monthly terms.",
+  ctaText: "Book a Strategy Call",
   ctaHref: "#service-booking-form",
   items: [
     {
       id: "faq-s-1",
       number: "01",
-      question: "Can we start with one service instead of a full retainer?",
+      question: "Can we start with one service on its own?",
       answer:
-        "Yes. Every service can be started on its own — such as a website build, shoot day, video editing plan, AI automation setup, or paid ads audit — and connected later if needed.",
+        "A client often begins with a single project such as a website rebuild, a planned content shoot, video editing, workflow automation, or a paid ads audit, then adds other channels later if helpful.",
     },
     {
       id: "faq-s-2",
       number: "02",
-      question: "How do we know which service to pick first?",
+      question: "How do we know which service to prioritize first?",
       answer:
-        "Book a free 20-minute call below. We look at your business stage and tell you honestly which single lever will move enquiries fastest.",
+        "During an initial 20-minute conversation, we look at how customers currently find you and where enquiries stall, then recommend the single channel likely to produce results earliest.",
     },
     {
       id: "faq-s-3",
       number: "03",
-      question: "Do you shoot and edit in-house?",
+      question: "Do you handle shoots and editing in-house?",
       answer:
-        "Yes. Strategy, shooting, editing, ad buying, web engineering, and automation all sit under one roof so nothing gets lost between vendors.",
+        "Our team manages planning, filming, editing, media buying, web development, and workflow setup directly, keeping communication and creative quality consistent.",
     },
     {
       id: "faq-s-4",
       number: "04",
-      question: "How soon can we launch?",
+      question: "How soon can work get started?",
       answer:
-        "Most audits finish within days, and campaigns, automations, or shoot days kick off within 7 to 10 business days.",
+        "Initial account reviews usually finish within a few days, and campaigns, automations, or production shoots begin within 7 to 10 business days.",
     },
     {
       id: "faq-s-5",
       number: "05",
-      question: "Do you lock clients into long-term contracts?",
+      question: "Are there long-term annual lock-in contracts?",
       answer:
-        "No. We align on a clear monthly scope or fixed project milestone so you stay because the numbers work.",
+        "Retainers are structured around clear monthly deliverables or fixed project milestones without multi-year lock-ins.",
     },
   ],
 };
@@ -156,7 +156,7 @@ export default function ServicesPage() {
       <ServiceFramework
         id="methodology"
         framework={SERVICES_FRAMEWORK_DATA}
-        ctaText="Book my free call"
+        ctaText="Book a Strategy Call"
         ctaHref="#service-booking-form"
       />
       <ServiceFaq faq={SERVICES_FAQ_DATA} />
@@ -164,11 +164,11 @@ export default function ServicesPage() {
         serviceName="Growth Strategy Call"
         serviceSlug="services"
         close={{
-          eyebrow: "FREE 20-MINUTE CALL",
-          headline: "Not sure where to start?",
+          eyebrow: "SCHEDULE A CONSULTATION",
+          headline: "Want help choosing the right channel?",
           subline:
-            "Tell us your goal in one line. No pitch, no pressure. We reply within one working day.",
-          ctaLabel: "Book my free call",
+            "Share a brief note about your business goals. A senior strategist will reply within one working day.",
+          ctaLabel: "Book a Strategy Call",
           whatsappPrefill:
             "Hi The Digital Pillar, I'd like to discuss the right service for my business.",
         }}

@@ -41,7 +41,7 @@ export function FeaturedWorkBento({ featuredWork }: FeaturedWorkBentoProps) {
           {topItem && (
             <div className="group relative w-full h-[280px] sm:h-[420px] md:h-[500px] lg:h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl cursor-pointer transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
               <Link
-                href={topItem.href || "/work"}
+                href={topItem.href || "/services"}
                 data-cursor="view"
                 data-cursor-text="View"
                 className="block w-full h-full relative"
@@ -89,7 +89,7 @@ export function FeaturedWorkBento({ featuredWork }: FeaturedWorkBentoProps) {
             {midLeftItem && (
               <div className="group relative w-full h-[320px] sm:h-[400px] lg:h-[480px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl cursor-pointer transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
                 <Link
-                  href={midLeftItem.href || "/work"}
+                  href={midLeftItem.href || "/services"}
                   data-cursor="view"
                   data-cursor-text="View"
                   className="block w-full h-full relative"
@@ -129,7 +129,7 @@ export function FeaturedWorkBento({ featuredWork }: FeaturedWorkBentoProps) {
             {midRightItem && (
               <div className="group relative w-full h-[320px] sm:h-[400px] lg:h-[480px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl cursor-pointer transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
                 <Link
-                  href={midRightItem.href || "/work"}
+                  href={midRightItem.href || "/services"}
                   data-cursor="view"
                   data-cursor-text="View"
                   className="block w-full h-full relative"
@@ -170,7 +170,7 @@ export function FeaturedWorkBento({ featuredWork }: FeaturedWorkBentoProps) {
           {bottomItem && (
             <div className="group relative w-full h-[260px] sm:h-[360px] md:h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-neutral-950 shadow-2xl cursor-pointer transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
               <Link
-                href={bottomItem.href || "/work"}
+                href={bottomItem.href || "/services"}
                 data-cursor="view"
                 data-cursor-text="View"
                 className="block w-full h-full relative"

@@ -15,6 +15,7 @@ import {
   LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { PlatformLogo } from "@/components/ui/platform-logo";
 import { ServiceSubServicesData, ServiceSubServiceItem } from "@/constants/services";
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -30,18 +31,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   layers: Layers,
   sparkles: Sparkles,
 };
-
-function getPlatformDot(platform: string): string {
-  const p = platform.toLowerCase();
-  if (p.includes("google")) return "bg-[#4285F4]";
-  if (p.includes("meta") || p.includes("facebook") || p.includes("instagram")) return "bg-[#0668E1]";
-  if (p.includes("linkedin")) return "bg-[#0A66C2]";
-  if (p.includes("youtube")) return "bg-[#FF0000]";
-  if (p.includes("apple") || p.includes("app store")) return "bg-white";
-  if (p.includes("bing") || p.includes("yahoo")) return "bg-[#008373]";
-  if (p.includes("amazon")) return "bg-[#FF9900]";
-  return "bg-[#fdbb11]";
-}
 
 interface ServiceSubServicesProps {
   subServices?: ServiceSubServicesData;
@@ -150,10 +139,10 @@ export function ServiceSubServices({ subServices }: ServiceSubServicesProps) {
                     {item.platforms.map((platform) => (
                       <span
                         key={platform}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-neutral-300 bg-white/[0.035] border border-white/10 group-hover:border-white/20 transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-200 bg-white/[0.045] border border-white/10 group-hover:border-white/20 transition-colors"
                       >
-                        <span className={`w-1.5 h-1.5 rounded-full ${getPlatformDot(platform)}`} />
-                        {platform}
+                        <PlatformLogo platform={platform} />
+                        <span>{platform}</span>
                       </span>
                     ))}
                   </div>

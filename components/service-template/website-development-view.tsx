@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { useLenis } from "lenis/react";
 import {
   ArrowRight,
   Check,
@@ -33,19 +34,19 @@ const TRADITIONAL_VS_OURS = {
   traditional: {
     label: "TRADITIONAL WEB DESIGN",
     points: [
-      "Looks good on launch day, but lacks conversion strategy",
-      "Built to launch, not to grow or adapt with your offer",
-      "Generic templates and experiences that blend into competitors",
-      "Little focus on search visibility, speed, or lead capture",
+      "Looks acceptable on launch day, yet lacks conversion planning",
+      "Hard to update or expand once new services launch",
+      "Generic templates that make competitors look interchangeable",
+      "Little attention paid to search visibility, load speed, or forms",
     ],
   },
   ours: {
     label: "THE DIGITAL PILLAR DIFFERENCE",
     points: [
-      "Strategy guides every layout, headline, and interaction",
-      "Design, development, SEO, and GEO working together",
-      "Sub-second performance built for visibility and conversions",
-      "Full code & CMS ownership designed to scale with your business",
+      "Customer journey guides every layout, headline, and button",
+      "Design, development, technical SEO, and copy handled together",
+      "Fast mobile performance supporting search visibility and enquiries",
+      "Full code & CMS ownership easy for your team to maintain",
     ],
   },
 };
@@ -55,19 +56,19 @@ const CAPABILITY_PILLARS = [
     icon: Compass,
     title: "Website Strategy",
     description:
-      "We identify what's holding your current site back and build a conversion architecture that aligns every page with your revenue goals.",
+      "We identify what slows down your current site and organize page layouts around your sales and enquiry process.",
   },
   {
     icon: Palette,
     title: "Custom Web Design",
     description:
-      "We design bespoke, mobile-first interfaces that build instant authority, elevate your brand, and inspire visitors to take action.",
+      "We design custom, mobile-first layouts that establish immediate credibility and guide visitors to enquire or book.",
   },
   {
     icon: Rocket,
-    title: "Built to Perform",
+    title: "Fast Technical Execution",
     description:
-      "We unite conversion copywriting, clean Next.js engineering, and technical SEO to deliver a fast flagship that compounds long after launch.",
+      "We combine conversion copywriting, clean Next.js development, and technical SEO basics for reliable post-launch performance.",
   },
 ];
 
@@ -76,20 +77,20 @@ const PROVIDER_COMPARISON = [
     tier: "Freelancer",
     highlighted: false,
     points: [
-      "Great for small tasks, not long-term business growth",
-      "Limited expertise across strategy, design, SEO, and dev",
-      "One perspective with limited bandwidth and capacity",
-      "Your launch timeline depends on a single person",
+      "Helpful for isolated edits, less practical for full site launches",
+      "Narrow skill coverage across copy, UI design, SEO, and engineering",
+      "One perspective with limited testing bandwidth",
+      "Launch dates depend entirely on one schedule",
     ],
   },
   {
     tier: "Traditional Agency",
     highlighted: false,
     points: [
-      "Broad service offerings with limited web specialization",
-      "Strategy, design, and development often work in silos",
-      "Focused on launching projects instead of driving enquiries",
-      "Limited conversion or speed optimization after launch",
+      "Broad service lists with limited specialization in web speed",
+      "Strategy, design, and engineering handed between disconnected teams",
+      "Focused on visual sign-off over practical enquiry rates",
+      "Little speed or conversion tuning after launch",
     ],
   },
   {
@@ -97,9 +98,9 @@ const PROVIDER_COMPARISON = [
     highlighted: true,
     points: [
       "Strategy, messaging, UI/UX, engineering, and SEO under one roof",
-      "Every layout decision supports measurable enquiry & pipeline goals",
-      "99/100 Lighthouse speed & sub-second mobile performance",
-      "A long-term growth partner invested in your post-launch ROI",
+      "Every layout decision supports clear enquiry goals",
+      "99/100 Lighthouse speed & sub-second mobile loading",
+      "Clear post-launch handover and ongoing optimization support",
     ],
   },
 ];
@@ -108,10 +109,10 @@ const BUILD_TYPES = [
   {
     id: "landing",
     label: "Growth Landing / Brand Flagship",
-    desc: "High-converting flagship for a core offer or studio",
+    desc: "Focused site for a flagship offer or studio",
     baseMin: 150000,
     baseMax: 220000,
-    weeks: "3–4 weeks",
+    weeks: "3 to 4 weeks",
   },
   {
     id: "corporate",
@@ -119,21 +120,21 @@ const BUILD_TYPES = [
     desc: "Full service/product site with case studies & CMS",
     baseMin: 250000,
     baseMax: 400000,
-    weeks: "5–6 weeks",
+    weeks: "5 to 6 weeks",
   },
   {
     id: "custom",
     label: "Custom Web App / Storefront",
-    desc: "Bespoke portals, calculators, or commerce flows",
+    desc: "Custom portals, calculators, or commerce flows",
     baseMin: 400000,
     baseMax: 650000,
-    weeks: "6–9 weeks",
+    weeks: "6 to 9 weeks",
   },
 ] as const;
 
 const PAGE_SCOPES = [
-  { id: "small", label: "1–5 Pages", addMin: 0, addMax: 0, addWeeks: 0 },
-  { id: "medium", label: "6–12 Pages", addMin: 50000, addMax: 80000, addWeeks: 1 },
+  { id: "small", label: "1 to 5 Pages", addMin: 0, addMax: 0, addWeeks: 0 },
+  { id: "medium", label: "6 to 12 Pages", addMin: 50000, addMax: 80000, addWeeks: 1 },
   { id: "large", label: "15+ Pages & CMS", addMin: 100000, addMax: 160000, addWeeks: 2 },
 ] as const;
 
@@ -173,10 +174,23 @@ function formatINR(amount: number): string {
 }
 
 export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
+  const lenis = useLenis();
   // Instant Website Estimate state
   const [buildTypeId, setBuildTypeId] = useState<string>("corporate");
   const [pageScopeId, setPageScopeId] = useState<string>("medium");
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["copy", "seo"]);
+
+  const handleBookingClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const targetEl = document.getElementById("service-booking-form");
+    if (!targetEl) return;
+    e.preventDefault();
+    window.history.replaceState(null, "", "#service-booking-form");
+    if (lenis) {
+      lenis.scrollTo(targetEl, { offset: -96, duration: 1.1 });
+    } else {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
@@ -225,8 +239,8 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
               INSTANT WEBSITE ESTIMATE
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12] mb-3">
-              Transparent Investment,{" "}
-              <span className="text-[#fdbb11]">Zero Guesswork</span>
+              Clear Budget Ranges,{" "}
+              <span className="text-[#fdbb11]">No Guesswork</span>
             </h2>
             <p className="text-sm sm:text-base text-neutral-300 font-primary">
               Select your build type, page scope, and growth add-ons to see a
@@ -344,7 +358,7 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
                   ESTIMATED INVESTMENT BAND
                 </span>
                 <p className="text-4xl sm:text-5xl font-bold text-white font-primary mb-2">
-                  {estimate.minLabel} – {estimate.maxLabel}
+                  {estimate.minLabel} to {estimate.maxLabel}
                 </p>
                 <p className="text-sm text-neutral-400 mb-6">
                   Estimated launch timeline:{" "}
@@ -384,6 +398,7 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
               <div>
                 <Link
                   href="#service-booking-form"
+                  onClick={handleBookingClick}
                   className="inline-flex items-center justify-center gap-2 w-full py-4 rounded-full bg-[#fdbb11] hover:bg-[#e5a800] text-[#07080d] font-bold text-sm sm:text-base transition-colors"
                 >
                   Book A Strategy Session
@@ -629,6 +644,7 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
                 {col.highlighted && (
                   <Link
                     href="#service-booking-form"
+                    onClick={handleBookingClick}
                     className="mt-8 inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#fdbb11] hover:bg-[#e5a800] text-[#07080d] font-bold text-sm transition-colors"
                   >
                     Book A Strategy Session

@@ -4,22 +4,22 @@ import { ServiceFramework } from "@/components/service-template/service-framewor
 import { ABOUT_FRAMEWORK_DATA } from "@/constants/about";
 
 export const metadata: Metadata = {
-  title: "About Us | The Digital Pillar - Growth Agency in Pune",
+  title: "About Our Pune Digital Marketing Studio",
   description:
-    "We build brands that people can't ignore. Based in Pune, Maharashtra, we bring strategy, creativity, performance marketing, and technology together for ambitious companies.",
+    "Meet the team behind The Digital Pillar in Karvenagar, Pune. We bring brand strategy, creative production, paid media, and web engineering under one roof.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Us | The Digital Pillar - Growth Agency in Pune",
+    title: "About Our Pune Digital Marketing Studio | The Digital Pillar",
     description:
-      "We build brands that people can't ignore. Learn how we engineer scalable online growth through collaboration, pleasure, and measurable results.",
+      "Based in Karvenagar, Pune, The Digital Pillar combines strategy, creative production, performance ads, and web development to build lasting business growth.",
     images: [
       {
         url: "/images/about/hero-team.jpg",
         width: 1200,
         height: 630,
-        alt: "The Digital Pillar Team",
+        alt: "The Digital Pillar studio team in Pune",
       },
     ],
   },

@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { MediaCard } from "@/components/ui/media-card";
 import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFaq } from "./service-faq";
@@ -44,7 +45,7 @@ const OPERATING_PILLARS = [
     subtitle: "Audience-first creator mapping & brief architecture",
     icon: Compass,
     description:
-      "We map audience, message, and channel to your revenue goals—then hand-pick creators by real engagement and buyer fit rather than vanity follower counts.",
+      "We map audience, message, and channel to your revenue goals, then select creators by real engagement and buyer fit rather than vanity follower counts.",
     bullets: [
       "Audience overlap & comment authenticity audit",
       "Angle-specific creative briefs & hook direction",
@@ -61,7 +62,7 @@ const OPERATING_PILLARS = [
     bullets: [
       "Contracts & paid whitelisting rights secured upfront",
       "Product seeding, shoot coordination & QA checks",
-      "Single point of contact—no messy creator threads",
+      "Single point of contact with no messy creator threads",
     ],
   },
   {
@@ -70,7 +71,7 @@ const OPERATING_PILLARS = [
     subtitle: "Full-funnel tracking built around CAC, CPA & ROAS",
     icon: BarChart3,
     description:
-      "We track from on-platform views and CPM all the way to site conversions—then amplify your top-performing creator videos through paid social for compounding ROAS.",
+      "We track from on-platform views and CPM through to site conversions, then amplify your best creator videos in paid social for steady ROAS.",
     bullets: [
       "Creator-by-creator CPM, CTR, CPA & ROAS attribution",
       "Spark Ads & Meta Partnership Ads amplification",
@@ -107,7 +108,7 @@ const PLATFORMS: {
     tagline: "Long-form integrations that compound over months.",
     role: "High-intent mid-roll integrations and dedicated reviews that rank in search and drive qualified traffic.",
     deliverables: [
-      "60–90s native mid-roll integrations & dedicated deep dives",
+      "60 to 90s native mid-roll integrations & dedicated deep dives",
       "YouTube Shorts cutdowns for top-of-funnel reach",
       "Pinned comment links & custom landing page attribution",
     ],
@@ -132,7 +133,7 @@ const PLATFORMS: {
     role: "Bridge organic trust with paid media scale using Partnership Ads, Spark Ads, and hook variations.",
     deliverables: [
       "Full commercial & ad reuse rights negotiated upfront",
-      "Raw footage + 3–4 hook variations for media buyers",
+      "Raw footage + 3 to 4 hook variations for media buyers",
       "Creator handle whitelisting for lower Meta & TikTok CPA",
     ],
     metricFocus: "Thumbstop Rate · CPA · Blended ROAS",
@@ -149,7 +150,7 @@ const SOLUTION_CARDS = [
   {
     title: "UGC & Ad Amplification",
     description:
-      "Performance-ready creator assets engineered for Meta & YouTube paid social with upfront usage rights.",
+      "Ad-ready creator assets produced for Meta and YouTube paid social with upfront usage rights.",
     icon: Video,
   },
   {
@@ -191,10 +192,10 @@ const NAMED_REVIEWS = [
 ];
 
 const OLD_WAY_POINTS = [
-  "Selecting creators by follower count instead of real audience fit",
+  "Selecting creators solely by follower count over real audience fit",
   "Chasing creators manually for contracts, drafts, and invoices",
   "No upfront ad reuse or whitelisting rights on winning videos",
-  "Vanity recap decks with impressions—zero CAC, CPA, or ROAS tracking",
+  "Vanity recap decks with impressions and zero CAC, CPA, or ROAS tracking",
 ];
 
 const TDP_WAY_POINTS = [
@@ -219,8 +220,8 @@ type RepType = (typeof REP_TYPES)[number];
 
 const BUDGET_TIERS = [
   "Under ₹1.5L / mo",
-  "₹1.5L – ₹5L / mo",
-  "₹5L – ₹15L / mo",
+  "₹1.5L to ₹5L / mo",
+  "₹5L to ₹15L / mo",
   "₹15L+ / mo",
 ] as const;
 
@@ -636,7 +637,7 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
               </h2>
             </div>
             <p className="text-sm sm:text-base text-white/65 max-w-md">
-              Real creator campaigns managed end to end—measured on reach, engagement rate, conversion lift, and revenue.
+              Real creator campaigns managed end to end and measured on reach, engagement rate, conversion lift, and revenue.
             </p>
           </div>
 
@@ -673,8 +674,11 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
 
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11] mb-1.5">
-                      {item.client}
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <ClientLogo name={item.client} size="xs" showFallbackMonogram />
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#fdbb11]">
+                        {item.client}
+                      </div>
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2.5">
                       {item.title}

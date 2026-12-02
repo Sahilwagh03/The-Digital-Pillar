@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { TermsContent } from "@/components/terms/terms-content";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | The Digital Pillar",
+  title: "Terms & Conditions",
   description:
-    "Read the Terms and Conditions governing website usage, agency services, intellectual property, and client engagements with The Digital Pillar.",
+    "Read the Terms and Conditions covering website usage, agency retainers, intellectual property, and client work with The Digital Pillar.",
   alternates: {
     canonical: "/terms-and-conditions",
   },

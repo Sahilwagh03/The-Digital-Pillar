@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { ServiceResultsBentoData, ServiceResultBentoItem } from "@/constants/services";
 
 interface ServiceResultsBentoProps {
@@ -42,9 +43,12 @@ function SmallResultCard({
       <div>
         {/* Top Row: Client + Direction */}
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h3 className="text-base sm:text-lg font-bold text-white font-primary tracking-tight">
-            {item.client}
-          </h3>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ClientLogo name={item.client} size="xs" showFallbackMonogram />
+            <h3 className="text-base sm:text-lg font-bold text-white font-primary tracking-tight">
+              {item.client}
+            </h3>
+          </div>
           <DirectionBadge direction={item.direction} />
         </div>
 
@@ -198,9 +202,12 @@ export function ServiceResultsBento({ resultsBento }: ServiceResultsBentoProps) 
             <div>
               {/* Top Row */}
               <div className="flex items-center justify-between gap-3 mb-3">
-                <h3 className="text-xl sm:text-2xl font-bold text-white font-primary tracking-tight">
-                  {featured.client}
-                </h3>
+                <div className="flex items-center gap-3 min-w-0">
+                  <ClientLogo name={featured.client} size="sm" showFallbackMonogram />
+                  <h3 className="text-xl sm:text-2xl font-bold text-white font-primary tracking-tight">
+                    {featured.client}
+                  </h3>
+                </div>
                 <DirectionBadge direction={featured.direction} />
               </div>
 

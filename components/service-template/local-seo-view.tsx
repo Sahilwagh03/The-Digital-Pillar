@@ -56,7 +56,7 @@ const LOCAL_PACKAGES = [
     billing: "/month",
     note: "No setup fees • No lock-in",
     description:
-      "Built for clinics, cafes, salons, and local stores looking to break into the top three Google Map Pack spots.",
+      "Ideal for clinics, cafes, salons, and local stores looking to reach the top three Google Map Pack positions.",
     highlighted: false,
     features: [
       "Full Google Business Profile audit & optimisation",
@@ -87,7 +87,7 @@ const LOCAL_PACKAGES = [
   },
   {
     name: "Multi-Location",
-    badge: "2–10+ Outlets",
+    badge: "2 to 10+ Outlets",
     price: "Custom",
     billing: " / month",
     note: "No setup fees • No lock-in",
@@ -120,7 +120,7 @@ const LOCAL_TESTIMONIALS = [
   },
   {
     quote:
-      "Instead of relying only on paid boosts, our neighbourhood discovery and walk-in footfall grew organically through consistent profile updates and real customer reviews.",
+      "Without relying solely on paid boosts, our neighbourhood discovery and walk-in footfall grew steadily through active profile updates and real customer reviews.",
     client: "Third Place Cafe",
     sector: "Local Destination • +180% Footfall",
   },
@@ -138,7 +138,7 @@ const LOCAL_TESTIMONIALS = [
   },
   {
     quote:
-      "Clear monthly reporting on actual calls and direction clicks—not vanity impressions—made local SEO our most reliable organic channel.",
+      "Clear monthly reporting on actual calls and direction clicks rather than vanity impressions made local SEO our most reliable organic channel.",
     client: "Paradise Group",
     sector: "Real Estate • Local Discovery",
   },
@@ -475,8 +475,7 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
                 Clear monthly plans. No lock-in.
               </h2>
               <p className="text-sm sm:text-base text-neutral-400 font-primary leading-relaxed">
-                Month-to-month GMB and local SEO management with zero setup traps—stay because
-                calls and walk-ins grow.
+                Month-to-month GMB and local SEO management with no setup traps. Stay because calls and walk-ins grow.
               </p>
             </div>
           </div>

@@ -2,23 +2,24 @@ import { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "The Digital Pillar",
-  description: "Pune's leading agency for digital marketing, branding, performance marketing, SEO, and web development.",
+  description:
+    "Digital marketing agency in Pune specializing in performance marketing, social media, branding, web development, and AI automation.",
   url: "https://thedigitalpillar.com",
   navItems: [
     { label: "Home", href: "/" },
-    { label: "Services", href: "#services" },
-    { label: "About", href: "#about" },
-    { label: "Work", href: "#work" },
-    { label: "Contact", href: "#contact" },
+    { label: "Services", href: "/services" },
+    { label: "About", href: "/about" },
+    { label: "Work", href: "/#selected-work" },
+    { label: "Contact", href: "/contact" },
   ],
   footerNavItems: [
     {
       title: "Solutions",
       items: [
-        { label: "Branding & Design", href: "#services" },
-        { label: "Influencer Marketing", href: "#services" },
-        { label: "Strategy & Growth", href: "#services" },
-        { label: "Web Development", href: "#services" },
+        { label: "Branding & Design", href: "/services/branding-design" },
+        { label: "Influencer Management", href: "/services/influencer-management" },
+        { label: "Performance Marketing", href: "/services/performance-marketing" },
+        { label: "Website Development", href: "/services/website-development" },
       ],
     },
     {
@@ -31,8 +32,8 @@ export const siteConfig: SiteConfig = {
     {
       title: "Legal",
       items: [
-        { label: "Privacy Policy", href: "#" },
-        { label: "Terms of Service", href: "#" },
+        { label: "Privacy Policy", href: "/privacy-policy" },
+        { label: "Terms & Conditions", href: "/terms-and-conditions" },
       ],
     },
   ],

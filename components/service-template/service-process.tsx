@@ -48,8 +48,8 @@ export function ServiceProcess({ process, ctaText, ctaHref }: ServiceProcessProp
 
   const {
     eyebrow = "OUR PROCESS",
-    headline = "A Predictable 6-Step Process to Scale ROAS",
-    subtitle = "A battle-tested performance sprint from initial account audit to automated server-side attribution and profitable daily scale.",
+    headline = "A Clear 6-Step Process to Improve ROAS",
+    subtitle = "A structured campaign sprint from initial account audit through server-side tracking and steady daily scaling.",
     steps,
   } = process;
 

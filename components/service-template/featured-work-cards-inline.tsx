@@ -4,6 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight, TrendingUp } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { MediaCard } from "@/components/ui/media-card";
 import { ServiceFeaturedWorkData } from "@/constants/services";
 import { cn } from "@/lib/utils";
@@ -164,9 +165,12 @@ export function FeaturedWorkCardsInline({
 
               <div className="relative z-10 pt-4">
                 {item.client && (
-                  <p className="text-xs font-mono text-neutral-400 uppercase tracking-widest mb-1.5">
-                    {item.client}
-                  </p>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <ClientLogo name={item.client} size="xs" />
+                    <p className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
+                      {item.client}
+                    </p>
+                  </div>
                 )}
 
                 <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug font-primary mb-3">
@@ -193,11 +197,11 @@ export function FeaturedWorkCardsInline({
                 )}
 
                 <Link
-                  href={item.href || "/work"}
+                  href={item.href || "/services"}
                   className="flex items-center justify-between pt-3.5 border-t border-white/15 group/link"
                 >
                   <span className="text-xs font-semibold tracking-wider text-white uppercase font-primary group-hover/link:text-[#fdbb11] transition-colors">
-                    Explore Profile
+                    Explore Service
                   </span>
 
                   <div className="w-9 h-9 rounded-full border border-white/20 bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover/link:bg-[#fdbb11] group-hover/link:text-black group-hover/link:border-[#fdbb11] group-hover/link:shadow-[0_0_15px_rgba(253,187,17,0.5)] transition-all duration-300">

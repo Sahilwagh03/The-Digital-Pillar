@@ -27,7 +27,7 @@ const TERMS_SECTIONS: TermsSection[] = [
     number: "02",
     title: "Scope of Services",
     paragraphs: [
-      "All services—including Performance Marketing, Content Creation, Social Media Management, UGC Production, Web Design & Development, Content Strategy, Creator Management, Meta & Google Ads, and AI Automations—are governed by a mutually signed Statement of Work (SOW) or Retainer Agreement.",
+      "All services, including Performance Marketing, Content Creation, Social Media Management, UGC Production, Web Design & Development, Content Strategy, Creator Management, Meta & Google Ads, and AI Automations, are governed by a mutually signed Statement of Work (SOW) or Retainer Agreement.",
       "Deliverables, timelines, revision rounds, and performance KPIs are defined specifically within each client's SOW. Any additional requests outside the agreed scope will be quoted separately.",
     ],
   },

@@ -37,9 +37,9 @@ export interface ContactCardItem {
 
 export const CONTACT_HERO_DATA: ContactHeroData = {
   tag: "Contact Us",
-  headline: "Let's start something.",
+  headline: "Tell us what you are building.",
   description:
-    "We collaborate with teams who value clarity, craft, and long-term thinking.",
+    "Share your goals and timeline below. A senior strategist from our Pune team will review your note and reply within one working day.",
   backgroundImage: "/images/contact/hero-eyes.jpg",
   cards: [
     {
@@ -117,9 +117,9 @@ export const CONTACT_HERO_DATA: ContactHeroData = {
 };
 
 export const CONTACT_FORM_DATA: ContactFormCopy = {
-  headline: "Let's build something great",
+  headline: "Plan your next campaign",
   description:
-    "We'd love to learn about your business, understand your objectives, and explore how The Digital Pillar can help you accelerate growth online.",
+    "Tell us about your business, what is holding growth back today, and where you want to focus. We will follow up with clear next steps within one working day.",
   teamImage: "/images/contact/team-collab.jpg",
 };
 
@@ -148,7 +148,7 @@ export const CONTACT_CARDS_DATA: ContactCardItem[] = [
     icon: "headphones",
     title: "Call us",
     description:
-      "Call us at +91 7770010286 for direct support. Available Mon – Sat, 10:00 AM – 7:00 PM.",
+      "Call +91 7770010286 to speak directly with our team. Available Mon to Sat, 10:00 AM to 7:00 PM.",
     ctaText: "CALL US",
     ctaHref: "tel:+917770010286",
   },
@@ -157,7 +157,7 @@ export const CONTACT_CARDS_DATA: ContactCardItem[] = [
     icon: "mail",
     title: "Email us",
     description:
-      "Reach us at info@thedigitalpillar.com for detailed consultations or service requests.",
+      "Write to info@thedigitalpillar.com with your brief or service questions for a detailed reply.",
     ctaText: "EMAIL US",
     ctaHref: "mailto:info@thedigitalpillar.com",
   },

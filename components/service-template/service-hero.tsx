@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowDownRight } from "lucide-react";
 import { motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { Container } from "@/components/ui/container";
 import { ServiceHeroData } from "@/constants/services";
 import { ServiceHeroMedia } from "./service-hero-media";
@@ -39,6 +40,21 @@ export function ServiceHero({
   const isPhoneRightLayout = hero.layout === "phone-right";
   const isSplitLayout = isStackedLayout || isPhoneRightLayout;
   const isCenteredLayout = hero.layout === "centered-statement";
+  const lenis = useLenis();
+
+  const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith("#")) return;
+    const targetEl = document.getElementById(href.slice(1));
+    if (!targetEl) return;
+
+    e.preventDefault();
+    window.history.replaceState(null, "", href);
+    if (lenis) {
+      lenis.scrollTo(targetEl, { offset: -96, duration: 1.1 });
+    } else {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const renderHeadline = (withUnderline = false) => {
     if (hero.headlineHighlight && fullHeadline.includes(hero.headlineHighlight)) {
@@ -114,7 +130,7 @@ export function ServiceHero({
           isPhoneRightLayout
             ? "text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] leading-[1.08]"
             : isStackedLayout
-              ? "text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4.25rem] leading-[1.08]"
+              ? "text-3xl sm:text-4xl md:text-5xl lg:text-[3rem] xl:text-[3.5rem] leading-[1.08]"
               : compact
                 ? "text-3xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] leading-[1.06]"
                 : "text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5.25rem] leading-[1.06]"
@@ -130,9 +146,10 @@ export function ServiceHero({
       )}
 
       {isSplitLayout && (
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 sm:mt-7">
+        <div className="relative z-20 flex flex-wrap items-center gap-3 sm:gap-4 mt-6 sm:mt-7">
           <Link
             href="#service-booking-form"
+            onClick={(e) => handleHashClick(e, "#service-booking-form")}
             className="group inline-flex items-center gap-2 rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm px-6 sm:px-7 py-3.5 shadow-[0_0_24px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b] active:scale-95 transition-all duration-300"
           >
             <span>{primaryCtaLabel}</span>
@@ -141,6 +158,7 @@ export function ServiceHero({
 
           <Link
             href={secondaryCtaHref}
+            onClick={(e) => handleHashClick(e, secondaryCtaHref)}
             className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] text-white font-semibold text-xs sm:text-sm px-5 sm:px-6 py-3.5 hover:border-[#fdbb11]/55 hover:text-[#fdbb11] active:scale-95 transition-all duration-300"
           >
             <span>{secondaryCtaLabel}</span>
@@ -163,7 +181,7 @@ export function ServiceHero({
           : isPhoneRightLayout
             ? "pt-16 sm:pt-20 lg:pt-20 pb-6 sm:pb-8 lg:pb-10"
             : isStackedLayout
-              ? "pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12 lg:pb-14"
+              ? "pt-16 sm:pt-20 lg:pt-22 pb-6 sm:pb-8 lg:pb-10"
               : compact
                 ? "pt-24 sm:pt-28 lg:pt-24 pb-8 sm:pb-10 lg:pb-10"
                 : "pt-24 sm:pt-28 lg:pt-36 pb-8 sm:pb-10 lg:pb-12"
@@ -198,9 +216,10 @@ export function ServiceHero({
               {hero.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-7">
+            <div className="relative z-20 flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-7">
               <Link
                 href="#service-booking-form"
+                onClick={(e) => handleHashClick(e, "#service-booking-form")}
                 className="group inline-flex items-center gap-2 rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm px-6 sm:px-7 py-3.5 shadow-[0_0_28px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b] active:scale-95 transition-all duration-300"
               >
                 <span>{primaryCtaLabel}</span>
@@ -210,6 +229,7 @@ export function ServiceHero({
               {secondaryCtaLabel && (
                 <Link
                   href={secondaryCtaHref}
+                  onClick={(e) => handleHashClick(e, secondaryCtaHref)}
                   className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] text-white font-semibold text-xs sm:text-sm px-5 sm:px-6 py-3.5 hover:border-[#fdbb11]/55 hover:text-[#fdbb11] active:scale-95 transition-all duration-300"
                 >
                   <span>{secondaryCtaLabel}</span>
@@ -259,7 +279,7 @@ export function ServiceHero({
           <>
             <div
               className={cn(
-                "flex flex-col",
+                "relative z-20 flex flex-col",
                 compact
                   ? "items-start gap-6 lg:gap-3 pb-8 sm:pb-10 lg:pb-6"
                   : "lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 pb-8 sm:pb-10 lg:pb-12"
@@ -282,9 +302,10 @@ export function ServiceHero({
                   {hero.subtitle}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="relative z-20 flex flex-wrap items-center gap-3">
                   <Link
                     href="#service-booking-form"
+                    onClick={(e) => handleHashClick(e, "#service-booking-form")}
                     className="group inline-flex items-center gap-2 rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm px-6 py-3 shadow-[0_0_24px_rgba(253,187,17,0.35)] hover:bg-[#e5a70b] active:scale-95 transition-all duration-300"
                   >
                     <span>{primaryCtaLabel}</span>
@@ -293,6 +314,7 @@ export function ServiceHero({
 
                   <Link
                     href={secondaryCtaHref}
+                    onClick={(e) => handleHashClick(e, secondaryCtaHref)}
                     className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] text-white font-semibold text-xs sm:text-sm px-5 py-3 hover:border-[#fdbb11]/55 hover:text-[#fdbb11] active:scale-95 transition-all duration-300"
                   >
                     <span>{secondaryCtaLabel}</span>
@@ -306,6 +328,7 @@ export function ServiceHero({
               media={hero.media}
               title={fullHeadline}
               ascendingSteps={compact}
+              className="relative z-10"
             />
           </>
         )}

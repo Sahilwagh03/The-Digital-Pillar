@@ -17,6 +17,7 @@ import {
   Video,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceFaq } from "./service-faq";
@@ -78,8 +79,8 @@ const STALL_PROBLEMS = [
 
 const READINESS_CHECKS = [
   "Meta Conversions API (CAPI) and Google Enhanced Conversions are live with high match quality.",
-  "Campaigns optimize for real purchases or qualified pipeline — not just link clicks or raw leads.",
-  "We launch genuinely new ad concepts and hooks every week, not just minor copy tweaks.",
+  "Campaigns optimize for real purchases or qualified pipeline rather than link clicks or raw leads.",
+  "New ad concepts and opening hooks launch every week alongside creative tests.",
   "Search terms, negative keywords, and PMax placements are pruned weekly to cut wasted spend.",
   "Budgets are consolidated so ad sets exit the learning phase and feed the algorithm clean data.",
 ];
@@ -230,7 +231,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "Instead of blaming the algorithm, their team shipped fresh UGC hooks every week and fixed our CAPI tracking. Our cost per acquisition dropped by 48%.",
+      "Their team shipped fresh UGC hooks every week and repaired our CAPI tracking. Within weeks our cost per acquisition dropped by 48%.",
     author: "Founder",
     company: "D2C Lifestyle Brand",
   },
@@ -253,7 +254,7 @@ const PROCESS_STEPS = [
     step: "Week 2",
     title: "Media & creative test plan",
     description:
-      "Campaign structure, budget split between Meta & Search/PMax, negative keyword lists, and your first creative batch — agreed upfront.",
+      "Campaign structure, budget split between Meta and Search or Performance Max, negative keyword lists, and your first creative batch agreed upfront.",
   },
   {
     step: "Weeks 3 to 4",
@@ -485,7 +486,7 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
                 <strong className="text-white font-semibold">
                   Google (Search, Shopping, Performance Max, YouTube)
                 </strong>{" "}
-                for measurable business outcomes — purchases, qualified leads, or booked revenue.
+                for measurable business outcomes, including purchases, qualified leads, or booked revenue.
               </p>
               <p className="text-base text-neutral-400 leading-relaxed font-primary mb-6">
                 That includes account architecture, weekly creative production and testing, negative
@@ -731,12 +732,15 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
                     </span>
                   </div>
 
-                  <p className="text-3xl sm:text-4xl font-bold text-[#fdbb11] font-primary mb-1">
+                  <p className="text-3xl sm:text-4xl font-bold text-[#fdbb11] font-primary mb-2">
                     {result.metric}
                   </p>
-                  <p className="text-sm font-semibold text-white font-primary mb-1">
-                    {result.client}
-                  </p>
+                  <div className="flex items-center gap-2.5 mb-1.5">
+                    <ClientLogo name={result.client} size="xs" showFallbackMonogram />
+                    <p className="text-sm font-semibold text-white font-primary">
+                      {result.client}
+                    </p>
+                  </div>
                   <p className="text-xs text-neutral-400 font-primary mb-6">{result.subMetric}</p>
                 </div>
 

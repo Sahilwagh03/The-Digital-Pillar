@@ -9,9 +9,11 @@ import { ScrollStopper } from "@/components/sections/scroll-stopper";
 import { FAQ } from "@/components/sections/faq";
 
 export const metadata: Metadata = {
-  title: "The Digital Pillar | Premier Digital Marketing & Performance Agency in Pune",
+  title: {
+    absolute: "Digital Marketing Agency in Pune | The Digital Pillar",
+  },
   description:
-    "Top-rated digital marketing agency in Pune. Specializing in high-ticket real estate acquisition, hospitality scaling, personal branding, Meta/Google ads, and AI automations across Pune & Mumbai.",
+    "Full-service digital marketing agency in Pune helping real estate, hospitality, and consumer brands grow with Meta and Google Ads, social media, web design, and AI automation.",
   alternates: {
     canonical: "/",
   },

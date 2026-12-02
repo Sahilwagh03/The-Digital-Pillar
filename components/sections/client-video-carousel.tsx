@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { motion } from "motion/react";
 import { ClientVideoStory } from "@/constants/client-stories";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { buildImageKitUrl, withImageKitOriginalVideo } from "@/src/lib/imagekit";
 
 interface ClientVideoCarouselProps {
@@ -335,6 +336,11 @@ export function ClientVideoCarousel({ stories }: ClientVideoCarouselProps) {
 
                   {/* Bottom Bar: Client Name & Role */}
                   <div className="absolute inset-x-0 bottom-4 sm:bottom-5 px-5 pointer-events-none z-20">
+                    <ClientLogo
+                      name={story.company || story.name}
+                      size="xs"
+                      className="mb-2 bg-black/55"
+                    />
                     <h3 className="text-xl sm:text-2xl font-bold text-white font-primary leading-tight tracking-tight drop-shadow-md">
                       {story.name}
                     </h3>

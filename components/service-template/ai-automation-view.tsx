@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ConnectedWorkflowGraph } from "./connected-workflow-graph";
@@ -41,19 +42,19 @@ const FOUR_PHASES = [
     phase: "Phase 2",
     title: "Systems Buildout",
     description:
-      "We standardize your pipelines and tasks, centralize operations into one source of truth, and maximize your existing tech spend—setting up CRMs, WhatsApp routing, and booking workflows tailored to your business.",
+      "We standardize your pipelines and tasks, centralize operations into one source of truth, and connect CRMs, WhatsApp routing, and booking workflows tailored to your business.",
   },
   {
     phase: "Phase 3",
     title: "AI & Automation Build",
     description:
-      "Our engineers build and connect your automations using custom code, Claude/OpenAI, Make.com, n8n, and your existing tools—running multiple cycles of testing until every handoff is accurate and instant.",
+      "Our team builds and connects your automations using custom code, Claude/OpenAI, Make.com, n8n, and your existing tools, testing each step until every handoff runs reliably.",
   },
   {
     phase: "Phase 4",
     title: "Training, Metrics, SOPs",
     description:
-      "We guarantee adoption by winning team buy-in upfront, simplifying procedures with clear SOPs, and setting up a clean KPI dashboard—so leadership never has to micromanage.",
+      "We support team adoption with clear SOPs and a straightforward KPI dashboard so managers have full visibility without manual check-ins.",
   },
 ];
 
@@ -85,7 +86,7 @@ const CASE_STUDIES = [
     headline: "50+ Ad Variations/Mo Without Adding Headcount",
     beforeAfter: "Manual Ops → 10X Output",
     whatWeDid:
-      "Automated creative brief intake, AI hook/script variation drafting, editor task routing, and daily ad-spend anomaly alerts—eliminating manual copy-pasting between sheets and Slack.",
+      "Automated creative brief intake, AI hook/script variation drafting, editor task routing, and daily ad-spend anomaly alerts, removing manual copy-pasting between sheets and Slack.",
     quote:
       "We scaled creative testing output and daily KPI reporting without hiring extra coordinators.",
     author: "Growth Ops Lead",
@@ -182,7 +183,7 @@ const ARCHITECTURE_PILLARS = [
     logos: ["/images/ai-logos/hubspot.svg", "/images/ai-logos/whatsapp.svg"],
     title: "HubSpot, Airtable & WhatsApp API",
     detail:
-      "Deployed directly inside your own cloud, CRM, and API keys—giving you 100% ownership and zero vendor lock-in.",
+      "Deployed directly inside your own cloud, CRM, and API keys so you retain 100% ownership with no vendor lock-in.",
   },
 ];
 
@@ -197,7 +198,7 @@ const OUTPERFORM_PILLARS = [
     number: "02",
     title: "Consultative & Outcome-Backed",
     description:
-      "We take a consultative audit-first approach so you don't miss hidden bottlenecks or fumble implementation—and we back our builds with clear SOPs and SLAs.",
+      "We start with a detailed workflow audit so we catch bottlenecks before building, and we document every build with clear SOPs and response targets.",
   },
   {
     number: "03",
@@ -246,13 +247,13 @@ const VERIFIED_REVIEWS = [
   },
   {
     quote:
-      "Our post-visit review funnel runs completely on autopilot now—85% more 5-star reviews without staff lifting a finger.",
+      "Our post-visit review funnel runs automatically now, bringing in 85% more 5-star reviews without staff manually chasing guests.",
     role: "Hospitality Director",
     company: "RMH Foods Group",
   },
   {
     quote:
-      "Instead of pitching shiny AI toys, they connected the exact tools we already pay for and cut hours of daily reporting.",
+      "They connected the CRM, WhatsApp, and reporting tools we already pay for and saved our team hours of daily spreadsheet work.",
     role: "Performance Marketing Lead",
     company: "E-Commerce Account",
   },
@@ -291,7 +292,7 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
               </h1>
 
               <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed font-primary max-w-lg">
-                Done-for-you AI workflows built on your existing stack—replying
+                Practical AI workflows built on your existing stack, replying
                 to every lead in under 15 seconds and removing manual ops.
               </p>
 
@@ -357,8 +358,8 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
               <span className="text-[#fdbb11]">specialize in.</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-neutral-300 font-primary">
-              Production-grade orchestration, LLM reasoning, and CRM pipelines
-              engineered directly inside your own infrastructure.
+              Production workflow orchestration, language models, and CRM connections
+              configured directly inside your own infrastructure.
             </p>
           </div>
 
@@ -440,9 +441,9 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
                     ))}
                   </div>
                 </div>
-                <h4 className="text-base font-bold text-white font-primary mb-2">
+                <h3 className="text-base font-bold text-white font-primary mb-2">
                   {pillar.title}
-                </h4>
+                </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 font-primary leading-relaxed">
                   {pillar.detail}
                 </p>
@@ -452,7 +453,7 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
         </Container>
       </section>
 
-      {/* 3. OUR APPROACH — 4-Phase Done-for-You Process */}
+      {/* 3. OUR APPROACH */}
       <section
         data-nav-theme="dark"
         className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
@@ -464,13 +465,12 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
                 OUR APPROACH
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12]">
-                Our proven approach to{" "}
-                <span className="text-[#fdbb11]">transform your operations.</span>
+                Our practical approach to{" "}
+                <span className="text-[#fdbb11]">automating your operations.</span>
               </h2>
               <p className="mt-3 text-sm sm:text-base text-neutral-300 font-primary leading-relaxed">
-                Every business needs one source of truth, predictable systems,
-                assembly-line-like operations, and automation in every
-                high-leverage workflow—all with intense implementation.
+                Every business needs one reliable source of truth, predictable
+                handoffs, and automation across high-volume workflows.
               </p>
             </div>
 
@@ -555,12 +555,15 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
                   <p className="text-sm text-neutral-200 italic leading-relaxed mb-3">
                     &ldquo;{cs.quote}&rdquo;
                   </p>
-                  <p className="text-xs font-semibold text-white">
-                    {cs.author}{" "}
-                    <span className="text-neutral-400 font-normal">
-                      · {cs.company}
-                    </span>
-                  </p>
+                  <div className="flex items-center gap-2.5">
+                    <ClientLogo name={cs.company} size="xs" showFallbackMonogram />
+                    <p className="text-xs font-semibold text-white">
+                      {cs.author}{" "}
+                      <span className="text-neutral-400 font-normal">
+                        · {cs.company}
+                      </span>
+                    </p>
+                  </div>
                 </div>
               </article>
             ))}

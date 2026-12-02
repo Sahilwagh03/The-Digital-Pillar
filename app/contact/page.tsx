@@ -5,22 +5,22 @@ import {
 } from "@/components/contact";
 
 export const metadata: Metadata = {
-  title: "Contact Us | The Digital Pillar - Growth Agency in Pune",
+  title: "Contact Our Pune Marketing Team",
   description:
-    "Visit our office at Karvenagar, Pune or reach us at +91 7770010286 / info@thedigitalpillar.com. Let's explore how The Digital Pillar can accelerate your brand's growth online.",
+    "Visit our office in Karvenagar, Pune or contact +91 7770010286 and info@thedigitalpillar.com to discuss social media, paid ads, branding, or web development.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Us | The Digital Pillar - Growth Agency in Pune",
+    title: "Contact Our Pune Marketing Team | The Digital Pillar",
     description:
-      "Reach out to The Digital Pillar team in Karvenagar, Pune for consultations, brand scaling, performance marketing, and digital strategy.",
+      "Get in touch with The Digital Pillar in Karvenagar, Pune to plan your next paid ads, branding, content, or website project.",
     images: [
       {
         url: "/images/contact/hero-eyes.jpg",
         width: 1200,
         height: 630,
-        alt: "The Digital Pillar Contact",
+        alt: "Contact The Digital Pillar in Pune",
       },
     ],
   },

@@ -47,7 +47,7 @@ export function ServiceFramework({
     description !== undefined
       ? description
       : framework.description ||
-      "Our systematic methodology engineers category authority from initial insight to omnipresent market execution. Together with our clients, we build enduring competitive advantage and achieve compounding online growth.";
+      "We build each engagement from audience research through creative production and campaign execution so every channel supports measurable business growth.";
 
   const activeCtaText = ctaText || framework.ctaText || "Book my free call";
   const activeCtaHref = ctaHref || framework.ctaHref || "#service-booking-form";

@@ -148,7 +148,7 @@ export function AboutHero() {
                       STRATEGY &bull; CREATIVE &bull; TECH
                     </p>
                     <p className="text-sm font-semibold text-white mt-0.5 font-primary">
-                      Built in-house, zero agency relay
+                      Built in-house, no handoffs
                     </p>
                   </div>
                 </div>

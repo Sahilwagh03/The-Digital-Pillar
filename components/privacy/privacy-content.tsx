@@ -26,7 +26,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     number: "02",
     title: "Information We Collect",
     paragraphs: [
-      "We collect personal information that you voluntarily provide through our contact forms, consultation bookings, or email inquiries—such as your name, email address, phone number, company name, and project details.",
+      "We collect personal information that you voluntarily provide through our contact forms, consultation bookings, or email inquiries, such as your name, email address, phone number, company name, and project details.",
       "We may also automatically collect non-personal technical data, including browser type, device information, referring URLs, and page interactions, to improve website performance and user experience.",
     ],
   },

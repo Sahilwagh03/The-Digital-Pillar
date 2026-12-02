@@ -19,44 +19,44 @@ export const FAQ_CONTENT: FaqContent = {
   tag: "FAQ",
   headlineLine1: "Questions,",
   headlineLine2: "Answered.",
-  description: "Find answers to common questions about our services and processes.",
-  ctaText: "STILL HAVE QUESTIONS?",
+  description: "Direct answers about our services, timelines, pricing, and how we work.",
+  ctaText: "DISCUSS YOUR PROJECT",
   ctaHref: "/contact",
   items: [
     {
       id: "faq-1",
       number: "01",
-      question: "What services does your agency offer?",
+      question: "What digital marketing services do you handle in-house?",
       answer:
-        "The Digital Pillar offers complete branding, marketing, and digital growth solutions including brand consulting, social media marketing, performance marketing, SEO, SEM, public relations, graphic design, video editing, website design & development, and strategy-driven digital campaigns tailored to help businesses scale.",
+        "We handle social media marketing, Meta and Google Ads, Google Business Profile and local SEO, personal branding, content strategy and shoots, video editing, AI UGC, influencer management, branding, website development, and AI workflow automation under one team in Pune.",
     },
     {
       id: "faq-2",
       number: "02",
-      question: "How long does a typical project take to complete?",
+      question: "How long does a typical campaign or website project take?",
       answer:
-        "The timeline depends on the scope of work. Branding and website development projects typically take a few weeks, while marketing campaigns and performance strategies run continuously with ongoing optimization and measurable improvements.",
+        "Website and brand identity builds usually launch within a few weeks depending on page count and scope. Paid ad accounts and social media retainers go live within 7 to 10 business days, then improve week by week as we gather conversion data.",
     },
     {
       id: "faq-3",
       number: "03",
-      question: "What is your marketing or project process like?",
+      question: "How do you work with new clients once we sign on?",
       answer:
-        "We begin by understanding your brand, business goals, and target audience. From there we create a strategic plan, design creative assets, develop digital platforms if required, launch campaigns, and continuously analyze performance to optimize results and maximize ROI.",
+        "We start by auditing your existing website, ad accounts, or social presence to spot where leads are leaking. From there we agree on a clear plan, produce the creative assets in-house, launch, and review results against enquiries and cost per lead.",
     },
     {
       id: "faq-4",
       number: "04",
-      question: "Do you offer ongoing support after project completion?",
+      question: "Can we start with one specific service before expanding?",
       answer:
-        "Yes. We provide ongoing marketing support, campaign management, content creation, website maintenance, performance tracking, and strategic consulting to ensure your brand continues to grow in the digital space.",
+        "Yes. Many clients start with a single focus, such as a website build, Meta and Google Ads management, local SEO, or a video editing plan, and add other channels once they see results.",
     },
     {
       id: "faq-5",
       number: "05",
-      question: "How do you handle project pricing?",
+      question: "How is pricing structured across retainers and projects?",
       answer:
-        "Pricing depends on the scope of services, campaign scale, and project complexity. After understanding your requirements, we provide a customized proposal with clear deliverables aligned with your business goals.",
+        "Project builds like websites and brand systems are scoped at a fixed price upfront. Ongoing marketing retainers are billed monthly based on channel scope and production volume, and ad spend goes directly to Meta or Google from your own account.",
     },
   ],
 };

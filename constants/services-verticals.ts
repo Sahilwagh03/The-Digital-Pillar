@@ -1,7 +1,7 @@
 import videos from "@/config/media/videos";
 import type { ServiceData } from "./services";
 
-const METHOD_NAME = "The TDP Growth System";
+const METHOD_NAME = "Structured Execution";
 
 const DEFAULT_AVATARS = [
   "/avatars/avatar-1.jpg",
@@ -34,15 +34,15 @@ export function withServiceSpine(data: ServiceData): ServiceData {
         { value: "98%", label: "client retention rate" },
       ],
       postureNote:
-        "First step: Free 20-minute strategy call • Custom scope with clear deliverables before you commit.",
+        "Start with a 20-minute strategy call so we can agree on deliverables before any commitment.",
     },
     whatYouGet: data.whatYouGet || {
       eyebrow: "WHAT YOU GET",
-      headline: `Everything inside ${shortName}`,
+      headline: `Everything included in ${shortName}`,
       pricePosture: {
-        label: "FREE STRATEGY AUDIT FIRST",
+        label: "INITIAL AUDIT FIRST",
         detail:
-          "Start with a free 20-minute call and audit. We share a clear fixed scope and timeline before any commitment.",
+          "Start with a 20-minute conversation and account review. We share a clear fixed scope and timeline before any commitment.",
       },
       cards: data.framework.steps.slice(0, 4).map((step) => ({
         title: step.title,
@@ -50,24 +50,22 @@ export function withServiceSpine(data: ServiceData): ServiceData {
       })),
     },
     signature: data.signature || {
-      eyebrow: "SIGNATURE SYSTEM",
+      eyebrow: "OUR APPROACH",
       methodName: METHOD_NAME,
       headline: data.valueProposition.headline,
       body: data.framework.description || data.metaDescription,
       oldWay: {
         label: "THE USUAL WAY",
-        text: "Scattered freelancers, generic templates, and vanity reports disconnected from revenue.",
+        text: "Scattered freelancers, template deliverables, and summary reports with little link to actual enquiries.",
       },
       ourWay: {
-        label: "THE DIGITAL PILLAR WAY",
-        text: "One integrated team running strategy, creative, and performance against measurable business outcomes.",
+        label: "OUR WAY",
+        text: "One coordinated team managing planning, production, and ongoing improvements against clear client targets.",
       },
     },
     framework: {
       ...data.framework,
-      tag: data.framework.tag.includes(METHOD_NAME.toUpperCase())
-        ? data.framework.tag
-        : `${METHOD_NAME.toUpperCase()} // ${data.framework.tag}`,
+      tag: data.framework.tag,
       ctaText: data.framework.ctaText || primaryCta,
       ctaHref: "#service-booking-form",
     },
@@ -88,10 +86,10 @@ export function withServiceSpine(data: ServiceData): ServiceData {
       ctaHref: "#service-booking-form",
     },
     close: data.close || {
-      eyebrow: "START WITH A FREE CALL",
-      headline: `Ready to grow with ${shortName}?`,
+      eyebrow: "BOOK A CONSULTATION",
+      headline: `Discuss your ${shortName} goals`,
       subline:
-        "Free 20-minute call. No pitch, no pressure. We reply within one working day.",
+        "Share your timeline and current setup for a 20-minute call. A strategist will reply within one working day.",
       ctaLabel: primaryCta,
       whatsappPrefill: `Hi The Digital Pillar, I'd like to discuss ${shortName}.`,
     },
@@ -102,18 +100,18 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   "content-strategy": withServiceSpine({
     slug: "content-strategy",
     name: "Content Strategy",
-    metaTitle: "Content Strategy & Creative Direction | The Digital Pillar",
+    metaTitle: "Content Strategy & Brand Messaging in Pune",
     metaDescription:
-      "Strategic content roadmaps, editorial systems, and creative direction that position your brand as an undisputed industry voice.",
+      "Content strategy, topic prioritization, and editorial planning for growing brands in Pune. Turn random posting into clear messaging that brings leads.",
     hero: {
       tag: "CONTENT STRATEGY",
       titleLine1: "Anybody can create content.",
       titleLine2: "We build strategy that compounds.",
       headlineHighlight: "strategy that compounds.",
       subtitle:
-        "We build content engines that bridge business objectives with human desire, ensuring every piece of media moves pipeline and brand trust forward.",
+        "We build structured content plans that connect your expertise to real buyer questions so every video and post builds steady inbound interest.",
       bannerImage: "/images/service-template/hero-discs.jpg",
-      bannerAlt: "Layered glass lenses symbolizing multifaceted strategic content",
+      bannerAlt: "Layered glass lenses representing strategic content planning",
       primaryCtaLabel: "Get a free content audit",
       secondaryCtaLabel: "See our work",
       media: [
@@ -129,7 +127,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           type: "video",
           src: videos.connectScript1?.videoUrl || "",
           poster: videos.connectScript1?.thumbnailUrl || "",
-          alt: "High-retention narrative architecture video",
+          alt: "High-retention script architecture video",
         },
         {
           id: "cs-hero-right",
@@ -148,7 +146,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
         { value: "120+", label: "brands advised" },
       ],
       postureNote:
-        "First step: Free content audit & positioning check • Actionable 60-day roadmap delivered in 3–4 weeks.",
+        "Start with a content audit and positioning review. A practical 60-day editorial roadmap is delivered in 3 to 4 weeks.",
     },
     marquee: {
       text: "STRATEGIC CONTENT DIRECTION",
@@ -158,15 +156,15 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       eyebrow: "WHAT YOU GET",
       headline: "Strategy before a single camera rolls",
       pricePosture: {
-        label: "FREE CONTENT AUDIT FIRST",
+        label: "CONTENT AUDIT FIRST",
         detail:
-          "We review your existing content, competitors, and hooks first. Choose a strategy sprint or full ongoing execution.",
+          "We review your existing content, competitors, and buyer objections first. Choose a focused strategy sprint or full ongoing execution.",
       },
       cards: [
         {
-          title: "Narrative pillars",
+          title: "Content pillars",
           description:
-            "Clear themes and angles mapped to what your buyers care about before they buy.",
+            "Clear themes and angles mapped to what your buyers want clarified before they enquire.",
         },
         {
           title: "Hook & script systems",
@@ -186,62 +184,62 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ],
     },
     signature: {
-      eyebrow: "SIGNATURE SYSTEM",
-      methodName: METHOD_NAME,
-      headline: "Traffic without positioning is noise.",
-      body: "Most brands post random topics and wonder why enquiries never arrive. We extract your real expertise, lock clear narrative pillars, and map every video and post to buyer intent so your authority compounds every month.",
+      eyebrow: "EDITORIAL APPROACH",
+      methodName: "Buyer-First Editorial Planning",
+      headline: "Views matter most when topics match what customers buy.",
+      body: "Most brands post disconnected topics and wonder why enquiries stall. We pull out your real expertise, lock clear content themes, and map every video and post to buyer questions.",
       oldWay: {
         label: "THE USUAL",
         text: "Chasing trending audio with zero link to what you actually sell.",
         points: [
           "Views that never convert into qualified leads or trust",
-          "No voice guide — every post feels disconnected",
+          "No voice guide, leaving every post feeling disconnected",
           "Guessing what to film every Monday morning",
         ],
       },
       ourWay: {
         label: "OUR WAY",
-        text: "A documented narrative system tied directly to buyer objections and inbound pipeline.",
+        text: "A documented editorial plan tied directly to buyer objections and inbound enquiries.",
         points: [
           "Voice capture from founders and domain leads",
-          "Retention script architecture for every short and long piece",
+          "Retention script structure for every short and long piece",
           "Clear 60-day calendar reviewed monthly on real numbers",
         ],
       },
       guardrails: {
         title: "GOOD FIT / NOT A GOOD FIT",
         items: [
-          "Good fit: Founders, hospitality groups, and B2B/D2C brands ready to build real category authority.",
-          "Good fit: Teams wanting repeatable formats, not one-off viral stunts.",
-          "Not a good fit: Brands looking for instant spam posts with zero strategic input.",
+          "Good fit: Founders, hospitality groups, and B2B/D2C brands ready to build steady authority.",
+          "Good fit: Teams wanting repeatable formats rather than one-off viral stunts.",
+          "Not a good fit: Brands looking for bulk filler posts without strategic input.",
         ],
       },
     },
     valueProposition: {
       headline:
-        "We transform fragmented marketing into a cohesive narrative engine that compounds brand equity.",
+        "We replace disconnected marketing posts with a consistent editorial plan that builds trust over time.",
       card1: {
-        title: "Narrative & Hook Architecture",
+        title: "Message & Hook Structure",
         description: "Editorial roadmaps aligned with bottom-line revenue goals.",
       },
       card2: {
         title: "Direction and Strategy",
-        description: "Precision voice guidelines, pillar narratives, and recurring formats.",
+        description: "Clear voice guidelines, core topics, and repeatable formats.",
         imageSrc: "/images/service-template/card-glass.jpg",
         imageAlt: "Organic sculpted glass artwork",
       },
       card3: {
         metric: "+110%",
         metricLabel: "Audience Retention",
-        title: "Growth Delivered",
+        title: "Viewer Attention",
         avatars: DEFAULT_AVATARS,
       },
     },
     framework: {
-      tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-      headline: "How we work",
+      tag: "EDITORIAL PROCESS",
+      headline: "How strategy engagements run",
       description:
-        "A disciplined four-step sprint turning raw company knowledge into multi-channel authority.",
+        "Four practical steps turning internal company knowledge into clear multi-channel messaging.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step content strategy workflow",
       ctaText: "Get a free content audit",
@@ -249,27 +247,27 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       steps: [
         {
           number: "01",
-          title: "Discover",
+          title: "Interview Your Team",
           description:
-            "Extracting internal founder expertise, customer pain points, and category blind spots.",
+            "Gather founder insights, common sales objections, and real customer questions.",
         },
         {
           number: "02",
-          title: "Define",
+          title: "Define Core Topics",
           description:
-            "Establishing the overarching brand thesis, key angles, and content pillars.",
+            "Establish the brand point of view, key messaging angles, and content pillars.",
         },
         {
           number: "03",
-          title: "Design",
+          title: "Build Repeatable Formats",
           description:
-            "Architecting modular formats, publication cadence, and distribution flows.",
+            "Design modular video and written templates suited to your team's schedule.",
         },
         {
           number: "04",
-          title: "Deliver",
+          title: "Publish and Review",
           description:
-            "Operationalizing monthly production calendars, scripting, and editorial reviews.",
+            "Roll out monthly production calendars, scripting briefs, and editorial reviews.",
         },
       ],
     },
@@ -304,13 +302,13 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     },
     featuredWork: {
       layout: "cards-inline",
-      tag: "EDITORIAL ARCHITECTURE",
-      headline: "Narratives built to hold attention",
+      tag: "EDITORIAL WORK",
+      headline: "Scripts structured to keep viewers watching",
       subtitle: "Hook frameworks and editorial systems across tech, retail, and leadership.",
       items: [
         {
           id: "cs-retention-script",
-          title: "High-Retention Narrative Architecture",
+          title: "High-Retention Script Architecture",
           client: "Connect Media",
           category: "Retention Scripts",
           metric: "+110% Retention",
@@ -395,7 +393,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           number: "02",
           question: "Do you write the scripts and posts or only give a document?",
           answer:
-            "Both. We deliver the strategic blueprint and can execute the scripting, shoots, and ghostwriting for you.",
+            "Clients can engage us solely for the strategy document or have our production crew write scripts, shoot videos, and handle weekly publishing.",
         },
         {
           id: "faq-cs-3",
@@ -426,16 +424,16 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   "meta-google-ads": withServiceSpine({
     slug: "meta-google-ads",
     name: "Meta & Google Ads",
-    metaTitle: "Meta & Google Ads Management | The Digital Pillar",
+    metaTitle: "Meta & Google Ads Management in Pune",
     metaDescription:
-      "Precision Meta Ads (Instagram/Facebook) and Google Search/PMax campaigns engineered around your cost per result.",
+      "Meta Ads (Instagram and Facebook) and Google Search campaigns managed in Pune around cost per lead, conversion tracking, and steady ROAS.",
     hero: {
       tag: "META & GOOGLE ADS",
-      titleLine1: "Meta & Google ads built",
-      titleLine2: "around cost per result.",
-      headlineHighlight: "cost per result.",
+      titleLine1: "Meta & Google ads managed",
+      titleLine2: "against cost per customer.",
+      headlineHighlight: "cost per customer.",
       subtitle:
-        "Capture active search intent on Google while scaling visual demand on Meta — managed weekly against one number: what a customer costs you.",
+        "Reach ready buyers searching on Google while generating fresh interest on Instagram and Facebook under one weekly budget review.",
       bannerImage: "/images/service-template/hero-discs.jpg",
       bannerAlt: "Prismatic lenses representing high-intent targeting",
       primaryCtaLabel: "Get a free ad account audit",
@@ -472,7 +470,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
         { value: "98%", label: "client retention rate" },
       ],
       postureNote:
-        "First step: Free Meta & Google ad account audit • You keep 100% ownership of your ad accounts.",
+        "Start with a complimentary Meta and Google Ads audit. You always keep full ownership of your ad accounts.",
     },
     marquee: {
       text: "META & GOOGLE ADS",
@@ -482,57 +480,57 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       eyebrow: "WHAT YOU GET",
       headline: "Demand creation on Meta, intent capture on Google",
       pricePosture: {
-        label: "FREE AD ACCOUNT AUDIT",
+        label: "ACCOUNT AUDIT INCLUDED",
         detail:
-          "We audit your tracking, wasted keywords, and ad fatigue before you spend a rupee. Your ad spend stays separate from our fee.",
+          "We check conversion tracking, wasted search terms, and ad creative history before recommending spend increases. Ad spend is paid directly to the platforms.",
       },
       cards: [
         {
           title: "Clean tracking & CAPI",
           description:
-            "Server-side Meta CAPI and Google Enhanced Conversions so every rupee is attributed.",
+            "Server-side Meta CAPI and Google Enhanced Conversions so reported sales match reality.",
         },
         {
           title: "Google Search & PMax",
           description:
-            "High-intent search campaigns with negative keyword pruning so you stop paying for junk clicks.",
+            "High-intent search campaigns with regular negative keyword exclusions to reduce irrelevant clicks.",
         },
         {
           title: "Meta creative testing",
           description:
-            "Fresh hooks, UGC cuts, and retargeting creative built in-house every week.",
+            "New video hooks, UGC cuts, and retargeting creative produced in-house each week.",
         },
         {
-          title: "Weekly bid & budget scaling",
+          title: "Weekly budget adjustments",
           description:
-            "We kill losing ad sets fast and move budget straight to proven winners.",
+            "Pause underperforming ad sets early and shift daily budget toward profitable campaigns.",
         },
       ],
     },
     signature: {
-      eyebrow: "SIGNATURE SYSTEM",
-      methodName: METHOD_NAME,
-      headline: "Search intent meets social scale.",
-      body: "Running Meta without Google leaves high-intent buyers on the table; running Google without Meta starves top-of-funnel demand. We connect both channels under clean tracking and weekly creative testing.",
+      eyebrow: "CROSS-CHANNEL MANAGEMENT",
+      methodName: "Search & Social Coordination",
+      headline: "Capture search demand while feeding new buyers into the funnel.",
+      body: "Running Meta without Google lets high-intent searchers go to competitors, while running Google Search alone caps new audience discovery. We coordinate creative, targeting, and attribution across both platforms in one team.",
       oldWay: {
         label: "MOST AGENCIES",
-        text: "Set up broad campaigns once, skip creative testing, and report clicks instead of sales.",
+        text: "Launch broad campaigns once, rarely update ads, and report click counts.",
       },
       ourWay: {
         label: "OUR WAY",
-        text: "Server-side tracking, fresh weekly Meta creative, tight Google search intent, and transparent rupee-by-rupee reporting.",
+        text: "Verified server-side tracking, weekly Meta creative tests, clean Google search intent, and clear reporting.",
       },
     },
     valueProposition: {
       headline:
-        "Capture bottom-of-funnel intent while scaling top-of-funnel customer acquisition profitably.",
+        "Pair high-intent Google Search with social discovery so both channels support profitable customer acquisition.",
       card1: {
         title: "Meta Creative & Google Search",
-        description: "Laser-focused keyword architecture and high-CTR Meta video hooks.",
+        description: "Focused keyword groups paired with fresh Meta video angles.",
       },
       card2: {
         title: "Tracking & Retargeting",
-        description: "Server-side CAPI, audience segmentation, and negative keyword pruning.",
+        description: "Server-side CAPI, audience exclusions, and search term pruning.",
         imageSrc: "/images/service-template/card-glass.jpg",
         imageAlt: "Organic sculpted glass artwork",
       },
@@ -544,10 +542,10 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       },
     },
     framework: {
-      tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-      headline: "How we work",
+      tag: "CAMPAIGN WORKFLOW",
+      headline: "How Meta and Google work together",
       description:
-        "Synchronizing Meta attention with Google intent for compounding acquisition.",
+        "Coordinating creative production on Meta with keyword intent on Google.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step paid media workflow",
       ctaText: "Get a free ad account audit",
@@ -556,22 +554,22 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
         {
           number: "01",
           title: "Audit & Tracking",
-          description: "Configuring server-side Meta CAPI and Google Enhanced Conversions.",
+          description: "Verify Meta CAPI and Google Enhanced Conversions accuracy.",
         },
         {
           number: "02",
           title: "Search Intent",
-          description: "Structuring high-converting Google Search and Performance Max campaigns.",
+          description: "Organize high-intent Google Search and Shopping campaigns.",
         },
         {
           number: "03",
           title: "Creative Testing",
-          description: "Deploying fresh Meta video hooks and static variants every week.",
+          description: "Publish fresh Meta video openings and static offers weekly.",
         },
         {
           number: "04",
-          title: "Scale Winners",
-          description: "Moving budget into proven CPA/ROAS winners without margin erosion.",
+          title: "Budget Allocation",
+          description: "Move budget toward the ad groups producing qualified sales.",
         },
       ],
     },
@@ -588,7 +586,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       layout: "phone-scroll",
       tag: "CAMPAIGN METRICS",
       headline: "Cross-channel paid media performance",
-      subtitle: "Proven results across high-ticket real estate, hospitality, and D2C brands.",
+      subtitle: "Verified results across real estate, hospitality, and D2C brands.",
       items: [
         {
           id: "mga-work-1",
@@ -604,7 +602,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           metricLabel: "Closed in 90 Days",
           deliverables: ["Google Search Intent", "Meta Retargeting", "Buyer Qualification"],
           description:
-            "Multi-channel media buying engine delivering qualified luxury property buyers.",
+            "Search and social media campaigns delivering qualified property site visits.",
         },
         {
           id: "mga-work-2",
@@ -620,7 +618,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           metricLabel: "Omni-Channel ROAS",
           deliverables: ["Local Geofencing", "Menu Reels", "Booking Funnels"],
           description:
-            "Localized Meta campaigns driving consistent footfall and packed tables.",
+            "Localized Meta campaigns supporting steady footfall and table reservations.",
         },
         {
           id: "mga-work-3",
@@ -636,7 +634,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           metricLabel: "Blended ROAS",
           deliverables: ["Advantage+ Shopping", "Hook Iteration", "Lookalike Scale"],
           description:
-            "Scaled ad spend with predictable customer acquisition and hook testing.",
+            "Expanded daily ad spend while holding target customer acquisition costs.",
         },
       ],
     },
@@ -653,33 +651,33 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           number: "01",
           question: "Should we run Meta Ads, Google Ads, or both?",
           answer:
-            "Meta creates demand visually while Google captures buyers searching right now. Together they feed one conversion funnel.",
+            "Meta introduces your offer to new audiences visually, while Google captures people searching right now. Running both usually improves total conversion efficiency.",
         },
         {
           id: "faq-mga-2",
           number: "02",
           question: "How do you protect against rising ad costs?",
           answer:
-            "Through weekly creative testing. Higher engagement creatives earn lower CPMs from Meta and Google algorithms.",
+            "Regular weekly creative testing keeps click-through rates healthy, which helps lower CPMs across both Meta and Google auctions.",
         },
         {
           id: "faq-mga-3",
           number: "03",
           question: "Is the ad budget separate from your management fee?",
           answer:
-            "Yes. Your ad budget goes straight to Meta and Google, and you always keep full ownership of your ad accounts.",
+            "Your media budget is paid straight to Meta and Google from your billing account, separate from our management fee, and you keep full account ownership.",
         },
         {
           id: "faq-mga-4",
           number: "04",
           question: "Do you produce the ad creative too?",
-          answer: "Yes, ad copy, static creative, and video hooks are included.",
+          answer: "Ad copy, static banners, and short-form video hooks are produced in-house alongside media buying.",
         },
       ],
     },
     close: {
       eyebrow: "FREE AD ACCOUNT AUDIT",
-      headline: "Want to know your real cost per customer?",
+      headline: "Want clarity on your real cost per customer?",
       subline:
         "We audit your Meta and Google accounts first and show where spend is leaking. We reply within one working day.",
       ctaLabel: "Get a free ad account audit",
@@ -690,9 +688,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   fashion: withServiceSpine({
     slug: "fashion",
     name: "Fashion & Couture Production",
-    metaTitle: "Fashion & Couture Video Production | The Digital Pillar",
+    metaTitle: "Fashion & Apparel Video Production in Pune",
     metaDescription:
-      "Cinematic lookbooks, luxury couture, and high-fashion runway films produced for visionary apparel and lifestyle brands.",
+      "Lookbook photography, studio shoots, and short-form fashion reels in Pune built to help apparel and couture brands sell new collections.",
     hero: {
       tag: "FASHION & COUTURE",
       titleLine1: "Fashion &",
@@ -739,7 +737,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "FASHION & COUTURE PRODUCTION", repeat: 6 },
     valueProposition: {
       headline:
-        "We translate runway grandeur into thumb-stopping social films that elevate luxury brand perception.",
+        "We turn collection styling and fabric detail into social films that lift perceived brand value and sell seasonal drops.",
       card1: {
         title: "Anamorphic lookbooks",
         description: "High-fashion styling, lighting, and movement choreography.",
@@ -753,22 +751,22 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       card3: {
         metric: "+280%",
         metricLabel: "Editorial Reach",
-        title: "Growth Delivered",
+        title: "Collection Reach",
         avatars: DEFAULT_AVATARS,
       },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
+      tag: "PRODUCTION PROCESS",
+      headline: "How fashion shoots run",
       description:
-        "From collection moodboarding to haute-couture colour grading and multi-ratio delivery.",
+        "From collection moodboarding to controlled colour grading and multi-ratio delivery.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step fashion production workflow",
       steps: [
-        { number: "01", title: "Discover", description: "Mapping collection concepts, textile textures, and runway moodboards." },
-        { number: "02", title: "Define", description: "Casting editorial models, scouting locations, and planning lighting." },
-        { number: "03", title: "Design", description: "Principal cinematography with cinema lenses and high-FPS slow motion." },
-        { number: "04", title: "Deliver", description: "Colour grading, campaign cuts, and social packaging ready for launch." },
+        { number: "01", title: "Collection Brief", description: "Review seasonal silhouettes, fabric drape details, and campaign references." },
+        { number: "02", title: "Casting & Locations", description: "Coordinate editorial models, hair and makeup, studio spaces, and lighting setups." },
+        { number: "03", title: "Studio & Runway Filming", description: "Shoot high-frame-rate movement alongside crisp garment stills on one schedule." },
+        { number: "04", title: "Colour & Packaging", description: "Deliver colour-graded lookbooks, Reels, and paid social crops before launch." },
       ],
     },
     featuredWork: {
@@ -834,7 +832,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           videoSrc: videos.saareeReel0120May?.videoUrl,
           poster: videos.saareeReel0120May?.thumbnailUrl,
           href: "/services/content-creation",
-          description: "Elevated handloom silk weaving into luxury social storytelling.",
+          description: "Highlighted handloom silk textures and draping craft for social and digital campaigns.",
           deliverables: ["Heritage Storytelling", "Artisan Close-Ups", "Kinetic Edits"],
         },
       ],
@@ -847,10 +845,10 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ctaText: "Book a free production plan",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-f-1", number: "01", question: "Do you provide model casting and location scouting?", answer: "Yes. We coordinate casting and scout architectural studios, estates, and outdoor locations." },
-        { id: "faq-f-2", number: "02", question: "Can you produce both photo lookbooks and video in one shoot?", answer: "Yes. Our hybrid production team delivers editorial stills alongside 4K social reels." },
+        { id: "faq-f-1", number: "01", question: "Do you provide model casting and location scouting?", answer: "Our producers coordinate model casting, stylists, studio bookings, and outdoor architectural locations." },
+        { id: "faq-f-2", number: "02", question: "Can you produce both photo lookbooks and video in one shoot?", answer: "A combined photo and video crew captures editorial stills alongside 4K lookbook films on the same shoot day." },
         { id: "faq-f-3", number: "03", question: "How far in advance should we book seasonal shoots?", answer: "Booking 3 to 4 weeks before launch gives clean time for styling, permits, and colour grading." },
-        { id: "faq-f-4", number: "04", question: "Are the edits formatted for paid fashion ads too?", answer: "Yes, we deliver 9:16, 4:5, and 16:9 cuts ready for both organic feed and Meta ads." },
+        { id: "faq-f-4", number: "04", question: "Are the edits formatted for paid fashion ads too?", answer: "Every deliverable arrives cropped in 9:16, 4:5, and 16:9 for organic feeds and Meta catalog or video ads." },
       ],
     },
   }),
@@ -858,9 +856,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   restaurant: withServiceSpine({
     slug: "restaurant",
     name: "Restaurant & Hospitality Media",
-    metaTitle: "Restaurant & Gourmet Dining Video Media | The Digital Pillar",
+    metaTitle: "Restaurant Marketing & Video Production",
     metaDescription:
-      "Atmospheric dining ambiance, chef table craft, and gourmet launch reels that drive table reservations and viral footfall.",
+      "Restaurant video production, menu shoots, and local social marketing in Pune built to increase weekend reservations and walk-in footfall.",
     hero: {
       tag: "RESTAURANTS & HOSPITALITY",
       titleLine1: "Restaurant media that",
@@ -907,22 +905,22 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "GOURMET DINING & HOSPITALITY MEDIA", repeat: 6 },
     valueProposition: {
       headline:
-        "We capture the sensory thrill of fine dining and nightlife, turning culinary craft into irresistible booking momentum.",
-      card1: { title: "Culinary macro & ASMR", description: "Sizzling textures, pours, and lighting that ignite appetite." },
-      card2: { title: "Local footfall engine", description: "Location-targeted reels, reviews, and launch strategies.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
-      card3: { metric: "3X", metricLabel: "Revenue Lift", title: "Growth Delivered", avatars: DEFAULT_AVATARS },
+        "Show the dishes, drinks, and atmosphere of your venue in a way that encourages diners to book a table.",
+      card1: { title: "Culinary macro & ASMR", description: "Natural steam, pours, and plating filmed cleanly under ambient lighting." },
+      card2: { title: "Local footfall engine", description: "Neighbourhood Reels, Google reviews, and weekend reservation campaigns.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
+      card3: { metric: "3X", metricLabel: "Revenue Lift", title: "Venue Revenue", avatars: DEFAULT_AVATARS },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
-      description: "Our hospitality pipeline captures culinary precision and turns local reach into packed tables.",
+      tag: "HOSPITALITY WORKFLOW",
+      headline: "How restaurant campaigns run",
+      description: "Discreet kitchen filming paired with local discovery to support regular table reservations.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step restaurant growth process",
       steps: [
-        { number: "01", title: "Discover", description: "Tasting menu curation, chef signatures, and venue lighting audit." },
-        { number: "02", title: "Define", description: "Storyboarding pours, plating moments, and table atmosphere." },
-        { number: "03", title: "Design", description: "Discrete macro filming and spatial audio capture." },
-        { number: "04", title: "Deliver", description: "Reels, local GMB updates, review flows, and reservation ads." },
+        { number: "01", title: "Menu & Venue Review", description: "Select signature dishes, drinks, chef stories, and best ambient lighting times." },
+        { number: "02", title: "Shot List Planning", description: "Plan plating close-ups, cocktail pours, and dining room sequences before service." },
+        { number: "03", title: "Discreet Filming", description: "Record culinary visuals and natural kitchen audio with compact camera setups." },
+        { number: "04", title: "Local Rollout", description: "Publish Reels, refresh Google Business photos, and run local reservation ads." },
       ],
     },
     featuredWork: {
@@ -1001,10 +999,10 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ctaText: "Book a free restaurant audit",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-r-1", number: "01", question: "Can you shoot during service without disrupting guests?", answer: "Yes. We film during prep or capture live service discreetly with compact cinema rigs." },
-        { id: "faq-r-2", number: "02", question: "Do you capture real sizzles, pours, and ASMR sound?", answer: "Yes. Spatial audio and ASMR sound design are built into every culinary shoot." },
-        { id: "faq-r-3", number: "03", question: "Do you also handle Google reviews and local maps?", answer: "Yes. We pair content with Google Business Profile growth and review automation." },
-        { id: "faq-r-4", number: "04", question: "How fast can we launch an outlet opening campaign?", answer: "We can plan, shoot, and launch opening reels and local ads within 7 to 10 days." },
+        { id: "faq-r-1", number: "01", question: "Can you shoot during service without disrupting guests?", answer: "Filming happens during kitchen prep or discreetly during service with compact camera rigs so diners are never inconvenienced." },
+        { id: "faq-r-2", number: "02", question: "Do you capture real sizzles, pours, and ASMR sound?", answer: "On-set microphones record natural sizzles, glass pours, and ambient audio cleanly during every shoot." },
+        { id: "faq-r-3", number: "03", question: "Do you also handle Google reviews and local maps?", answer: "Many venues pair social production with Google Business updates and post-visit WhatsApp review flows." },
+        { id: "faq-r-4", number: "04", question: "How fast can we launch an outlet opening campaign?", answer: "Pre-launch teasers, creator tasting shoots, and local opening ads typically go live within 7 to 10 days." },
       ],
     },
   }),
@@ -1012,9 +1010,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   "food-beverage": withServiceSpine({
     slug: "food-beverage",
     name: "Food, Beverage & Cafe Culture",
-    metaTitle: "Food, Beverage & Cafe Culture Media | The Digital Pillar",
+    metaTitle: "Food, Beverage & Cafe Marketing in Pune",
     metaDescription:
-      "Artisanal food studio films, cafe culture, and gastronomy storytelling that builds iconic beverage and culinary brands.",
+      "Food photography, cafe launch reels, and culinary video production in Pune helping cafes and beverage brands grow local footfall.",
     hero: {
       tag: "FOOD, BEVERAGE & CAFES",
       titleLine1: "Food, Beverage",
@@ -1061,22 +1059,22 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "ARTISANAL F&B & CAFE CULTURE", repeat: 6 },
     valueProposition: {
       headline:
-        "We turn culinary ingredients and specialty beverage craft into magnetic consumer brands with cult followings.",
+        "We turn kitchen craft and specialty drinks into recognizable local F&B and cafe brands people visit regularly.",
       card1: { title: "Macro food & drink", description: "Artisanal pours, steam, and authentic origin stories." },
       card2: { title: "Direction and Strategy", description: "Launch momentum tailored for specialty F&B and cafes.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
-      card3: { metric: "+210%", metricLabel: "Footfall Lift", title: "Growth Delivered", avatars: DEFAULT_AVATARS },
+      card3: { metric: "+210%", metricLabel: "Footfall Lift", title: "Walk-In Footfall", avatars: DEFAULT_AVATARS },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
-      description: "Our gastronomy pipeline captures recipe craft and high-tempo cafe culture.",
+      tag: "F&B PRODUCTION WORKFLOW",
+      headline: "How F&B shoots and campaigns run",
+      description: "Highlighting kitchen craft, beverage preparation, and neighbourhood cafe culture.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step F&B workflow",
       steps: [
-        { number: "01", title: "Discover", description: "Ingredient story, kitchen craft, and neighbourhood audience." },
-        { number: "02", title: "Define", description: "Signature food heroes, editorial look, and packaging spotlights." },
-        { number: "03", title: "Design", description: "Studio lighting, macro cinematography, and sound design." },
-        { number: "04", title: "Deliver", description: "Reels, launch campaigns, and local discovery assets." },
+        { number: "01", title: "Menu & Audience Check", description: "Identify signature drinks, hero dishes, and the local neighbourhood demographic." },
+        { number: "02", title: "Visual & Shot Planning", description: "Select table settings, packaging angles, and lighting setups ahead of filming." },
+        { number: "03", title: "Studio & Cafe Filming", description: "Record macro beverage pours, espresso textures, and guest interactions." },
+        { number: "04", title: "Feed & Local Launch", description: "Deliver Reels, menu photography, Google profile images, and launch ads." },
       ],
     },
     featuredWork: {
@@ -1087,7 +1085,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       items: [
         {
           id: "fb-bennebae",
-          title: "Benne Bae Foodstudio Culinary Narrative",
+          title: "Benne Bae Foodstudio Culinary Feature",
           client: "Benne Bae",
           category: "Artisanal F&B",
           metric: "2.1M Views",
@@ -1155,9 +1153,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ctaText: "Book a free F&B audit",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-fb-1", number: "01", question: "Do you work with independent cafes and multi-outlet F&B brands?", answer: "Yes, from neighbourhood specialty cafes to multi-location QSR groups and D2C food startups." },
-        { id: "faq-fb-2", number: "02", question: "Can you shoot both menu photography and reels in one day?", answer: "Yes, we plan the shoot day to cover reels, menu stills, and local Google profile photos together." },
-        { id: "faq-fb-3", number: "03", question: "Do you manage posting and local ads too?", answer: "Yes, we can run your monthly social calendar, creator visits, and local Meta ads." },
+        { id: "faq-fb-1", number: "01", question: "Do you work with independent cafes and multi-outlet F&B brands?", answer: "We partner with neighbourhood coffee shops, multi-outlet QSR brands, and packaged food startups." },
+        { id: "faq-fb-2", number: "02", question: "Can you shoot both menu photography and reels in one day?", answer: "Each shoot day is structured to capture short-form Reels, menu photography, and Google Business photos together." },
+        { id: "faq-fb-3", number: "03", question: "Do you manage posting and local ads too?", answer: "Monthly retainers cover content calendars, scheduled posting, creator visits, and local Meta advertising." },
         { id: "faq-fb-4", number: "04", question: "How fast can we launch?", answer: "Most F&B shoots and social engines go live within 10 to 14 days." },
       ],
     },
@@ -1166,9 +1164,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   "real-estate": withServiceSpine({
     slug: "real-estate",
     name: "Real Estate Marketing & Cinema",
-    metaTitle: "Luxury Real Estate Video & Lead Acquisition | The Digital Pillar",
+    metaTitle: "Real Estate Marketing & Video Agency in Pune",
     metaDescription:
-      "Township walkthroughs, sky penthouses, and high-ticket lead acquisition funnels built to sell luxury developments.",
+      "Real estate walkthrough films, township launches, and Meta and Google buyer lead campaigns in Pune built to increase qualified site visits.",
     hero: {
       tag: "REAL ESTATE",
       titleLine1: "Real estate &",
@@ -1200,7 +1198,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           type: "video",
           src: videos.realEstate2?.videoUrl || "",
           poster: videos.realEstate2?.thumbnailUrl || "/stichora-dark.jpg",
-          alt: "Bespoke Villa Haven Walkthrough",
+          alt: "Villa Haven Architectural Walkthrough",
         },
       ],
     },
@@ -1215,22 +1213,22 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "LUXURY REAL ESTATE ACQUISITION", repeat: 6 },
     valueProposition: {
       headline:
-        "We translate premium architecture into emotive cinema paired with high-intent buyer funnels.",
-      card1: { title: "Architectural walkthroughs", description: "FPV drone fly-throughs, twilight lighting, and interior gliding." },
+        "Clear architectural films paired with budget-qualified search and Meta buyer campaigns.",
+      card1: { title: "Architectural walkthroughs", description: "Drone aerials, twilight lighting, and interior movement." },
       card2: { title: "Buyer qualification", description: "Meta & Google lead funnels + instant WhatsApp routing.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
-      card3: { metric: "₹120Cr+", metricLabel: "Property Sold", title: "Growth Delivered", avatars: DEFAULT_AVATARS },
+      card3: { metric: "₹120Cr+", metricLabel: "Property Sold", title: "Project Sales", avatars: DEFAULT_AVATARS },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
-      description: "Our real estate protocol turns developments into high-velocity sales engines.",
+      tag: "REAL ESTATE WORKFLOW",
+      headline: "How property campaigns launch",
+      description: "Connecting sample-flat filming with search and Meta campaigns that screen buyer intent.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step real estate process",
       steps: [
-        { number: "01", title: "Discover", description: "Site elevation, buyer personas, ticket size, and project USPs." },
-        { number: "02", title: "Define", description: "Walkthrough storyboards and search + social lead qualification." },
-        { number: "03", title: "Design", description: "Drone aerials, sample flat cinema, and high-CTR ad creatives." },
-        { number: "04", title: "Deliver", description: "Live lead funnels, instant WhatsApp routing, and weekly CPA tuning." },
+        { number: "01", title: "Project & Buyer Brief", description: "Review ticket size, target buyer profiles, locality USPs, and sales targets." },
+        { number: "02", title: "Film & Funnel Plan", description: "Storyboard walkthrough shots alongside Google Search keywords and qualifying lead forms." },
+        { number: "03", title: "Site Shoot & Ad Prep", description: "Capture drone aerials, sample flat interiors, and short video ad variations." },
+        { number: "04", title: "Live Campaigns & Routing", description: "Launch ads connected to instant WhatsApp follow-up and tune weekly cost per visit." },
       ],
     },
     featuredWork: {
@@ -1271,13 +1269,13 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
         },
         {
           id: "re-villa",
-          title: "Bespoke Villa Haven Walkthrough",
+          title: "Private Villa Architectural Walkthrough",
           client: "Elysian Living",
-          category: "Bespoke Villas",
+          category: "Private Villas",
           metric: "1.6M Views",
           metricLabel: "Architectural Reach",
           imageSrc: videos.realEstate2?.thumbnailUrl || "/stichora-dark.jpg",
-          imageAlt: "Bespoke villa tour",
+          imageAlt: "Private villa tour",
           videoSrc: videos.realEstate2?.videoUrl,
           poster: videos.realEstate2?.thumbnailUrl,
           href: "/services/content-creation",
@@ -1309,9 +1307,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ctaText: "Get a free project audit",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-re-1", number: "01", question: "Do you handle drone filming for large townships?", answer: "Yes, we shoot compliant aerials alongside sample-flat and amenity walkthroughs." },
-        { id: "faq-re-2", number: "02", question: "How do you filter out junk real estate leads?", answer: "We use budget-qualifying forms, search intent keywords, and instant WhatsApp qualification." },
-        { id: "faq-re-3", number: "03", question: "Can you market under-construction projects?", answer: "Yes, we combine site progress footage with lifestyle framing and 3D assets." },
+        { id: "faq-re-1", number: "01", question: "Do you handle drone filming for large townships?", answer: "Compliant aerial filming is captured alongside sample-flat interiors and clubhouse walkthroughs." },
+        { id: "faq-re-2", number: "02", question: "How do you filter out junk real estate leads?", answer: "Budget-qualifying form questions, exact-intent search terms, and automated WhatsApp screening keep sales reps focused on serious buyers." },
+        { id: "faq-re-3", number: "03", question: "Can you market under-construction projects?", answer: "We combine real site progress footage with lifestyle framing and developer-provided 3D renders." },
         { id: "faq-re-4", number: "04", question: "How quickly can a project campaign go live?", answer: "Within 7 to 10 days after shoot and funnel alignment." },
       ],
     },
@@ -1320,9 +1318,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   resorts: withServiceSpine({
     slug: "resorts",
     name: "Luxury Resorts & Destination Stays",
-    metaTitle: "Luxury Resort & Destination Stays Cinema | The Digital Pillar",
+    metaTitle: "Resort & Hospitality Video Marketing",
     metaDescription:
-      "Bespoke beachfront villas, infinity pool sunsets, and destination experiences that drive direct resort bookings worldwide.",
+      "Hospitality video shoots, villa walkthroughs, and remarketing campaigns designed to grow direct room bookings and reduce reliance on OTAs.",
     hero: {
       tag: "LUXURY RESORTS",
       titleLine1: "Resorts &",
@@ -1369,22 +1367,22 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "LUXURY RESORTS & DESTINATION STAYS", repeat: 6 },
     valueProposition: {
       headline:
-        "We capture the serenity and bespoke service of premier hospitality destinations, driving direct room bookings.",
+        "Show the property atmosphere and guest experience clearly so travelers book directly through your site.",
       card1: { title: "Sunrise-to-twilight cinema", description: "Infinity pools, private villas, and sensory soundscapes." },
-      card2: { title: "Direct booking funnels", description: "Cut OTA commissions with targeted luxury travel remarketing.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
-      card3: { metric: "100%", metricLabel: "Peak Occupancy", title: "Growth Delivered", avatars: DEFAULT_AVATARS },
+      card2: { title: "Direct booking funnels", description: "Reduce third-party commission reliance with travel remarketing.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
+      card3: { metric: "100%", metricLabel: "Peak Occupancy", title: "Booking Occupancy", avatars: DEFAULT_AVATARS },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
-      description: "Our resort framework captures every light cycle and feeds direct booking demand.",
+      tag: "HOSPITALITY SHOOT PROCESS",
+      headline: "How resort shoots and campaigns run",
+      description: "Planning multi-day property filming to match key lighting windows and seasonal booking demand.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step resort workflow",
       steps: [
-        { number: "01", title: "Discover", description: "Property grounds, wellness rituals, and guest arrival journey." },
-        { number: "02", title: "Define", description: "Villa stories, dining highlights, and seasonal booking offers." },
-        { number: "03", title: "Design", description: "Sunrise/twilight aerials, villa walkthroughs, and spatial audio." },
-        { number: "04", title: "Deliver", description: "Hero web loops, travel reels, and direct-booking ad suites." },
+        { number: "01", title: "Property Walkthrough", description: "Audit grounds, villa categories, dining settings, and guest arrival flow." },
+        { number: "02", title: "Light & Shot Schedule", description: "Map sunrise, afternoon, and twilight windows for every key property angle." },
+        { number: "03", title: "On-Site Filming", description: "Capture aerial property context, room suites, spa rituals, and ambient sound." },
+        { number: "04", title: "Direct Booking Launch", description: "Deliver hero website loops, travel reels, and seasonal reservation ads." },
       ],
     },
     featuredWork: {
@@ -1425,7 +1423,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
         },
         {
           id: "res-marbella-3",
-          title: "Bespoke Concierge & Destination Dining",
+          title: "Concierge & Destination Dining Experience",
           client: "Marbella Hospitality",
           category: "Concierge & Spa",
           metric: "96% Lift",
@@ -1465,7 +1463,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           videoSrc: videos.tdpResortReel05?.videoUrl,
           poster: videos.tdpResortReel05?.thumbnailUrl,
           href: "/services/social-media-marketing",
-          description: "Immersive guest experience reel built for high-intent weekend and seasonal stays.",
+          description: "Guest experience reel filmed to highlight weekend and seasonal stays.",
           deliverables: ["Guest Experience", "Reels Edit", "Direct Bookings"],
         },
         {
@@ -1508,9 +1506,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ctaText: "Book a free resort audit",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-res-1", number: "01", question: "Do you travel for on-site resort shoots?", answer: "Yes. Our production crew travels across India and internationally with full cinema and drone kits." },
+        { id: "faq-res-1", number: "01", question: "Do you travel for on-site resort shoots?", answer: "Our production team travels across India and destination properties with full camera and drone equipment." },
         { id: "faq-res-2", number: "02", question: "How long does on-site resort filming take?", answer: "Typically 2 to 4 production days to capture morning, midday, and twilight light cleanly." },
-        { id: "faq-res-3", number: "03", question: "Can you also run the direct-booking ads after the shoot?", answer: "Yes, we build the full-funnel remarketing campaigns to drive direct website bookings." },
+        { id: "faq-res-3", number: "03", question: "Can you also run the direct-booking ads after the shoot?", answer: "We set up and manage seasonal remarketing and travel search campaigns pointing directly to your booking engine." },
         { id: "faq-res-4", number: "04", question: "What assets do we get from a resort shoot?", answer: "Hero website loops, vertical social reels, paid ad variants, and high-res hospitality photography." },
       ],
     },
@@ -1519,16 +1517,16 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   products: withServiceSpine({
     slug: "products",
     name: "Product Motion & Commercial Films",
-    metaTitle: "Product Motion & Commercial Video Films | The Digital Pillar",
+    metaTitle: "Product Video & Commercial Shoots in Pune",
     metaDescription:
-      "High-speed macro visuals, superbike velocity, and kinetic commercial films engineered to captivate consumer desire.",
+      "Studio macro photography, product commercial videos, and ad-ready edits in Pune built to improve CTR and D2C product conversion.",
     hero: {
       tag: "PRODUCT MOTION",
       titleLine1: "Product motion &",
       titleLine2: "Commercial Cinema",
       headlineHighlight: "Commercial Cinema",
       subtitle:
-        "We produce kinetic product commercials, macro texture films, and ad-ready cuts engineered to boost click-through and cart conversion.",
+        "We shoot kinetic product commercials, macro texture sequences, and ad-ready cuts designed to lift ad click-through and store conversion.",
       bannerImage: "/images/service-template/hero-discs.jpg",
       bannerAlt: "Prismatic optics representing precision commercial motion",
       primaryCtaLabel: "Plan a product shoot",
@@ -1568,29 +1566,29 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "KINETIC PRODUCT MOTION & COMMERCIALS", repeat: 6 },
     valueProposition: {
       headline:
-        "We turn physical products into magnetic commercial spectacles that multiply conversion rates.",
+        "Show product materials, motion, and finish in studio detail so buyers feel confident ordering online.",
       card1: { title: "Macro & high-speed", description: "Probe lens textures, turntable motion, and sound-synced pacing." },
       card2: { title: "Ad-ready delivery", description: "Multiple hook variants sized for Meta, Reels, and product pages.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
-      card3: { metric: "18.6%", metricLabel: "Ad CTR", title: "Performance Delivered", avatars: DEFAULT_AVATARS },
+      card3: { metric: "18.6%", metricLabel: "Ad CTR", title: "Ad Performance", avatars: DEFAULT_AVATARS },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
-      description: "Precision studio lighting, high-speed capture, and ad-ready post-production.",
+      tag: "STUDIO SHOOT PROCESS",
+      headline: "How commercial product shoots run",
+      description: "Studio lighting setup, high-speed macro filming, and multiple ad cutdowns.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step product film workflow",
       steps: [
-        { number: "01", title: "Discover", description: "Product materials, hero features, and buyer triggers." },
-        { number: "02", title: "Define", description: "Shot list, kinetic motion plan, and lighting setups." },
-        { number: "03", title: "Design", description: "High-speed macro cinematography and custom sound design." },
-        { number: "04", title: "Deliver", description: "Ad variants, PDP video loops, and 4K masters." },
+        { number: "01", title: "SKU & Offer Brief", description: "Confirm materials, flagship SKUs, key product benefits, and ad placements." },
+        { number: "02", title: "Storyboard & Lighting", description: "Plan probe-lens angles, motion rigs, and backdrop styling before shoot day." },
+        { number: "03", title: "Studio Capture", description: "Film high-frame-rate pours, hardware textures, and product demos cleanly." },
+        { number: "04", title: "Edit & Hook Exports", description: "Ship 4K product page loops alongside vertical paid social hook variants." },
       ],
     },
     featuredWork: {
       layout: "phone-scroll",
       tag: "FEATURED PRODUCTS",
       headline: "Our featured work",
-      subtitle: "Commercial product films engineered for scroll-stopping attention.",
+      subtitle: "Commercial product videos shot for consumer brands and hardware.",
       items: [
         {
           id: "prod-energy",
@@ -1604,7 +1602,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           videoSrc: videos.productEnergy?.videoUrl,
           poster: videos.productEnergy?.thumbnailUrl,
           href: "/services/content-creation",
-          description: "Condensation macro reveals and sound design built for feed dominance.",
+          description: "Macro condensation shots and crisp foley sound tailored for feed performance.",
           deliverables: ["Kinetic Motion", "High-Speed Macro", "Sound Design"],
         },
         {
@@ -1662,9 +1660,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       ctaText: "Plan a product shoot",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-p-1", number: "01", question: "Can we ship products directly to your studio?", answer: "Yes. Brands ship SKUs to our studio where we handle staging, styling, and cinematography." },
-        { id: "faq-p-2", number: "02", question: "Do you combine 3D motion with live-action footage?", answer: "Yes, we blend live macro capture with motion graphics and 3D product accents." },
-        { id: "faq-p-3", number: "03", question: "Do we get multiple ad hook variations?", answer: "Yes, every commercial package includes multiple 3-second openings for split-testing." },
+        { id: "faq-p-1", number: "01", question: "Can we ship products directly to your studio?", answer: "Brands courier products straight to our studio where our crew handles prop styling, lighting, and shooting." },
+        { id: "faq-p-2", number: "02", question: "Do you combine 3D motion with live-action footage?", answer: "Live macro footage can be paired cleanly with motion graphics, callout text, and subtle 3D product accents." },
+        { id: "faq-p-3", number: "03", question: "Do we get multiple ad hook variations?", answer: "Commercial edit packages include alternate 3-second opening cuts so your media buyers can test directly." },
         { id: "faq-p-4", number: "04", question: "What is the turnaround time?", answer: "Rough cuts turn around in 5 to 7 business days after shoot wrap." },
       ],
     },
@@ -1673,9 +1671,9 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
   lifestyle: withServiceSpine({
     slug: "lifestyle",
     name: "Lifestyle & Wellness Storytelling",
-    metaTitle: "Lifestyle & Wellness Video Storytelling | The Digital Pillar",
+    metaTitle: "Lifestyle & Wellness Video Production",
     metaDescription:
-      "Aesthetic hair care films, wellness brand storytelling, and visual lifestyle reels that build deep emotional customer connection.",
+      "Hair care, skincare, and wellness product shoots paired with creator routines to earn customer trust and drive D2C repeat purchases.",
     hero: {
       tag: "LIFESTYLE & WELLNESS",
       titleLine1: "Lifestyle &",
@@ -1722,29 +1720,29 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     marquee: { text: "LIFESTYLE & WELLNESS STORYTELLING", repeat: 6 },
     valueProposition: {
       headline:
-        "We capture authentic daily rituals that turn products into cherished lifestyle routines.",
+        "Show real daily product use in natural light so personal care and wellness brands feel trustworthy.",
       card1: { title: "Sensory storytelling", description: "Natural daylight framing, texture close-ups, and calm audio." },
       card2: { title: "Creator + Studio mix", description: "Hybrid campaigns combining brand cinema with creator routines.", imageSrc: "/images/service-template/card-glass.jpg", imageAlt: "Organic sculpted glass artwork" },
-      card3: { metric: "+230%", metricLabel: "Community Growth", title: "Growth Delivered", avatars: DEFAULT_AVATARS },
+      card3: { metric: "+230%", metricLabel: "Community Growth", title: "Community Trust", avatars: DEFAULT_AVATARS },
     },
     framework: {
-      tag: "OUR PROCESS",
-      headline: "How we work",
-      description: "Crafting trustworthy visual worlds for beauty, hair care, and mindful consumer brands.",
+      tag: "WELLNESS SHOOT WORKFLOW",
+      headline: "How lifestyle campaigns are produced",
+      description: "Creating natural, relatable visual libraries for beauty, hair care, and consumer wellness brands.",
       imageSrc: "/images/service-template/framework-discs.jpg",
       imageAlt: "Four step lifestyle workflow",
       steps: [
-        { number: "01", title: "Discover", description: "Daily customer rituals, ingredients, and core benefits." },
-        { number: "02", title: "Define", description: "Natural daylight palette, texture shots, and creator fit." },
-        { number: "03", title: "Design", description: "Tactile cinematography and tranquil spatial sound." },
-        { number: "04", title: "Deliver", description: "Social reels, store video loops, and creator ad packs." },
+        { number: "01", title: "Routine & Customer Audit", description: "Understand how customers apply or use your product morning and evening." },
+        { number: "02", title: "Daylight & Creator Match", description: "Select warm daylight settings, texture shots, and relatable talent." },
+        { number: "03", title: "Tactile Filming", description: "Record honest textures, unboxing, and close-up application sequences." },
+        { number: "04", title: "Store & Social Delivery", description: "Export store product loops, organic Reels, and paid creator ad cuts." },
       ],
     },
     featuredWork: {
       layout: "phone-scroll",
       tag: "FEATURED WELLNESS",
       headline: "Our featured work",
-      subtitle: "Lifestyle narratives and beauty brand films built for D2C conversion.",
+      subtitle: "Lifestyle stories and beauty product videos produced for D2C conversion.",
       items: [
         {
           id: "life-virtika",
@@ -1818,7 +1816,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
           videoSrc: videos.otherUgc01?.videoUrl,
           poster: videos.otherUgc01?.thumbnailUrl,
           href: "/services/ugc",
-          description: "Relatable creator-led product story engineered for organic reach and paid ad performance.",
+          description: "Relatable creator-led product story produced for organic reach and paid social ads.",
           deliverables: ["Creator UGC", "Hook Variations", "Ad Creative"],
         },
       ],
@@ -1827,13 +1825,13 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       tag: "FAQ",
       headlineLine1: "Questions,",
       headlineLine2: "Answered.",
-      description: "How we build visual trust for beauty, wellness, and lifestyle brands.",
+      description: "How we create visual trust for beauty, wellness, and lifestyle brands.",
       ctaText: "Book a free brand plan",
       ctaHref: "#service-booking-form",
       items: [
-        { id: "faq-l-1", number: "01", question: "Do you specialize in beauty and wellness brands?", answer: "Yes, across hair care, skincare, nutrition, and mindful lifestyle products." },
-        { id: "faq-l-2", number: "02", question: "Can we combine studio cinema with creator UGC?", answer: "Yes. Hybrid packages pair polished hero visuals with authentic creator routines." },
-        { id: "faq-l-3", number: "03", question: "Do you provide product page video loops too?", answer: "Yes, every shoot delivers loops and stills sized for your online store." },
+        { id: "faq-l-1", number: "01", question: "Do you specialize in beauty and wellness brands?", answer: "We work across hair care, skincare, nutrition, and everyday personal care brands." },
+        { id: "faq-l-2", number: "02", question: "Can we combine studio cinema with creator UGC?", answer: "Hybrid shoots combine polished product studio scenes with natural creator application clips." },
+        { id: "faq-l-3", number: "03", question: "Do you provide product page video loops too?", answer: "Shoot deliveries include product page loops and cropped stills ready for Shopify or WooCommerce." },
         { id: "faq-l-4", number: "04", question: "How fast do assets turn around?", answer: "Rough cuts within 5 to 7 business days after filming." },
       ],
     },

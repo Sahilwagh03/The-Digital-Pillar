@@ -97,19 +97,19 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
     items: [
       {
         title: "Performance Marketing",
-        description: "Full-funnel paid acquisition built for lower CPA & ROAS",
+        description: "Paid acquisition built for lower CPA and measurable ROAS",
         href: "/services/performance-marketing",
         iconName: "TrendingUp",
       },
       {
         title: "GMB & Local SEO",
-        description: "Rank in the top 3 local map & search spots",
+        description: "Rank in the top 3 local map and search results",
         href: "/services/local-seo",
         iconName: "MapPin",
       },
       {
         title: "Meta & Google Ads",
-        description: "Search intent capture & paid social scale",
+        description: "High-intent search capture and paid social scale",
         href: "/services/meta-google-ads",
         iconName: "Target",
       },
@@ -120,19 +120,19 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
     items: [
       {
         title: "Content Strategy",
-        description: "A month of photo & video content shot in a day",
+        description: "A full month of photo and video content planned and shot in one day",
         href: "/services/content-creation",
         iconName: "Film",
       },
       {
         title: "Video Editing",
-        description: "Scroll-stopping cuts for reels, ads & long form",
+        description: "Paced, sharp cuts for reels, paid ads, and long-form video",
         href: "/services/video-editing",
         iconName: "Scissors",
       },
       {
         title: "AI UGC",
-        description: "Creator-style content that sells at speed",
+        description: "Creator-style ad variations produced fast for testing",
         href: "/services/ugc",
         iconName: "Sparkles",
       },
@@ -143,19 +143,19 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
     items: [
       {
         title: "Social Media Marketing",
-        description: "Daily presence engine that grows the brand",
+        description: "Consistent content and community management that drives demand",
         href: "/services/social-media-marketing",
         iconName: "Share2",
       },
       {
         title: "Personal Branding",
-        description: "Authority on LinkedIn & IG in your voice",
+        description: "Founder positioning on LinkedIn and Instagram in your voice",
         href: "/services/personal-branding",
         iconName: "UserCheck",
       },
       {
         title: "Influencer Management",
-        description: "Vetted creators run end-to-end with clear ROI",
+        description: "Vetted creator campaigns managed end to end with clear reporting",
         href: "/services/influencer-management",
         iconName: "Users",
       },
@@ -166,19 +166,19 @@ export const SERVICE_MENU_CATEGORIES: readonly ServiceCategoryGroup[] = [
     items: [
       {
         title: "Branding & Design",
-        description: "Logos, identity & full brand systems built to last",
+        description: "Logos, visual identity, and practical brand systems built to last",
         href: "/services/branding-design",
         iconName: "Palette",
       },
       {
         title: "Website Development",
-        description: "Fast, modern sites built to convert enquiries",
+        description: "Fast, conversion-focused websites built to turn visits into enquiries",
         href: "/services/website-development",
         iconName: "Globe",
       },
       {
         title: "AI Automation",
-        description: "Instant lead response & automated workflows",
+        description: "Instant lead follow-up and automated team workflows",
         href: "/services/ai-automation",
         iconName: "Bot",
       },

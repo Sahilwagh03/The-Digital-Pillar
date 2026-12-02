@@ -4,7 +4,7 @@ import type { ServiceData } from "./services";
 /**
  * Shared proprietary method label used across all service pages (Design & Build #3).
  */
-const METHOD_NAME = "The TDP Growth System";
+const METHOD_NAME = "Structured Execution";
 
 const DEFAULT_VALUE_PROP_AVATARS = [
   "/avatars/avatar-1.jpg",
@@ -16,18 +16,18 @@ const DEFAULT_VALUE_PROP_AVATARS = [
 export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
   slug: "social-media-marketing",
   name: "Social Media Marketing",
-  metaTitle: "Social Media Marketing Services & Daily Presence Engine | The Digital Pillar",
+  metaTitle: "Social Media Marketing Services in Pune",
   metaDescription:
-    "Social media marketing services with transparent monthly pricing, in-house Reels production, and a 5-step management engine built to boost social ROI and qualified leads.",
+    "Social media marketing in Pune with monthly Reels shoots, clear content pricing, and active DM handling built to drive enquiries and brand growth.",
   hero: {
     tag: "SOCIAL MEDIA MARKETING SERVICES",
     titleLine1: "Social media marketing",
     titleLine2: "that boosts ROI & brand growth.",
     headlineHighlight: "boosts ROI",
     subtitle:
-      "Transparent monthly packages, in-house Reels production, and a daily presence engine that turns feed activity into qualified leads and revenue.",
+      "Monthly content plans, in-house Reels production, and active community management that turn social reach into qualified enquiries.",
     bannerImage: "/images/service-template/hero-discs.jpg",
-    bannerAlt: "Social media marketing and content engine showcase",
+    bannerAlt: "Social media marketing and content production showcase",
     primaryCtaLabel: "Send Me a Proposal",
     secondaryCtaLabel: "See our work",
     layout: "phone-right",
@@ -38,7 +38,7 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
         badge: "CAFE & F&B",
         src: videos.benneBaeFoodstudio?.videoUrl || "",
         poster: videos.benneBaeFoodstudio?.thumbnailUrl || "/images/services/social-media.jpg",
-        alt: "Benne Bae Foodstudio viral narrative video",
+        alt: "Benne Bae Foodstudio short-form culinary video",
       },
       {
         id: "social-hero-rest-ugc",
@@ -82,27 +82,27 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "A full social engine, not random posts",
+    headline: "Consistent channel management from planning to DMs",
     cards: [
       {
-        title: "Data-driven strategy",
+        title: "Content planning",
         description:
-          "Content pillars, viral hooks, and a 30-day calendar mapped to what your audience actually stops for.",
+          "Practical monthly calendars and topic pillars tailored to the questions and interests of your target buyers.",
       },
       {
         title: "In-house production",
         description:
-          "Reels, carousels, photography, and motion graphics shot and edited in your brand look.",
+          "Reels, carousels, photography, and motion graphics shot and edited cleanly in your brand style.",
       },
       {
         title: "Publishing & community",
         description:
-          "We publish on schedule and actively manage comments and DMs so momentum never drops.",
+          "Scheduled posting across platforms alongside timely replies to customer comments and direct messages.",
       },
       {
-        title: "ROI & attribution reporting",
+        title: "Clear monthly reporting",
         description:
-          "Clear monthly reporting tied to reach, saves, inbound DMs, and qualified leads—not vanity likes.",
+          "Straightforward monthly numbers covering reach, profile saves, inbound enquiries, and audience growth.",
       },
     ],
   },
@@ -110,16 +110,16 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
     eyebrow: "TRANSPARENT PRICING",
     headline: "Transparent Pricing for Social Media Management",
     subtitle:
-      "Clear monthly retainers with defined post counts, Reels production, and dedicated account management—no surprise add-ons.",
+      "Monthly retainers with clear post volumes, Reels production, and dedicated account support included upfront.",
     tiers: [
       {
         name: "Growth Engine",
         badge: "Starter",
         price: "₹35,000",
         billingCycle: "/month",
-        cadenceHighlight: "12 Posts + 4 Reels / month • 2 Platforms",
+        cadenceHighlight: "12 Posts + 4 Reels / month across 2 Platforms",
         description:
-          "Ideal for growing local businesses and founder-led brands building a consistent daily presence.",
+          "Suited for growing local businesses and founder-led brands establishing an active weekly rhythm.",
         features: [
           "2 social platforms (e.g., Instagram + Facebook or LinkedIn)",
           "12 custom posts/carousels + 4 edited Reels per month",
@@ -134,16 +134,16 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
         badge: "Most Popular",
         price: "₹65,000",
         billingCycle: "/month",
-        cadenceHighlight: "20 Posts + 8–10 Reels / month • 3 Platforms",
+        cadenceHighlight: "20 Posts + 8 to 10 Reels / month across 3 Platforms",
         description:
-          "Built for ambitious brands ready to dominate their category with in-house shoots and active community growth.",
+          "Designed for established brands looking for regular on-site shoots, higher video frequency, and active community management.",
         highlighted: true,
         features: [
           "3 social platforms (Instagram, Facebook, LinkedIn / YouTube Shorts)",
-          "20 custom posts + 8–10 high-retention Reels per month",
-          "Dedicated on-site / studio shoot day every month",
+          "20 custom posts + 8 to 10 edited Reels per month",
+          "Dedicated on-site or studio shoot day every month",
           "Active comment & DM community management",
-          "Paid boost & retargeting setup for top organic winners",
+          "Paid boost & retargeting setup for top organic posts",
           "Bi-weekly strategy syncs & conversion attribution report",
         ],
         ctaLabel: "Send Me a Proposal",
@@ -153,15 +153,15 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
         badge: "Enterprise",
         price: "₹1,10,000",
         billingCycle: "/month",
-        cadenceHighlight: "30+ Posts + 15 Reels / month • Omnichannel",
+        cadenceHighlight: "30+ Posts + 15 Reels / month across all channels",
         description:
-          "Full-service outsourced social department with high-volume video production, creator collabs, and paid social.",
+          "Outsourced social department covering high-volume video shoots, creator collaborations, and paid social coordination.",
         features: [
           "All major platforms (Instagram, Facebook, LinkedIn, YouTube, X)",
           "30+ posts + 15 Reels/Shorts per month + daily Stories",
           "2 dedicated shoot days + UGC / creator coordination",
           "Priority daily community & DM lead-qualification handling",
-          "Full-funnel Meta & LinkedIn paid social management",
+          "Meta & LinkedIn paid social management",
           "Dedicated creative director & weekly ROI dashboard",
         ],
         ctaLabel: "Send Me a Proposal",
@@ -169,45 +169,45 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "The daily presence engine.",
-    body: "Most brands post in bursts and then go quiet. We run a daily engine so your brand never disappears from the feed. One monthly plan, a steady stream of content, and a team that keeps it live while you run the business.",
+    eyebrow: "OUR APPROACH",
+    methodName: "Social Publishing & Community Management",
+    headline: "Consistency builds familiarity and trust.",
+    body: "Posting in bursts makes brands easy to forget. We plan your monthly calendar ahead of time, shoot fresh content in-house, and keep your channels responsive while you focus on running the business.",
     oldWay: {
       label: "MOST AGENCIES",
-      text: "A fixed number of posts, handed over, then silence until the next batch.",
+      text: "Send a batch of generic posts, schedule them, and wait until next month.",
       points: [
-        "Generic templates that look like every competitor",
-        "Zero active comment or DM community handling",
-        "Vanity reach reports with no link to enquiries",
+        "Recycled templates that look identical to competitors",
+        "No timely replies to comments or buyer DMs",
+        "Reach summaries with no link to customer enquiries",
       ],
     },
     ourWay: {
       label: "OUR WAY",
-      text: "A living calendar, daily publishing, and community replies, reviewed on real numbers every month.",
+      text: "An organized calendar, steady production, and active community replies reviewed against actual enquiries each month.",
       points: [
-        "Hooks and reels tailored to your brand voice and market",
-        "In-house shoot + edit pipeline under one roof",
-        "Monthly review tied to saves, shares, and inbound DMs",
+        "Reels and graphics matched to your brand tone and customers",
+        "Planning, filming, and editing handled by one team",
+        "Monthly reviews focused on saves, shares, and inbound DMs",
       ],
     },
   },
   valueProposition: {
-    headline: "The daily presence engine.",
+    headline: "Steady social presence supported by real production.",
     card1: {
       title: "Monthly strategy & production",
-      description: "Reels, carousels, and stories mapped to what your audience stops for.",
+      description: "Reels, carousels, and stories planned around what your audience watches.",
     },
     card2: {
       title: "Posting & community",
-      description: "Scheduled publishing, comments, and DM management.",
+      description: "Scheduled publishing, comment moderation, and DM responses.",
       imageSrc: "/images/service-template/card-glass.jpg",
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
       metric: "+120%",
       metricLabel: "Reach Lift",
-      title: "Growth Delivered",
+      title: "Audience Growth",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
@@ -215,7 +215,7 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
     eyebrow: "WHY PARTNER WITH US",
     headline: "The Digital Pillar vs. In-House vs. Typical Agency",
     subtitle:
-      "See how a dedicated full-stack social team compares to hiring one generalist in-house or settling for a template-driven agency.",
+      "Compare working with a coordinated social media team against hiring one generalist or using a template-based vendor.",
     usLabel: "The Digital Pillar",
     inHouseLabel: "In-House Hire",
     typicalAgencyLabel: "Typical Agency",
@@ -224,7 +224,7 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
       {
         feature: "Team & Skillset",
         us: "Strategist, videographer, editor, designer & community manager under one roof",
-        inHouse: "1–2 generalists stretched thin across shooting, editing & posting",
+        inHouse: "1 or 2 generalists stretched across shooting, editing & posting",
         typicalAgency: "Junior account manager juggling 15+ clients with outsourced edits",
       },
       {
@@ -327,10 +327,10 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
     ],
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "MONTHLY WORKFLOW",
+    headline: "How monthly execution works",
     description:
-      "Four repeatable steps that turn sporadic posting into a daily presence engine.",
+      "Four practical steps that keep your channels active every week without taking over your schedule.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step process from audit to publish and grow",
     ctaText: "Send Me a Proposal",
@@ -338,25 +338,25 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
     steps: [
       {
         number: "01",
-        title: "Audit",
+        title: "Review Your Channels",
         description:
-          "We read your current feed, your competitors, and what your audience responds to.",
+          "We look at your existing feed, local competitors, and which formats your audience currently engages with.",
       },
       {
         number: "02",
-        title: "Plan",
-        description: "Pillars, hooks, and a 30 day calendar you approve.",
+        title: "Approve the Calendar",
+        description: "You review topics, hooks, and the 30-day schedule before production begins.",
       },
       {
         number: "03",
-        title: "Produce",
-        description: "We shoot and design the month in your look.",
+        title: "Shoot and Edit",
+        description: "Our team handles filming, photography, graphic design, and Reel editing in your brand style.",
       },
       {
         number: "04",
-        title: "Publish and grow",
+        title: "Publish and Refine",
         description:
-          "We post, engage, and report, then adjust next month on the numbers.",
+          "We post on schedule, respond to comments and DMs, and review reach and enquiries at month end.",
       },
     ],
   },
@@ -392,8 +392,8 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
   featuredWork: {
     layout: "phone-scroll",
     tag: "SOCIAL REELS",
-    headline: "Work that compounds on the feed",
-    subtitle: "Reels and social engines built for hospitality, food, and consumer brands.",
+    headline: "Recent client channels",
+    subtitle: "Reels and social content created for hospitality, food, and consumer brands.",
     items: [
       {
         id: "sm-dining",
@@ -424,7 +424,7 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
         poster: videos.benneBaeFoodstudio?.thumbnailUrl,
         href: "/services/food-beverage",
         description:
-          "Macro culinary storytelling that elevated cafe positioning and drove consistent daily footfall.",
+          "Macro culinary photography and Reels that sharpened cafe positioning and supported steady daily footfall.",
         deliverables: ["Culinary Macro", "Color Grading", "Community Growth"],
       },
       {
@@ -507,42 +507,42 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
         number: "01",
         question: "How much do your social media marketing packages cost?",
         answer:
-          "Our transparent monthly retainers start at ₹35,000/month for the Growth Engine (12 posts + 4 Reels across 2 platforms), ₹65,000/month for Scale Engine (20 posts + 8–10 Reels + shoot day), and ₹1,10,000/month for Market Leader.",
+          "Monthly retainers start at ₹35,000/month for Growth Engine (12 posts and 4 Reels across 2 platforms), ₹65,000/month for Scale Engine (20 posts, 8 to 10 Reels, and a shoot day), and ₹1,10,000/month for Market Leader.",
       },
       {
         id: "faq-sm-2",
         number: "02",
         question: "What do you need from us to start?",
         answer:
-          "A short 20-minute onboarding brief and access to your social accounts. We audit your feed, build the 30-day calendar, and handle production from there.",
+          "A short 20-minute onboarding brief and access to your social accounts. We audit your feed, prepare the 30-day calendar, and coordinate production from there.",
       },
       {
         id: "faq-sm-3",
         number: "03",
         question: "Do you shoot content or only design graphics?",
         answer:
-          "Both. Our in-house production team shoots Reels, product/food visuals, and founder clips, alongside designing high-save carousels and brand graphics.",
+          "Our in-house production team shoots Reels, product and food photography, and founder clips alongside designing carousels and brand graphics.",
       },
       {
         id: "faq-sm-4",
         number: "04",
         question: "Can you manage comments and DMs?",
         answer:
-          "Yes. Active comment replies and DM lead-triage are built into our Scale Engine and Market Leader tiers so warm prospects never wait.",
+          "Active comment replies and DM enquiry handling are included in our Scale Engine and Market Leader packages so incoming questions get answered promptly.",
       },
       {
         id: "faq-sm-5",
         number: "05",
         question: "Which platforms do you manage?",
         answer:
-          "We specialize in Instagram, Facebook, LinkedIn, and YouTube Shorts, and tailor content formats natively for each platform's algorithm.",
+          "We work primarily across Instagram, Facebook, LinkedIn, and YouTube Shorts, adapting formats to suit each channel.",
       },
       {
         id: "faq-sm-6",
         number: "06",
         question: "When do we see measurable results?",
         answer:
-          "Reach, saves, and profile visits typically lift within the first 30–60 days, with compounding follower growth and inbound enquiries by day 90.",
+          "Reach, saves, and profile visits typically improve within the first 30 to 60 days, while consistent follower growth and inbound enquiries strengthen by day 90.",
       },
     ],
   },
@@ -550,7 +550,7 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
     eyebrow: "FREE CUSTOM PROPOSAL & SOCIAL AUDIT",
     headline: "Ready to turn social into revenue?",
     subline:
-      "Get a free 30-day social media plan and custom proposal tailored to your brand. No lock-in, no pressure—we reply within one working day.",
+      "Request a free 30-day social media plan and custom proposal for your brand. No lock-in, and we reply within one working day.",
     ctaLabel: "Send Me a Proposal",
     whatsappPrefill:
       "Hi The Digital Pillar, please send me a custom proposal and free social audit for my brand.",
@@ -560,18 +560,18 @@ export const SOCIAL_MEDIA_MARKETING_DATA: ServiceData = {
 export const PERFORMANCE_MARKETING_DATA: ServiceData = {
   slug: "performance-marketing",
   name: "Performance Marketing",
-  metaTitle: "Performance Marketing Agency | The Digital Pillar",
+  metaTitle: "Performance Marketing Agency in Pune",
   metaDescription:
-    "Data-driven performance marketing agency in Pune & India. Cut cost per lead, scale ROAS, and turn ad spend into measurable revenue across Google and paid channels.",
+    "Performance marketing agency in Pune & India. Cut wasted ad spend, fix conversion tracking, and lower cost per acquisition across Google and Meta.",
   hero: {
     tag: "PERFORMANCE MARKETING AGENCY",
-    titleLine1: "Performance marketing",
-    titleLine2: "that scales ROI.",
-    headlineHighlight: "scales ROI.",
+    titleLine1: "Scale winning ads.",
+    titleLine2: "Lower cost per sale.",
+    headlineHighlight: "cost per sale",
     subtitle:
-      "Paid acquisition and CRO built around lower cost per lead and predictable ROAS.",
+      "Paid search and social campaigns built for qualified leads and stronger ROAS.",
     bannerImage: "/images/service-template/hero-discs.jpg",
-    bannerAlt: "Performance marketing precision optics",
+    bannerAlt: "Performance marketing campaign showcase",
     primaryCtaLabel: "Get a free ad audit",
     secondaryCtaLabel: "See client results",
     layout: "stacked-right",
@@ -617,16 +617,16 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
     repeat: 6,
   },
   subServices: {
-    eyebrow: "DATA-BACKED PERFORMANCE SERVICES",
-    headline: "Data-Backed Performance Marketing Services",
+    eyebrow: "CHANNELS WE MANAGE",
+    headline: "Paid Media Services Focused on Cost Per Acquisition",
     subtitle:
-      "We offer a comprehensive suite of performance marketing services across every major ad network to help your business capture ready buyers and achieve its marketing goals.",
+      "We manage campaigns across search, shopping, and paid social so every rupee is tracked against actual leads and purchases.",
     items: [
       {
         title: "Search Advertising",
         icon: "search",
         description:
-          "Capture high-intent search traffic with relevant and well-written search ad campaigns built to convert ready buyers.",
+          "Reach buyers actively searching for your products or services on Google with tightly grouped keywords and clean landing pages.",
         platforms: ["Google Ads", "Yahoo!", "Bing"],
         badge: "High Intent",
       },
@@ -634,7 +634,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         title: "Display Advertising",
         icon: "display",
         description:
-          "Expand your reach with visually compelling display ads and banner placements via relevant premium website networks.",
+          "Keep your brand visible across relevant publisher sites and placements with clear display banners and frequency caps.",
         platforms: ["Google Ads", "Programmatic"],
         badge: "Awareness",
       },
@@ -642,7 +642,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         title: "Social Media Advertising",
         icon: "social",
         description:
-          "Engage your audience on high-velocity platforms like Facebook, Instagram, LinkedIn, and more with scroll-stopping ad creatives.",
+          "Reach specific buyer segments on Facebook, Instagram, and LinkedIn with direct video hooks and offer testing.",
         platforms: ["Meta", "Instagram", "LinkedIn"],
         badge: "Direct Response",
       },
@@ -650,7 +650,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         title: "Remarketing & Retargeting",
         icon: "remarketing",
         description:
-          "Engage repeat visitors, abandoned cart shoppers, and warm prospects across touchpoints to convert them into paying customers.",
+          "Bring back recent site visitors, incomplete checkouts, and warm enquiries across channels until they book or buy.",
         platforms: ["Google Ads", "Meta", "LinkedIn"],
         badge: "High ROAS",
       },
@@ -658,7 +658,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         title: "Shopping & Performance Max",
         icon: "shopping",
         description:
-          "Promote your products effectively with shopping ads and automated Performance Max campaigns designed to drive sales.",
+          "Keep product feeds accurate, segment SKU margins cleanly, and guide automated Shopping and Performance Max budgets.",
         platforms: ["Google Shopping", "Meta Catalog"],
         badge: "Ecommerce",
       },
@@ -666,7 +666,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         title: "Mobile Advertising",
         icon: "mobile",
         description:
-          "Reach your audience on the go with mobile-optimized advertising strategies and app install campaigns across top app stores.",
+          "Drive mobile app installs and re-engagement campaigns tracked against post-install actions rather than raw downloads.",
         platforms: ["Google Play", "App Store"],
         badge: "Installs & LTV",
       },
@@ -674,7 +674,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         title: "Video Advertising",
         icon: "video",
         description:
-          "Harness the power of video to create engaging and memorable ads that stop the scroll and drive measurable customer action.",
+          "Run short YouTube and Reels video ads structured around a clear problem, product demonstration, and direct offer.",
         platforms: ["YouTube Ads", "Meta Reels"],
         badge: "High Engagement",
       },
@@ -682,68 +682,68 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Built to lower your cost per customer",
+    headline: "Practical control over your advertising spend",
     cards: [
       {
         title: "Wasted spend audit",
         description:
-          "Pinpoint leaking campaigns, broken tracking, and weak landing pages before scaling.",
+          "Find leaking ad sets, irrelevant search terms, and tracking gaps before increasing daily budgets.",
       },
       {
-        title: "Full-funnel architecture",
+        title: "Clean campaign structure",
         description:
-          "High-intent Google Search, shopping, and retargeting built to convert ready buyers.",
+          "Separate prospecting, search intent, and remarketing budgets so performance is never disguised in blended averages.",
       },
       {
-        title: "High-CTR ad creative",
+        title: "Regular creative updates",
         description:
-          "Scroll-stopping copy, hooks, and landing angles tested weekly for lower CPA.",
+          "New hooks, static angles, and landing page copy rotated weekly before ad fatigue pushes CPMs up.",
       },
       {
-        title: "Weekly ROAS optimisation",
+        title: "Honest weekly reporting",
         description:
-          "Cut losing ad sets fast, scale winners, and track every rupee of return.",
+          "See actual cost per lead, qualified pipeline, and return on ad spend in plain numbers.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "One number runs everything.",
-    body: "Impressions don't pay bills. We manage every campaign against your cost per lead, cost per acquisition, and net return—so your ad budget compounds into real revenue.",
+    eyebrow: "OUR APPROACH",
+    methodName: "Paid Acquisition Management",
+    headline: "Every rupee tracked against a sale or enquiry.",
+    body: "High click counts can make an account look busy while losing money. We tie ad platforms back to verified leads and purchases, fix broken tracking early, and shift budget toward campaigns your sales team confirms are working.",
     oldWay: {
       label: "MOST AGENCIES",
-      text: "Chase vanity clicks, recycle stale ads, and hide true acquisition costs.",
+      text: "Focus on cheap clicks, leave stale ads running, and report broad averages.",
     },
     ourWay: {
       label: "OUR WAY",
-      text: "Clean server-side tracking, weekly creative testing, and transparent ROAS reporting.",
+      text: "Verify server-side tracking first, refresh ad creative weekly, and measure campaigns by acquisition cost.",
     },
   },
   valueProposition: {
-    headline: "One number runs everything.",
+    headline: "Accountability from the first rupee spent.",
     card1: {
-      title: "Wasted spend audit & build",
-      description: "Clean tracking and structure built to win on cost per result.",
+      title: "Tracking & spend audit",
+      description: "Fix attribution gaps and pause unproductive keywords early.",
     },
     card2: {
-      title: "Weekly ROAS optimisation",
-      description: "Cut what loses, scale what wins, report every rupee.",
+      title: "Weekly budget adjustments",
+      description: "Pause underperforming ad sets and move spend toward winners.",
       imageSrc: "/images/service-template/card-glass.jpg",
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
       metric: "4.5X",
       metricLabel: "Average ROAS",
-      title: "Growth Delivered",
+      title: "Measured Return",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   process: {
     eyebrow: "OUR PROCESS",
-    headline: "A Predictable 6-Step Process to Scale ROAS",
+    headline: "Six Practical Steps From Account Audit to Profitable Spend",
     subtitle:
-      "A battle-tested performance marketing sprint from initial account audit to automated server-side attribution and profitable daily scale.",
+      "We inspect historical performance, repair conversion tracking, launch tested creative angles, and monitor daily spend efficiency.",
     ctaText: "Get a free ad audit",
     ctaHref: "#service-booking-form",
     steps: [
@@ -752,56 +752,56 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         icon: "audit",
         title: "Wasted Spend & Account Audit",
         description:
-          "We dissect historical ad spend, tracking attribution leaks, pixel health, and competitor ad creatives to uncover immediate cost-saving and growth wins.",
-        outcome: "Zero Budget Leakage",
+          "We review historical ad spend, tracking leaks, pixel health, and competitor messaging to spot immediate cost savings.",
+        outcome: "Reduced Budget Leakage",
       },
       {
         number: "02",
         icon: "tracking",
         title: "Server-Side CAPI & Tracking",
         description:
-          "Set up bulletproof first-party data capture, Meta Conversions API (CAPI), Google Enhanced Conversions, and GA4 event mapping so algorithms optimize on real revenue.",
-        outcome: "100% Attribution Precision",
+          "We configure first-party data capture, Meta Conversions API (CAPI), Google Enhanced Conversions, and GA4 events so optimization matches actual sales.",
+        outcome: "Reliable Attribution",
       },
       {
         number: "03",
         icon: "creative",
-        title: "High-Converting Creative Engine",
+        title: "Creative & Angle Testing",
         description:
-          "We script, shoot, and design scroll-stopping video hooks, UGC reels, static banners, and conversion-focused landing page angles tested weekly.",
-        outcome: "2X–4X Higher Ad CTR",
+          "Our team scripts, shoots, and designs video hooks, UGC reels, static banners, and landing page variations tested every week.",
+        outcome: "2X to 4X Higher Ad CTR",
       },
       {
         number: "04",
         icon: "launch",
-        title: "Full-Funnel Campaign Architecture",
+        title: "Funnel Campaign Setup",
         description:
-          "Deploy isolated campaign structures across high-intent Google Search, Meta prospecting, Shopping, and dynamic retargeting to capture ready buyers.",
-        outcome: "Predictable Lead Velocity",
+          "We separate high-intent Google Search, Meta prospecting, Shopping, and remarketing so each stage gets the right message.",
+        outcome: "Steady Lead Volume",
       },
       {
         number: "05",
         icon: "optimize",
-        title: "Daily Bid & ROAS Micro-Optimization",
+        title: "Daily Bid & Keyword Hygiene",
         description:
-          "We ruthlessly pause losing ad sets, rotate creative angles before ad fatigue strikes, prune negative keywords, and fine-tune bidding algorithms daily.",
-        outcome: "Lowest Cost Per Lead",
+          "We pause losing ad sets quickly, rotate creative before fatigue raises costs, and prune irrelevant search terms daily.",
+        outcome: "Lower Cost Per Lead",
       },
       {
         number: "06",
         icon: "scale",
-        title: "Compounding Scale & Live Dashboards",
+        title: "Gradual Budget Scaling",
         description:
-          "Scale winning campaigns aggressively while preserving strict CPA and ROAS profit guardrails. Track every rupee via transparent 24/7 live dashboards.",
-        outcome: "Compounding Revenue Growth",
+          "As acquisition costs hold steady, we expand winning campaigns responsibly and share live performance dashboards.",
+        outcome: "Predictable Growth",
       },
     ],
   },
   framework: {
-    tag: "HOW WE WORK",
-    headline: "How we work",
+    tag: "OUR WORKFLOW",
+    headline: "How campaigns are managed",
     description:
-      "Four focused steps from wasted-spend audit to profitable scale.",
+      "Four clear stages from historical audit to responsible budget scaling.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step process from audit to scale",
     ctaText: "Get a free ad audit",
@@ -809,23 +809,23 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
     steps: [
       {
         number: "01",
-        title: "Audit",
-        description: "Inspect historical spend, pixel attribution, and funnel drop-offs.",
+        title: "Audit the Account",
+        description: "Review past spend, pixel events, search terms, and landing page drop-offs.",
       },
       {
         number: "02",
-        title: "Build",
-        description: "Restructure high-intent campaigns and server-side conversion tracking.",
+        title: "Fix Tracking & Structure",
+        description: "Set up server-side conversions and separate prospecting from remarketing.",
       },
       {
         number: "03",
-        title: "Test",
-        description: "Launch fresh creative hooks and offers to find winning setups fast.",
+        title: "Test New Creative",
+        description: "Rotate video hooks and offers weekly to find ads buyers actually respond to.",
       },
       {
         number: "04",
-        title: "Scale",
-        description: "Shift budget into proven winners while holding target CPA.",
+        title: "Reallocate Budget",
+        description: "Move daily spend toward proven campaigns while keeping CPA within target.",
       },
     ],
   },
@@ -861,7 +861,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
   featuredWork: {
     layout: "phone-scroll",
     tag: "CAMPAIGN RESULTS",
-    headline: "Campaigns built for ROI",
+    headline: "Campaigns measured by return",
     subtitle: "Real estate and D2C product acquisition campaigns across India.",
     items: [
       {
@@ -948,7 +948,7 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         number: "01",
         question: "How does performance marketing differ from regular digital ads?",
         answer:
-          "Every campaign is tied directly to measurable leads, sales, and ROAS—not clicks or impressions.",
+          "Every campaign is measured by qualified leads, sales, and ROAS rather than clicks or impressions.",
       },
       {
         id: "faq-pm-2",
@@ -962,21 +962,21 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
         number: "03",
         question: "How soon do campaigns start generating leads?",
         answer:
-          "Tracking and campaigns go live in week one, with CPA optimisation compounding over 30 to 90 days.",
+          "Tracking repairs and initial campaigns launch in the first week, while bid and creative testing settle into steady acquisition costs across 30 to 90 days.",
       },
       {
         id: "faq-pm-4",
         number: "04",
         question: "Do you handle ad creative and landing page CRO?",
         answer:
-          "Yes. Ad copy, video hooks, static creatives, and landing page conversion fixes are all included.",
+          "Ad copy, video hooks, static designs, and landing page conversion recommendations are handled directly as part of the retainer.",
       },
       {
         id: "faq-pm-5",
         number: "05",
         question: "Is ad spend separate, and do we own the account?",
         answer:
-          "Yes. Media spend goes directly to the ad platforms, and you keep 100% account ownership.",
+          "Your media budget is paid directly to Google and Meta from your own billing method, and you retain full admin ownership of every ad account and pixel.",
       },
     ],
   },
@@ -993,9 +993,9 @@ export const PERFORMANCE_MARKETING_DATA: ServiceData = {
 export const LOCAL_SEO_DATA: ServiceData = {
   slug: "local-seo",
   name: "GMB and Local SEO",
-  metaTitle: "Google Business Profile & Local SEO | The Digital Pillar",
+  metaTitle: "Google Business Profile & Local SEO in Pune",
   metaDescription:
-    "We get your business to the top of the local map and search, so people nearby already looking for what you offer walk in, call, and book.",
+    "Rank in Google Map Pack and local search in Pune with Google Business Profile optimization, local citations, and review systems built for calls and walk-ins.",
   hero: {
     tag: "GOOGLE BUSINESS AND LOCAL SEO",
     titleLine1: "Be the first name",
@@ -1040,7 +1040,7 @@ export const LOCAL_SEO_DATA: ServiceData = {
       { value: "No lock-in", label: "no setup traps, cancel anytime" },
     ],
     postureNote:
-      "First step: Free local ranking check • Built for clinics, restaurants, salons, stores, and multi-location brands.",
+      "Start with a live local ranking check for clinics, restaurants, salons, stores, and multi-location brands.",
   },
   marquee: {
     text: "GOOGLE BUSINESS & LOCAL SEO",
@@ -1048,51 +1048,51 @@ export const LOCAL_SEO_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Built to win the top three map spots",
+    headline: "Show up when nearby buyers search",
     cards: [
       {
         title: "Profile optimisation",
         description:
-          "Your Google Business profile fully built, categorised, and tuned to rank.",
+          "Your Google Business Profile organized with accurate categories, services, and local photos.",
       },
       {
         title: "Local SEO",
         description:
-          "Your site and listings set up so Google trusts you for your area and service.",
+          "On-site location pages and consistent directory listings so search engines trust your service area.",
       },
       {
         title: "Reviews engine",
         description:
-          "A simple system to get more real five star reviews from happy customers.",
+          "Simple post-visit prompts that encourage satisfied customers to leave authentic Google reviews.",
       },
       {
         title: "Posts and photos",
         description:
-          "Regular updates on your profile that keep it active and climbing.",
+          "Regular photo uploads and Google updates that keep your listing active in local search.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
+    eyebrow: "LOCAL SEARCH APPROACH",
+    methodName: "Local Map & Search Optimization",
     headline: "Found first, chosen first.",
-    body: "Most local customers never scroll past the top three results on the map. We get you into that top three for the searches that bring real customers, then keep you there with reviews and fresh activity.",
+    body: "Most local buyers click one of the top three results on the map without scrolling further. We strengthen your Google Business Profile, clean up local citations, and set up review workflows so nearby customers call or visit you first.",
     oldWay: {
       label: "MOST PROVIDERS",
-      text: "Set up the profile once and leave it.",
+      text: "Claim the listing once and leave it untouched.",
       points: [
-        "Stale photos, outdated hours, and wrong service categories",
-        "No systematic process to gather real 5-star customer reviews",
-        "Risky keyword-stuffing or fake review tactics that trigger suspensions",
+        "Old photos, inaccurate hours, and broad service categories",
+        "No simple habit for requesting authentic customer reviews",
+        "Keyword-stuffed business names that risk account suspension",
       ],
     },
     ourWay: {
       label: "OUR WAY",
-      text: "A profile that stays active, a steady flow of real reviews, and monthly reporting on calls and directions.",
+      text: "An active profile, steady customer reviews, and monthly reporting on phone calls and direction clicks.",
       points: [
-        "Clean Google-compliant category, citation, and on-site local signals",
-        "Automated WhatsApp & QR review flow for happy customers",
-        "Tracked monthly reporting on map views, calls, and direction clicks",
+        "Guideline-safe categories, local citations, and area signals",
+        "Automated WhatsApp and QR review links for recent customers",
+        "Clear tracking for map views, calls, and direction requests",
       ],
     },
     guardrails: {
@@ -1108,26 +1108,26 @@ export const LOCAL_SEO_DATA: ServiceData = {
     headline: "Found first, chosen first.",
     card1: {
       title: "Profile & Local SEO",
-      description: "Full Google Business optimisation and local trust signals.",
+      description: "Google Business cleanup, categories, and consistent local citations.",
     },
     card2: {
       title: "Reviews Engine",
-      description: "Real five-star reviews and active profile updates.",
+      description: "Steady authentic customer reviews and fresh profile updates.",
       imageSrc: "/images/service-template/card-glass.jpg",
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
       metric: "+85%",
       metricLabel: "5-Star Reviews",
-      title: "Growth Delivered",
+      title: "Local Visibility",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "LOCAL SEO PROCESS",
+    headline: "How local rankings improve",
     description:
-      "Four clean steps from ranking audit to holding the top map pack.",
+      "Four practical steps from map visibility audit to steady phone and walk-in traffic.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step process from ranking check to holding the top",
     ctaText: "Get a free local ranking check",
@@ -1136,22 +1136,22 @@ export const LOCAL_SEO_DATA: ServiceData = {
       {
         number: "01",
         title: "Ranking check",
-        description: "We see where you show up today for your key local searches.",
+        description: "Measure where your listing currently appears across target suburbs and keywords.",
       },
       {
         number: "02",
         title: "Fix and optimise",
-        description: "Profile, categories, listings, and on site local signals.",
+        description: "Update categories, services, citations, and on-site location signals.",
       },
       {
         number: "03",
         title: "Build reviews",
-        description: "We set up the system that brings in steady, real reviews.",
+        description: "Put a clean QR and WhatsApp review workflow in place for daily customers.",
       },
       {
         number: "04",
-        title: "Hold the top",
-        description: "Regular posts, photos, and reporting to keep the ranking.",
+        title: "Maintain momentum",
+        description: "Publish regular photos and updates while monitoring calls and map clicks.",
       },
     ],
   },
@@ -1261,13 +1261,13 @@ export const LOCAL_SEO_DATA: ServiceData = {
         number: "02",
         question: "Do you handle the reviews too?",
         answer:
-          "Yes. We set up the system and the templates. You stay fully within Google rules.",
+          "We set up compliant QR and post-visit message prompts along with reply templates so happy customers review naturally within Google policies.",
       },
       {
         id: "faq-local-3",
         number: "03",
-        question: "I have more than one location. Can you do all of them?",
-        answer: "Yes, we rank multiple locations.",
+        question: "I have more than one location. Can you manage all of them?",
+        answer: "Multi-location businesses are managed together under unified category standards and branch-level reporting.",
       },
       {
         id: "faq-local-4",
@@ -1298,16 +1298,16 @@ export const LOCAL_SEO_DATA: ServiceData = {
 export const UGC_DATA: ServiceData = {
   slug: "ugc",
   name: "AI UGC",
-  metaTitle: "AI UGC Ad Content Engine | The Digital Pillar",
+  metaTitle: "AI UGC Video Ads for Paid Social",
   metaDescription:
-    "AI UGC ad creatives that sell, made at the speed you need. Human-checked AI UGC built for paid ads and feed.",
+    "Human-reviewed AI UGC video ads built for Meta and Reels creative testing. Fast turnaround, multiple hooks, and full commercial usage rights.",
   hero: {
     tag: "AI UGC",
-    titleLine1: "AI UGC built for ROAS,",
-    titleLine2: "not vanity views.",
-    headlineHighlight: "built for ROAS,",
+    titleLine1: "Creator-style video ads",
+    titleLine2: "made fast for paid testing.",
+    headlineHighlight: "paid testing.",
     subtitle:
-      "Performance-engineered AI UGC ads and human-checked takes built around hooks, CPA, and rapid split-testing—so your paid social never hits creative fatigue.",
+      "Human-reviewed AI UGC video variations with strong opening hooks so your paid social teams always have fresh ads to test.",
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "AI UGC performance ads",
     primaryCtaLabel: "Get a free AI UGC audit",
@@ -1341,10 +1341,10 @@ export const UGC_DATA: ServiceData = {
       { value: "250+", label: "vetted creators in network" },
       { value: "4.2X", label: "cold audience ROAS delivered" },
       { value: "3.8X", label: "higher ad click-through rate" },
-      { value: "48–72h", label: "AI takes (10–14d creator shoots)" },
+      { value: "48 to 72h", label: "AI takes (10 to 14d creator shoots)" },
     ],
     postureNote:
-      "First step: Free UGC & hook audit • Choose real creators, AI Creative Factory speed, or a hybrid testing mix.",
+      "Start with a complimentary UGC and hook review. Choose creator shoots, AI presenter variations, or a combined test mix.",
   },
   marquee: {
     text: "AI UGC PERFORMANCE CREATIVE",
@@ -1352,40 +1352,40 @@ export const UGC_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Built for ROAS and creative testing",
+    headline: "Fresh creative testing formats for paid social",
     pricePosture: {
-      label: "FREE CONTENT PLAN FIRST",
+      label: "INITIAL CONTENT PLAN",
       detail:
-        "We map the first hooks and angles for your product at no cost. Fixed batch packs available for shot UGC and generated UGC.",
+        "We map the first hooks and angles for your product upfront. Fixed batch packs are available for both filmed UGC and AI presenter takes.",
     },
     cards: [
       {
         title: "Creator UGC",
         description:
-          "Real people, real voices, shot in the native style that performs on feed and in ads.",
+          "Real creators filming product demos and honest reactions suited to organic feeds and paid placements.",
       },
       {
         title: "Generated UGC",
         description:
-          "Creator style video produced without a shoot, for when you need volume fast.",
+          "Fast presenter-led video variations produced when your media team needs extra hooks between shoots.",
       },
       {
         title: "Ad ready cuts",
         description:
-          "Every piece delivered in the sizes and lengths your ads and feed need.",
+          "Edited exports sized for Reels, Stories, feed placements, and YouTube Shorts with clean safe zones.",
       },
       {
         title: "Hooks and scripts",
         description:
-          "We write the openings that decide whether the video gets watched.",
+          "Multiple 3-second opening lines written around buyer objections so you can split-test directly.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "Never run out of content.",
-    body: "The brands that win online test a lot of content. We give you a steady supply of creator style pieces, shot or generated, so your ads and feed always have fresh angles to run and nothing goes stale.",
+    eyebrow: "CREATIVE TESTING PIPELINE",
+    methodName: "Multi-Hook UGC Production",
+    headline: "Keep winning ad angles fresh before fatigue hits.",
+    body: "Ad performance slows down quickly when the same few videos run for months. We maintain a steady pipeline of filmed creator clips and AI-assisted hook variations so your media buyers always have new openings to test.",
     oldWay: {
       label: "THE USUAL",
       text: "One expensive shoot, a handful of videos, and months before the next batch.",
@@ -1405,7 +1405,7 @@ export const UGC_DATA: ServiceData = {
       ],
     },
     guardrails: {
-      title: "CHECKED BY A PERSON — WHAT NEVER SHIPS",
+      title: "CHECKED BY A PERSON: WHAT NEVER SHIPS",
       items: [
         "Uncanny lip-sync or stiff robotic voice delivery.",
         "Generic claims that violate Meta or Google ad policies.",
@@ -1428,15 +1428,15 @@ export const UGC_DATA: ServiceData = {
     card3: {
       metric: "3.8X",
       metricLabel: "Higher Ad CTR",
-      title: "Growth Delivered",
+      title: "Testing Output",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "UGC PRODUCTION WORKFLOW",
+    headline: "How batches are produced",
     description:
-      "Four tight stages from hook selection to testing what wins.",
+      "Four clear steps from selecting ad angles to rotating top-performing hooks.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step UGC workflow",
     ctaText: "Get a free content plan",
@@ -1444,27 +1444,27 @@ export const UGC_DATA: ServiceData = {
     steps: [
       {
         number: "01",
-        title: "Plan",
+        title: "Plan the Hooks",
         description:
-          "We pick the angles, hooks, and formats worth producing for your product.",
+          "We choose product angles, opening lines, and visual formats suited to your ad account.",
       },
       {
         number: "02",
-        title: "Produce",
+        title: "Shoot or Generate",
         description:
-          "Our creators shoot it, or we generate it, based on speed and budget.",
+          "Depending on timing and budget, we film with creators or generate presenter takes cleanly.",
       },
       {
         number: "03",
-        title: "Deliver",
+        title: "Edit and Check",
         description:
-          "Edited, captioned, and sized for every place you will run it.",
+          "Every clip is cut with real product footage, captions, and aspect ratios checked by an editor.",
       },
       {
         number: "04",
-        title: "Learn",
+        title: "Review Ad Data",
         description:
-          "We see what performed and produce more of what works.",
+          "Thumbstop rate and cost per click guide the next set of variations we produce.",
       },
     ],
   },
@@ -1500,8 +1500,8 @@ export const UGC_DATA: ServiceData = {
   featuredWork: {
     layout: "phone-scroll",
     tag: "AI UGC REELS",
-    headline: "Ads & reels built to convert",
-    subtitle: "Inspect the hooks, pacing, and formats we run for paid social and feed.",
+    headline: "Ad variations for creative testing",
+    subtitle: "Look through the opening hooks, pacing, and formats we run for paid social.",
     items: [
       {
         id: "ugc-hook-a",
@@ -1516,7 +1516,7 @@ export const UGC_DATA: ServiceData = {
         poster: videos.aQovaAiEditsBatch4?.thumbnailUrl,
         href: "/services/performance-marketing",
         description:
-          "Three-second hook built to stop thumb scroll and drop cost per click on Meta.",
+          "Three-second opening hook written to catch cold feed viewers and lower Meta CPC.",
         deliverables: ["Hook Script", "Captions", "9:16 & 4:5 Cuts"],
       },
       {
@@ -1583,41 +1583,41 @@ export const UGC_DATA: ServiceData = {
         number: "01",
         question: "Is the generated content allowed on ad platforms?",
         answer:
-          "Yes, when made well. We produce it to look natural and to meet platform rules.",
+          "Platform policies permit synthetic presenter ads when they avoid misleading claims and disclose or portray realistic usage honestly. We review every cut for Meta and Google compliance.",
       },
       {
         id: "faq-ugc-2",
         number: "02",
         question: "Will people tell it is generated?",
         answer:
-          "Our generated work is made to feel like real creator content. For brands that want only real creators, we shoot with real people.",
+          "Every generated cut is checked by a human editor for natural pacing, pronunciation, and real product footage. When physical touch or unboxing is essential, we shoot with real creators instead.",
       },
       {
         id: "faq-ugc-3",
         number: "03",
         question: "How fast can I get content?",
         answer:
-          "Generated pieces turn around in days. Shot content depends on the plan.",
+          "AI-assisted ad batches usually turn around within 48 to 72 hours, while live creator shoots depend on shipping and creator scheduling (typically 10 to 14 days).",
       },
       {
         id: "faq-ugc-4",
         number: "04",
         question: "Do you write the scripts?",
-        answer: "Yes, hooks and scripts are included.",
+        answer: "Scriptwriting and 3 to 4 interchangeable opening hooks per concept are included.",
       },
       {
         id: "faq-ugc-5",
         number: "05",
         question: "Can I use these for paid ads?",
-        answer: "Yes, everything is delivered ad ready.",
+        answer: "Every file arrives sized for Meta, Reels, and YouTube Shorts with full commercial ad usage rights.",
       },
     ],
   },
   close: {
     eyebrow: "FREE UGC AUDIT",
-    headline: "Ready to scale winning UGC?",
+    headline: "Keep fresh creative moving through your ad account.",
     subline:
-      "We audit your current ad creatives, map 3–4 new hook angles, and recommend the right mix of creator shoots and AI takes. Free 20-minute call, no pitch.",
+      "We review your existing ads, outline 3 to 4 fresh hook angles, and suggest where creator shoots or AI takes fit best.",
     ctaLabel: "Get a free UGC audit",
     whatsappPrefill: "Hi The Digital Pillar, I'd like a free UGC audit.",
   },
@@ -1626,9 +1626,9 @@ export const UGC_DATA: ServiceData = {
 export const PERSONAL_BRANDING_DATA: ServiceData = {
   slug: "personal-branding",
   name: "Personal Branding",
-  metaTitle: "Personal Branding for Founders & Experts | The Digital Pillar",
+  metaTitle: "Personal Branding Agency for Founders",
   metaDescription:
-    "Become the name they already trust. We build your authority on LinkedIn and Instagram with content in your voice so opportunities come to you.",
+    "LinkedIn and Instagram personal branding for founders and executives in Pune. Voice-capture interviews, Reels, and profile optimization built for inbound leads.",
   hero: {
     tag: "PERSONAL BRANDING",
     titleLine1: "Become the name",
@@ -1684,56 +1684,56 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Authority that brings inbound",
+    headline: "Clear founder positioning and consistent publishing",
     pricePosture: {
-      label: "ZERO-PRESSURE FIRST STEP",
+      label: "STARTING POINT",
       detail:
-        "Start with a free 20-minute positioning call. We map your angle and voice before you commit to a monthly partnership.",
+        "Begin with a 20-minute positioning call. We clarify your messaging angle and voice before you commit to a monthly partnership.",
     },
     cards: [
       {
         title: "Positioning",
         description:
-          "The clear angle that makes you the obvious choice in your field.",
+          "Define the specific industry point of view that helps buyers remember your experience.",
       },
       {
         title: "Content engine",
         description:
-          "Posts and videos in your voice, written and produced for you every week.",
+          "LinkedIn posts and short videos written and produced weekly from your own ideas.",
       },
       {
         title: "Profile build",
         description:
-          "Your LinkedIn and Instagram rebuilt to convert visitors into followers and leads.",
+          "Updated LinkedIn and Instagram bios, pinned posts, and enquiry links so profile visitors know how to reach you.",
       },
       {
         title: "Ghost support",
         description:
-          "We handle the writing and posting so you only spend minutes, not hours.",
+          "Drafting, editing, design, and scheduling handled so your weekly commitment stays minimal.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
+    eyebrow: "FOUNDER VOICE PROCESS",
+    methodName: "Interview-Based Ghostwriting & Video",
     headline: "Your voice, without the time it takes.",
-    body: "You do not have the hours to post every day, and generic content will not build trust. We learn your voice and your story, then run the whole engine for you, so you show up as the expert without it eating your week.",
+    body: "Most founders have decades of real operating lessons in their heads, just not two hours a day to write them down. We interview you in short sessions, write in your own phrasing, and publish consistently once you approve.",
     oldWay: {
       label: "DOING IT YOURSELF",
-      text: "A burst of posts, then the business takes over and you go quiet.",
+      text: "A burst of posts, then client work gets busy and the page goes quiet.",
       points: [
-        "Generic AI-sounding posts that sound nothing like you",
-        "Inconsistent presence whenever client work gets busy",
-        "No profile conversion funnel turning views into calls",
+        "Generic templates that could belong to anyone in your industry",
+        "Weeks of silence whenever delivery or travel spikes",
+        "High views that never guide visitors toward contacting you",
       ],
     },
     ourWay: {
       label: "OUR WAY",
-      text: "A consistent voice, posted for you every week, building authority that compounds.",
+      text: "Short bi-weekly interviews turned into steady weekly writing and video that sound unmistakably like you.",
       points: [
-        "Short voice-capture interviews so every word sounds like you",
-        "Full approval before anything goes live",
-        "LinkedIn & Instagram profiles rebuilt to turn visitors into enquiries",
+        "Recorded voice interviews capture your real stories and tone",
+        "You approve every draft and video before it goes live",
+        "LinkedIn and Instagram profiles updated to support inbound DMs and calls",
       ],
     },
   },
@@ -1741,26 +1741,26 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
     headline: "Your voice, without the time it takes.",
     card1: {
       title: "Positioning & Voice Capture",
-      description: "Your angle and real expertise, captured in minutes.",
+      description: "Real business opinions and experience captured in short interviews.",
     },
     card2: {
       title: "Weekly Content Engine",
-      description: "Posts, videos, and profile build that compound inbound.",
+      description: "Written posts, Reels, and profile updates working steadily each week.",
       imageSrc: "/images/service-template/card-glass.jpg",
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
       metric: "100K",
       metricLabel: "Followers Built",
-      title: "Authority Delivered",
+      title: "Founder Credibility",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "FOUNDER WORKFLOW",
+    headline: "How founder content gets made",
     description:
-      "Four calm, founder-friendly steps from positioning to steady inbound.",
+      "Four calm steps designed around busy executive calendars.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step personal branding workflow",
     ctaText: "Book a free positioning call",
@@ -1769,22 +1769,22 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
       {
         number: "01",
         title: "Positioning call",
-        description: "We find your angle, your audience, and the proof that backs you.",
+        description: "We clarify who you want reaching out and which topics reinforce your credibility.",
       },
       {
         number: "02",
         title: "Voice capture",
-        description: "A short session that lets us write exactly as you speak.",
+        description: "A 30-minute conversation every two weeks gives us raw material in your natural cadence.",
       },
       {
         number: "03",
         title: "Produce and post",
-        description: "Weekly content written, designed, and published for you.",
+        description: "Posts, carousels, and short videos edited, approved by you, and published weekly.",
       },
       {
         number: "04",
-        title: "Grow inbound",
-        description: "We tune to what lands and build toward steady enquiries.",
+        title: "Track inbound response",
+        description: "We monitor profile visits, saves, and direct enquiries to refine topic selection.",
       },
     ],
   },
@@ -1794,7 +1794,7 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
     metric: "0 to 100K",
     metricLabel: "Organic followers built in 6 months",
     summary:
-      "Built an organic personal brand and founder video engine from scratch — growing Manish Pinjani from 0 to 100K followers in 6 months and anchoring industry authority across Pune.",
+      "Built an organic personal brand and founder video series from scratch, growing Manish Pinjani from 0 to 100K followers in 6 months across Pune.",
     sectorsLine: "Hospitality Founders, SaaS & Tech Executives, Doctors, Coaches & Consultants",
     industryTabs: [
       {
@@ -1825,13 +1825,13 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
     items: [
       {
         id: "pb-reel-20",
-        title: "Founder Narrative & Authority Deep-Dive",
+        title: "Founder Perspective & Authority Video",
         client: "Executive Authority Series",
         category: "Founder Voice",
         metric: "4.6X Engagement",
         metricLabel: "Save & Share Lift",
         imageSrc: videos.tdpPbReel20?.thumbnailUrl || "/images/services/content-strategy.jpg",
-        imageAlt: "Founder narrative authority reel",
+        imageAlt: "Founder perspective authority reel",
         videoSrc: videos.tdpPbReel20?.videoUrl,
         poster: videos.tdpPbReel20?.thumbnailUrl,
         href: "/services/personal-branding",
@@ -1886,7 +1886,7 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
         poster: videos.tdpPbReel21?.thumbnailUrl,
         href: "/services/personal-branding",
         description:
-          "Opinion-led founder commentary designed to attract qualified DMs and inbound conversations.",
+          "Opinion-led founder videos written to prompt thoughtful DMs and qualified enquiries.",
         deliverables: ["Hook Scripting", "Motion Captions", "CTA Funnel"],
       },
       {
@@ -1955,7 +1955,7 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
         number: "03",
         question: "Will it actually sound like me?",
         answer:
-          "Yes. We capture your real voice, phrasing, and stories first—and you approve every post and reel before it goes live.",
+          "We record and study how you speak first, write from your real stories, and send every post and reel to you for approval before publishing.",
       },
       {
         id: "faq-pb-4",
@@ -1969,14 +1969,14 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
         number: "05",
         question: "Do you reply to comments and DMs?",
         answer:
-          "Yes. We can manage comment engagement and set up DM/lead-magnet workflows so profile visitors convert into booked calls.",
+          "Comment moderation and light DM routing can be included so people asking about your services receive prompt replies.",
       },
       {
         id: "faq-pb-6",
         number: "06",
         question: "When do enquiries start?",
         answer:
-          "Profile conversion lifts in weeks 2–4 once your bio and pinned proof are rebuilt. Compounding inbound enquiries typically accelerate within the first 45–90 days.",
+          "Profile conversion improves within weeks 2 to 4 once your bio and pinned proof are updated, while organic inbound enquiries usually develop between days 45 and 90.",
       },
     ],
   },
@@ -1993,9 +1993,9 @@ export const PERSONAL_BRANDING_DATA: ServiceData = {
 export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
   slug: "website-development",
   name: "Website Development",
-  metaTitle: "Website Development Built to Convert | The Digital Pillar",
+  metaTitle: "Website Development Company in Pune",
   metaDescription:
-    "A website that looks the part and brings the business. Fast, modern sites designed to turn visitors into enquiries.",
+    "Custom website development in Pune built on Next.js for fast mobile speed, clean technical SEO, and higher lead conversions.",
   hero: {
     tag: "WEBSITE DEVELOPMENT",
     titleLine1: "A website that looks the part",
@@ -2014,7 +2014,7 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
         id: "web-hero-left",
         type: "image",
         src: "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/web-design/website-work-1.webp?tr=w-1440",
-        alt: "Bespoke portfolio and digital product design",
+        alt: "Custom portfolio and digital product design",
       },
       {
         id: "web-hero-middle",
@@ -2035,94 +2035,94 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
       { value: "99/100", label: "Lighthouse speed (Royal Tasta)" },
       { value: "< 1s", label: "average load time" },
       { value: "+240%", label: "inquiry velocity (Bad House)" },
-      { value: "4–6 wks", label: "typical launch delivery" },
+      { value: "4 to 6 wks", label: "typical launch delivery" },
     ],
     postureNote:
-      "First step: Free website plan & homepage conversion review • Fixed-scope custom builds with full ownership.",
+      "Begin with a complimentary homepage conversion review. Fixed-scope custom builds with full source code ownership.",
   },
   marquee: {
-    text: "WEBSITES BUILT TO CONVERT",
+    text: "WEBSITES FOCUSED ON ENQUIRIES",
     repeat: 6,
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Designed around enquiries, not templates",
+    headline: "Clear navigation, fast mobile speed, and easy updates",
     pricePosture: {
-      label: "FREE WEBSITE PLAN FIRST",
+      label: "PROJECT PLAN FIRST",
       detail:
-        "Start with a free site structure and conversion plan. You receive a clear fixed-scope quote and launch date before any build begins.",
+        "We map your sitemap and conversion layout upfront so you have a fixed quote and launch schedule before development begins.",
     },
     cards: [
       {
         title: "Design",
         description:
-          "A clean, premium look built around your brand, not a template everyone has.",
+          "Original page layouts created around how your customers read, compare services, and request quotes.",
       },
       {
         title: "Build",
         description:
-          "Fast, mobile first pages that load quickly and work everywhere.",
+          "Clean frontend code structured for fast loading on mobile connections and reliable browser compatibility.",
       },
       {
         title: "Conversion",
         description:
-          "Every page built to guide the visitor to enquire or buy.",
+          "Logical page hierarchy, clear forms, and direct contact paths so qualified visitors take action.",
       },
       {
         title: "Launch and handover",
         description:
-          "Set live, tracked, and handed to you with full access.",
+          "Analytics and enquiry tracking configured cleanly, with full domain, repository, and CMS control handed to your team.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "Built to convert, not just to look good.",
-    body: "A pretty site that does not bring enquiries is a waste of money. We design around the single action you want visitors to take, then build it fast and clean so it loads quickly and ranks well. The look follows the goal.",
+    eyebrow: "WEB ARCHITECTURE",
+    methodName: "Conversion-Focused Web Design",
+    headline: "Good design supports usability and enquiries together.",
+    body: "Visitors leave slow or confusing websites before reading your offer. We organize clear messaging, fast mobile performance, and intuitive enquiry paths first, then dress them in a visual system that matches your positioning.",
     oldWay: {
       label: "THE USUAL (FREELANCER / TEMPLATE)",
-      text: "A slow template site that looks fine and converts no one.",
+      text: "A slow pre-built theme with heavy scripts and unclear navigation.",
       points: [
-        "Bloated themes that take 4+ seconds to load on mobile",
-        "Pretty visuals with buried calls-to-action and weak messaging",
-        "No conversion tracking or easy editing after launch",
+        "Bloated templates taking 4+ seconds to load on mobile data",
+        "Vague headlines with buried contact forms and weak proof",
+        "Fragile plugins that make routine text edits difficult after launch",
       ],
     },
     ourWay: {
       label: "OUR WAY",
-      text: "A fast, custom build designed around one action and set up to rank.",
+      text: "Clean custom code focused on speed, readability, and direct enquiries.",
       points: [
-        "Sub-second mobile performance and clean search foundations",
-        "Copy, proof, and CTA hierarchy engineered around enquiries",
-        "Full code, domain, and CMS handover with a clear guide",
+        "Sub-second page transitions and clean technical SEO markup",
+        "Structured service pages, real client proof, and prominent enquiry paths",
+        "Full code, domain, and CMS handover with simple editing documentation",
       ],
     },
   },
   valueProposition: {
-    headline: "Built to convert, not just to look good.",
+    headline: "Usability, speed, and clear messaging in one website.",
     card1: {
       title: "Custom Design & Build",
-      description: "Mobile-first pages built around your brand.",
+      description: "Mobile-first pages structured around how customers buy.",
     },
     card2: {
       title: "Conversion & Handover",
-      description: "Guided enquiry flows with full ownership.",
+      description: "Guided enquiry flows with full code ownership.",
       imageSrc: "/images/service-template/card-glass.jpg",
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
       metric: "99/100",
       metricLabel: "PageSpeed",
-      title: "Performance Delivered",
+      title: "Site Performance",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "WEB DELIVERY WORKFLOW",
+    headline: "How website builds run",
     description:
-      "Four transparent milestones from page map to live tracked handover.",
+      "Four clear milestones from sitemap planning to tracked launch handover.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step web development workflow",
     ctaText: "Get a free website plan",
@@ -2132,24 +2132,24 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
         number: "01",
         title: "Plan",
         description:
-          "We map your pages, your goal, and the action each page drives.",
+          "We map your site structure, core messaging, and the action each page supports.",
       },
       {
         number: "02",
         title: "Design",
-        description: "A premium layout in your brand, approved before we build.",
+        description: "Interactive desktop and mobile layouts reviewed and approved before engineering starts.",
       },
       {
         number: "03",
         title: "Build",
         description:
-          "Fast, mobile first, and set up for search from day one.",
+          "Clean frontend code tested for fast loading, responsive sizing, and technical SEO basics.",
       },
       {
         number: "04",
         title: "Launch",
         description:
-          "Live, tracked, and handed over with full access and a short guide.",
+          "Forms, analytics, and domain live with full repository access and an editing walkthrough.",
       },
     ],
   },
@@ -2159,14 +2159,14 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
     metric: "+240% Enquiries",
     metricLabel: "Inquiry velocity lift & 99/100 Lighthouse performance",
     summary:
-      "Replaced generic digital presence with custom, high-speed Next.js flagships that lifted enquiry velocity by 240% (Bad House) and hit 99/100 performance (Royal Tasta).",
+      "Replaced slow template websites with custom, high-speed Next.js flagships that lifted enquiry velocity by 240% (Bad House) and hit 99/100 performance (Royal Tasta).",
     sectorsLine: "Luxury Couture, Creative Studios, Agencies, Real Estate, Hospitality",
     industryTabs: [
       {
         industry: "Creative & Studios",
         client: "Bad House",
         metric: "+240% Enquiries",
-        summary: "Custom portfolio platform engineered for high-intent client inquiries.",
+        summary: "Custom portfolio website structured for direct client inquiries.",
       },
       {
         industry: "Luxury Couture",
@@ -2186,7 +2186,7 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
     layout: "laptop-scroll",
     tag: "SITES WE HAVE BUILT",
     headline: "Live digital flagships",
-    subtitle: "Inspect the live websites we designed, engineered, and launched.",
+    subtitle: "Inspect live client websites we designed, built, and launched.",
     items: [
       {
         id: "royal-tasta",
@@ -2203,7 +2203,7 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
         imageAlt: "Royal Tasta luxury bridal and groom couture website",
         deliverables: ["Custom UI", "Appointment Flow", "Sub-Second Load"],
         description:
-          "Luxury couture website built around seamless private appointment bookings.",
+          "Luxury couture website built around clear private appointment bookings.",
         span: "full",
       },
       {
@@ -2221,7 +2221,7 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
         imageAlt: "Bad House creative studio website",
         deliverables: ["Brand UI", "Kinetic Motion", "Lead Conversion"],
         description:
-          "High-impact studio flagship built to convert creative direction traffic into enquiries.",
+          "High-impact studio website structured to guide prospective clients directly to project enquiries.",
         span: "full",
       },
       {
@@ -2239,7 +2239,7 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
         imageAlt: "Prodigy Media website",
         deliverables: ["Responsive System", "Conversion Architecture", "Zero Shift"],
         description:
-          "Fast, modern agency site engineered around clear service positioning and enquiries.",
+          "Fast, responsive agency site structured around clear service positioning and enquiries.",
         span: "full",
       },
     ],
@@ -2258,49 +2258,49 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
         number: "01",
         question: "How long does a site take?",
         answer:
-          "Most sites launch within a few weeks, depending on size. We confirm a date in the plan.",
+          "Most company sites launch within 4 to 6 weeks depending on page count and integrations. Exact milestone dates are confirmed in your scope document.",
       },
       {
         id: "faq-wd-2",
         number: "02",
         question: "Will I be able to edit it myself?",
         answer:
-          "Yes. We build it so you can update text and images easily, and we hand over full access.",
+          "Every build is structured so your team can update copy, photos, and case studies comfortably without calling a developer, alongside full admin access.",
       },
       {
         id: "faq-wd-3",
         number: "03",
         question: "Do you write the content?",
         answer:
-          "We can write and design it, or build around content you provide.",
+          "We can handle messaging, page copywriting, and visual layout together, or build cleanly around existing copy you already have.",
       },
       {
         id: "faq-wd-4",
         number: "04",
         question: "Is SEO included?",
         answer:
-          "Every site is built on clean, search ready foundations. Ongoing SEO is a separate service.",
+          "Clean HTML hierarchy, metadata setup, mobile speed optimization, and sitemap configuration come standard. Ongoing monthly SEO campaigns are scoped separately.",
       },
       {
         id: "faq-wd-5",
         number: "05",
         question: "How much do custom website development services cost?",
         answer:
-          "Every project is scoped to your business goals, but most custom engagements fall between ₹1.5L and ₹6L+ depending on page count, custom functionality, and integrations. Use our Instant Website Estimate above for an immediate range.",
+          "Most custom builds fall between ₹1.5L and ₹6L+ depending on page scope, interactive calculators, or CMS integrations. Use the estimator above to see an immediate range.",
       },
       {
         id: "faq-wd-6",
         number: "06",
         question: "Do you maintain it after launch?",
-        answer: "Yes, we offer ongoing care, SEO, and CRO plans if you want us to keep it updated and improving.",
+        answer: "Ongoing maintenance, speed monitoring, and conversion updates are available on optional monthly plans after launch.",
       },
     ],
   },
   close: {
-    eyebrow: "LET'S BUILD SOMETHING BETTER",
-    headline: "Ready for a Website That Works Harder?",
+    eyebrow: "PLAN YOUR WEBSITE",
+    headline: "Want a website that earns more enquiries from existing traffic?",
     subline:
-      "We map your pages and conversion flow in a free strategy session before you commit. We reply within one working day.",
+      "Share your current site or project brief and we will review your conversion flow within one working day.",
     ctaLabel: "Book A Strategy Session",
     whatsappPrefill: "Hi The Digital Pillar, I'd like to book a website strategy session.",
   },
@@ -2309,16 +2309,16 @@ export const WEBSITE_DEVELOPMENT_DATA: ServiceData = {
 export const AI_AUTOMATION_DATA: ServiceData = {
   slug: "ai-automation",
   name: "AI Automation",
-  metaTitle: "AI Automation & Instant Lead Response | The Digital Pillar",
+  metaTitle: "AI Workflow & Lead Automation Services",
   metaDescription:
-    "Let the busywork run itself. Automations that reply to every lead in seconds, book calls while you sleep, and connect your existing tools.",
+    "Connect WhatsApp, CRM, and booking calendars to respond to every enquiry in under 15 seconds and automate repetitive follow-ups.",
   hero: {
     tag: "AI AUTOMATION & SYSTEMS",
     titleLine1: "We systemize and automate",
     titleLine2: "businesses for profitable scale.",
     headlineHighlight: "for profitable scale.",
     subtitle:
-      "We audit your operations, connect your existing tools, and ship done-for-you AI automations—replying to every lead in under 15 seconds and eliminating repetitive manual work.",
+      "We audit your workflows, connect your existing tools, and ship practical automations that reply to enquiries in under 15 seconds and remove repetitive manual work.",
     bannerImage: "/why-choose-us.jpg",
     bannerAlt: "AI automation workflows and instant lead response",
     primaryCtaLabel: "Free Automation Audit",
@@ -2353,10 +2353,10 @@ export const AI_AUTOMATION_DATA: ServiceData = {
       { value: "< 15s", label: "lead response speed" },
       { value: "10X", label: "operational efficiency lift" },
       { value: "+85%", label: "automated 5-star reviews (RMH)" },
-      { value: "7–14d", label: "live workflow deployment" },
+      { value: "7 to 14d", label: "live workflow deployment" },
     ],
     postureNote:
-      "First step: Free workflow audit • Built on your own accounts and tools with full access.",
+      "Begin with a workflow audit. Every automation runs inside your own CRM, cloud, and messaging accounts.",
   },
   marquee: {
     text: "AI AUTOMATION & LEAD SYSTEMS",
@@ -2366,38 +2366,38 @@ export const AI_AUTOMATION_DATA: ServiceData = {
     eyebrow: "WHAT YOU GET",
     headline: "Practical automations that save hours and leads",
     pricePosture: {
-      label: "FREE AUTOMATION AUDIT",
+      label: "WORKFLOW AUDIT FIRST",
       detail:
-        "We show you the exact workflow worth automating first in a free audit. One-time setup with optional support if you want changes later.",
+        "We identify which single bottleneck will save the most team time or recover the most leads first, scoped as a one-time setup with optional ongoing support.",
     },
     cards: [
       {
         title: "Lead response",
         description:
-          "Every enquiry gets an instant reply and a next step, day or night.",
+          "Every website form, ad lead, or WhatsApp message gets an immediate, helpful response day or night.",
       },
       {
         title: "Booking flows",
         description:
-          "Leads move straight to a booked call without back and forth.",
+          "Qualified prospects receive scheduling links directly so calls get booked without email back-and-forth.",
       },
       {
         title: "Follow up",
         description:
-          "Automatic reminders and nudges so warm leads do not go cold.",
+          "Timely reminders and check-ins keep interested enquiries active until a sales rep follows up.",
       },
       {
         title: "Internal automation",
         description:
-          "The repetitive tasks your team does by hand, handled quietly in the background.",
+          "Repetitive sheet updates, task handoffs, and daily status summaries happen automatically behind the scenes.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "No lead left waiting.",
-    body: "Most businesses lose leads simply by replying too slowly. We build flows that respond the moment someone enquires, qualify them, and book the call, so you capture interest at the exact moment it is highest, without hiring for it.",
+    eyebrow: "AUTOMATION ARCHITECTURE",
+    methodName: "Connected Lead & Ops Workflows",
+    headline: "Answer every enquiry while interest is highest.",
+    body: "Businesses rarely lose leads because their service is weak; they lose them when replies take hours instead of seconds. We connect your web forms, ad leads, WhatsApp Business API, and CRM so prospects hear back immediately and sales reps get clean summaries.",
     oldWay: {
       label: "THE USUAL",
       text: "Leads wait hours for a reply and the team drowns in repetitive tasks.",
@@ -2413,7 +2413,7 @@ export const AI_AUTOMATION_DATA: ServiceData = {
       points: [
         "WhatsApp, CRM, and calendar connected in under 15 seconds",
         "Deterministic guardrails and human handoff when needed",
-        "Built on your own accounts — tested, documented, and owned by you",
+        "Built on your own accounts, tested, documented, and owned by you",
       ],
     },
   },
@@ -2437,10 +2437,10 @@ export const AI_AUTOMATION_DATA: ServiceData = {
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "AUTOMATION PROCESS",
+    headline: "How automations are shipped",
     description:
-      "Four clean steps to map leaks, connect your tools, and hand over a tested system.",
+      "Four clean steps to map leaks, connect your tools, and hand over a tested workflow.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step AI automation process",
     ctaText: "Book a free automation audit",
@@ -2475,7 +2475,7 @@ export const AI_AUTOMATION_DATA: ServiceData = {
     metric: "< 15s Response",
     metricLabel: "Instant WhatsApp routing & +85% automated 5-star reviews",
     summary:
-      "Automated WhatsApp lead responses, table booking sync, and post-visit review capture — cutting response delays to under 15 seconds while lifting 5-star reviews by 85%.",
+      "Automated WhatsApp lead responses, table booking sync, and post-visit review capture, cutting response delays to under 15 seconds while lifting 5-star reviews by 85%.",
     sectorsLine: "Hospitality & Restaurants, Real Estate, D2C Brands, Local Service Businesses",
     industryTabs: [
       {
@@ -2579,43 +2579,43 @@ export const AI_AUTOMATION_DATA: ServiceData = {
         id: "faq-ai-1",
         number: "01",
         question: "Do I need technical knowledge?",
-        answer: "No. We build it and hand it over with a simple guide.",
+        answer: "None is required. Our team handles all API setup, testing, and error handling, then hands everything over with plain-language documentation.",
       },
       {
         id: "faq-ai-2",
         number: "02",
         question: "Will it work with the tools I already use?",
         answer:
-          "Yes. We connect to your existing systems rather than replacing them.",
+          "Most setups integrate straight into HubSpot, Airtable, Google Sheets, WhatsApp Business, Slack, and calendars you already pay for rather than replacing your software.",
       },
       {
         id: "faq-ai-3",
         number: "03",
         question: "Is this a one time setup or ongoing?",
         answer:
-          "Setup is one time. We offer support if you want changes later.",
+          "Workflow implementation is scoped as a one-time setup, with optional ongoing support if your team adds new steps later.",
       },
       {
         id: "faq-ai-4",
         number: "04",
         question: "Is my data safe?",
         answer:
-          "Yes. We set up automations on your own accounts and tools, with your access.",
+          "Automations run inside your own accounts, API keys, and permission settings so your customer data stays under your organization's control.",
       },
       {
         id: "faq-ai-5",
         number: "05",
         question: "What is the first thing worth automating?",
         answer:
-          "Usually lead response. We tell you in the audit, based on your business.",
+          "Inbound lead replies and calendar routing usually recover value fastest, which we confirm together during your workflow audit.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE AUTOMATION AUDIT",
-    headline: "Ready to stop losing leads to slow replies?",
+    eyebrow: "WORKFLOW AUDIT",
+    headline: "Stop losing interested buyers to slow replies.",
     subline:
-      "We map your lead flow and manual bottlenecks in a free 20-minute audit. We reply within one working day.",
+      "Walk us through your enquiry channels in a 20-minute review and see which workflow saves the most time.",
     ctaLabel: "Book a free automation audit",
     whatsappPrefill: "Hi The Digital Pillar, I'd like a free automation audit.",
   },
@@ -2624,9 +2624,9 @@ export const AI_AUTOMATION_DATA: ServiceData = {
 export const BRANDING_DESIGN_DATA: ServiceData = {
   slug: "branding-design",
   name: "Branding and Design",
-  metaTitle: "Branding & Visual Identity Systems | The Digital Pillar",
+  metaTitle: "Brand Identity & Design Agency in Pune",
   metaDescription:
-    "Logos, identity, and a full design system that make your business feel established and worth the price, from the first glance.",
+    "Brand identity systems, logo design, packaging, and visual guidelines in Pune that help growing businesses command stronger trust and pricing.",
   hero: {
     tag: "BRANDING AND DESIGN",
     titleLine1: "A brand that looks like",
@@ -2667,7 +2667,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
   },
   proofBar: {
     items: [
-      { value: "120+", label: "brands elevated" },
+      { value: "120+", label: "brands launched or refreshed" },
       { value: "4.8/5", label: "client rating" },
       { value: "250+", label: "projects delivered" },
       { value: "10+ yrs", label: "designing brands" },
@@ -2681,64 +2681,64 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "A full identity system, not just a logo file",
+    headline: "Complete brand systems rather than an isolated logo",
     pricePosture: {
-      label: "FREE 20-MIN BRAND CONSULT",
+      label: "INITIAL BRAND CONSULTATION",
       detail:
-        "We review your current brand perception and recommend either a light refresh or full identity sprint with a clear timeline up front.",
+        "We review how customers currently perceive your business and recommend either a focused visual refresh or full identity sprint with a clear timeline.",
     },
     cards: [
       {
         title: "Logo and identity",
         description:
-          "A mark and a look built to last, not a trend that dates in a year.",
+          "Distinctive primary and secondary marks designed to work clearly at every size.",
       },
       {
         title: "Brand system",
         description:
-          "Colours, type, and rules so everything you make looks like one brand.",
+          "Cohesive color palettes, typography pairings, and layout rules so all materials feel connected.",
       },
       {
         title: "Collateral",
         description:
-          "The pieces you use daily, from social templates to packaging, in your look.",
+          "Packaging dielines, menus, pitch decks, and social templates matching your visual rules.",
       },
       {
         title: "Brand guide",
         description:
-          "A simple document so anyone can keep the brand consistent.",
+          "A practical reference document your internal team and outside printers can follow easily.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "How you look is what you are worth.",
-    body: "People decide what to pay you in the first few seconds, before they read a word. A sharp, consistent brand lets you charge more and be taken seriously. We build the whole system, not just a logo, so you look established everywhere you show up.",
+    eyebrow: "IDENTITY APPROACH",
+    methodName: "Brand System Design",
+    headline: "Visual consistency shapes trust before a conversation starts.",
+    body: "Prospective clients judge credibility in seconds when visiting your site, holding your packaging, or reviewing a proposal. Providing one complete design system keeps every customer touchpoint unified rather than pieced together from ad-hoc files.",
     oldWay: {
       label: "THE CHEAP ROUTE",
-      text: "A one off logo with no system, so everything after it looks different.",
+      text: "Commission a single logo file with no system around it.",
       points: [
-        "Every social post, deck, and menu looks made by a different person",
-        "Trendy marks that feel dated within twelve months",
-        "Zero rules for typography, spacing, or packaging",
+        "Social posts, brochures, and menus look unrelated to each other",
+        "Over-complicated marks that lose clarity at small screen sizes",
+        "No documented color, font, or packaging standards",
       ],
     },
     ourWay: {
       label: "OUR WAY",
-      text: "A full identity and rules, so your brand looks consistent and premium everywhere.",
+      text: "A unified identity system and brand book so your business presents consistently across print and digital.",
       points: [
-        "Direction approved before any final detail is locked",
-        "Print, packaging, and digital templates built together",
-        "A practical brand playbook anyone on your team can follow",
+        "Creative direction agreed early before detailed production starts",
+        "Packaging, signage, pitch decks, and social templates created together",
+        "Clear practical guidelines any designer or vendor can follow",
       ],
     },
   },
   valueProposition: {
-    headline: "How you look is what you are worth.",
+    headline: "How you look influences how seriously buyers take your pricing.",
     card1: {
       title: "Logo & Brand System",
-      description: "Marks, colours, type, and rules built to last.",
+      description: "Original marks, color specs, typography, and clear spacing rules.",
     },
     card2: {
       title: "Collateral & Brand Guide",
@@ -2749,15 +2749,15 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
     card3: {
       metric: "4.8/5",
       metricLabel: "Client Rating",
-      title: "Craft Delivered",
+      title: "Identity Quality",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "DESIGN PROCESS",
+    headline: "How identity projects move forward",
     description:
-      "Four transparent steps from perception audit to every final file and brand guide.",
+      "Four clear steps from brand audit to print-ready and digital asset handover.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step branding workflow",
     ctaText: "Book a free brand consult",
@@ -2767,24 +2767,24 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
         number: "01",
         title: "Consult",
         description:
-          "We learn your business, your market, and the perception you want.",
+          "We review your current materials, competitors, and how you want customers to perceive you.",
       },
       {
         number: "02",
         title: "Direction",
         description:
-          "We show the look and feel before any detail is finalised.",
+          "We share distinct visual territories and typography concepts before locking final artwork.",
       },
       {
         number: "03",
         title: "Design",
-        description: "Logo, colours, type, and the system around them.",
+        description: "Logo variations, color hierarchy, typography, and real-world mockups refined together.",
       },
       {
         number: "04",
         title: "Deliver",
         description:
-          "Every file you need, plus a guide to keep it consistent.",
+          "Final source files across SVG, EPS, PDF, and PNG packaged alongside your Brand Playbook.",
       },
     ],
   },
@@ -2794,7 +2794,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
     metric: "3.1M Impressions",
     metricLabel: "Consistent physical + digital identity across touchpoints",
     summary:
-      "Delivered cohesive visual systems across physical store environments, packaging, and digital campaigns — helping brands command higher perceived value from first glance.",
+      "Delivered consistent visual systems across physical store environments, packaging, and digital campaigns so every brand touchpoint builds immediate trust.",
     sectorsLine: "Luxury Fashion, QSR & Hospitality, Real Estate Developments, Consumer D2C",
     industryTabs: [
       {
@@ -2820,8 +2820,8 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
   featuredWork: {
     layout: "bento",
     tag: "OUR IDENTITIES",
-    headline: "Identities built to command trust",
-    subtitle: "Physical and digital brand systems crafted for lasting category presence.",
+    headline: "Selected brand identity work",
+    subtitle: "Physical and digital brand systems created for hospitality, fashion, and real estate.",
     items: [
       {
         id: "branding-implementation",
@@ -2891,7 +2891,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
         number: "01",
         question: "Do I only get a logo?",
         answer:
-          "No. You get a full identity system — logo variations, color palette, typography hierarchy, graphic motifs, and a practical brand playbook so everything you make stays consistent.",
+          "No. You receive a full identity system with logo variations, color palette, typography rules, graphic motifs, and a practical brand playbook for your team.",
       },
       {
         id: "faq-b-2",
@@ -2905,7 +2905,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
         number: "03",
         question: "Can you refresh my existing brand instead of starting over?",
         answer:
-          "Yes. We handle both full ground-up rebrands and targeted visual refreshes that modernize your identity without losing existing market equity.",
+          "We regularly handle targeted visual refreshes alongside ground-up rebrands, preserving recognizable elements while modernizing typography, colors, and digital usability.",
       },
       {
         id: "faq-b-4",
@@ -2919,7 +2919,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
         number: "05",
         question: "Do you design packaging, signage, and social collateral too?",
         answer:
-          "Yes. We design the daily touchpoints your customers see — packaging dielines, store graphics, pitch decks, stationery, and editable social templates.",
+          "Packaging dielines, store graphics, menus, pitch decks, stationery, and editable social templates are part of our brand collateral scope.",
       },
     ],
   },
@@ -2936,18 +2936,18 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
 export const CONTENT_CREATION_DATA: ServiceData = {
   slug: "content-creation",
   name: "Content Strategy",
-  metaTitle: "Content Strategy Services | The Digital Pillar",
+  metaTitle: "Content Creation & Brand Shoots in Pune",
   metaDescription:
-    "Content strategy and production services great brands trust. Combining KOB topic analysis, art-directed shoots, and GEO-ready content to drive compounding pipeline and ROI.",
+    "Content creation, art-directed photo and video shoots, and editorial planning in Pune built to support search visibility, social reach, and leads.",
   showSignature: true,
   showIndustryProofWithBento: true,
   hero: {
-    tag: "CONTENT STRATEGY",
+    tag: "CONTENT STRATEGY & PRODUCTION",
     titleLine1: "Content strategy",
     titleLine2: "great brands trust.",
     headlineHighlight: "great brands trust.",
     subtitle:
-      "Anybody can create content. We drive strategic results—combining KOB topic analysis, art-directed photo & video shoots, and GEO optimization to turn content into measurable pipeline.",
+      "Anyone can publish posts. We pair topic prioritization, art-directed photo and video shoots, and buyer-focused messaging so content drives real enquiries.",
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "Strategic content creation and cinema-grade brand shoots",
     primaryCtaLabel: "Let's Talk",
@@ -2997,47 +2997,47 @@ export const CONTENT_CREATION_DATA: ServiceData = {
     eyebrow: "CONTENT STRATEGY & PRODUCTION",
     headline: "Strategy that pays the bills. Content that wins.",
     subtitle:
-      "Winning content isn't just posts or text—it is strategy, art direction, and buyer intent working together to compound reach and revenue.",
+      "Effective content pairs clear strategy, strong art direction, and buyer intent so reach and enquiries build together.",
     items: [
       {
         title: "KOB (Value-to-Effort) Analysis",
         description:
-          "Our audience-first research weighs revenue value and commercial intent against competition—delivering 50–200 high-ROI topics and hooks before a single frame is shot.",
+          "We score content topics by commercial intent and production effort, mapping 50 to 200 priority ideas before filming begins.",
         icon: "target",
         platforms: ["KOB Matrix", "Buyer Intent"],
       },
       {
         title: "Art Direction & Shoot Production",
         description:
-          "We replace generic stock visuals with cinema-grade Reels, product photography, and brand films captured in one focused production sprint.",
+          "We replace generic stock visuals with planned Reels, product photography, and brand videos captured in one focused production day.",
         icon: "video",
         platforms: ["Reels & Video", "Brand Stills"],
       },
       {
         title: "Content Hub & UX Design",
         description:
-          "We audit your content architecture, landing flows, and visual hierarchy so every high-traffic asset converts readers and viewers into qualified leads.",
+          "We review your content structure, landing pages, and visual hierarchy so high-traffic pages guide visitors toward enquiries.",
         icon: "layers",
         platforms: ["Content Hubs", "CRO & UX"],
       },
       {
         title: "GEO & AI Search Optimization",
         description:
-          "Structure your brand stories, topical authority, and scripts to get cited and recommended across ChatGPT, Perplexity, Gemini, and Google AI Overviews.",
+          "Structure brand pages, topic hubs, and scripts clearly so buyers and AI search assistants find accurate answers about your business.",
         icon: "sparkles",
         platforms: ["AI Search", "GEO"],
       },
       {
         title: "Content Audits & Refresh Roadmaps",
         description:
-          "We diagnose where organic growth is stalling, consolidate overlapping pages, and refresh high-intent assets for fast pipeline recovery.",
+          "We identify where organic traffic has stalled, merge overlapping pages, and update priority content for stronger search performance.",
         icon: "search",
         platforms: ["Content Audit", "Quick Wins"],
       },
       {
         title: "Internal Team Enablement",
         description:
-          "Detailed post outlines, hook playbooks, and editorial QA feedback for your in-house creators so your team can execute at agency standard.",
+          "Clear post briefs, hook frameworks, and editorial feedback so your internal team can produce consistently on brand.",
         icon: "share",
         platforms: ["Playbooks", "Team Training"],
       },
@@ -3045,40 +3045,40 @@ export const CONTENT_CREATION_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Not just a shoot—a complete content growth system",
+    headline: "Research, shoots, and delivery under one roof",
     pricePosture: {
       label: "FREE CONTENT ROI ANALYSIS",
       detail:
-        "We audit your current content, map high-ROI KOB opportunities, and scope your strategy + shoot roadmap before you spend a rupee.",
+        "We audit your current content, map priority KOB topics, and scope your strategy and shoot roadmap before you spend a rupee.",
     },
     cards: [
       {
         title: "KOB Topic & Hook Matrix",
         description:
-          "50–200 prioritized topics scored by traffic value, buyer intent, and ranking or viral feasibility.",
+          "50 to 200 prioritized topics scored by traffic value, buyer intent, and ranking or reach feasibility.",
       },
       {
         title: "90-Day Editorial Roadmap",
         description:
-          "A sequenced calendar linking search, social, and ad creative around pipeline—not random posting.",
+          "A practical publishing calendar linking search, social, and ad creative around enquiries rather than random posting.",
       },
       {
         title: "Art-Directed Shoot Library",
         description:
-          "15–30 Reels and 50+ retouched stills captured in one planned day, sized for ads, feeds, and web.",
+          "15 to 30 Reels and 50+ retouched stills captured in one planned day, sized for ads, social feeds, and web.",
       },
       {
         title: "GEO & Conversion Packaging",
         description:
-          "Every asset delivered edited, captioned, and structured for both human conversion and AI discovery.",
+          "Every asset delivered edited, captioned, and structured for human readability and search discovery.",
       },
     ],
   },
   process: {
     eyebrow: "OUR PROCESS",
-    headline: "A 5-Step Engine From KOB Research to Compounding ROI",
+    headline: "A 5-Step Process From KOB Research to Measurable ROI",
     subtitle:
-      "We diagnose what actually moves pipeline first, then design, shoot, and package a content library built to rank, convert, and scale.",
+      "We identify what moves enquiries first, then plan, shoot, and package a content library built to rank, convert, and scale.",
     ctaText: "Get a free ROI analysis",
     ctaHref: "#service-booking-form",
     steps: [
@@ -3086,7 +3086,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "01",
         title: "KOB & Buyer Diagnostic",
         description:
-          "We audit competitors, search and social demand, and run KOB Analysis to isolate high-value, low-difficulty topics tied to revenue.",
+          "We audit competitors, search and social demand, and run KOB Analysis to isolate high-value, achievable topics tied to revenue.",
         icon: "audit",
         outcome: "KOB Topic Matrix & Competitor Gap Audit",
       },
@@ -3094,7 +3094,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "02",
         title: "Content Hub & Art Direction",
         description:
-          "Before filming, we define your visual look, content hub layout, and exact shot list so every asset has a clear commercial job.",
+          "Before filming, we define your visual direction, content hub layout, and exact shot list so every asset serves a commercial goal.",
         icon: "creative",
         outcome: "Visual Moodboard & Shot / Hook List",
       },
@@ -3102,7 +3102,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "03",
         title: "Focused Shoot Sprint",
         description:
-          "Our crew captures Reels, commercial cuts, and brand photography in one efficient production day—on location or in studio.",
+          "Our crew captures Reels, commercial cuts, and brand photography in one focused production day, on location or in studio.",
         icon: "launch",
         outcome: "Cinema Video & Product / Brand Stills",
       },
@@ -3110,7 +3110,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "04",
         title: "Post-Production & GEO Packaging",
         description:
-          "Color-graded edits, hook variants, captions, and SEO/GEO structuring delivered in 5–7 days, organized by funnel stage.",
+          "Color-graded edits, hook variants, captions, and search structuring delivered in 5 to 7 days, organized by funnel stage.",
         icon: "tracking",
         outcome: "Ad & Reel Cuts + GEO/SEO Outlines",
       },
@@ -3118,41 +3118,41 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "05",
         title: "ROI Attribution & Scale",
         description:
-          "We track pipeline, qualified enquiries, and traffic value—doubling down on winning formats and refreshing top performers.",
+          "We track enquiries, qualified leads, and traffic value, expanding winning formats and refreshing priority topics.",
         icon: "scale",
         outcome: "ROI Dashboard & Next-Quarter Roadmap",
       },
     ],
   },
   signature: {
-    eyebrow: "QUALIFICATION",
-    methodName: "The KOB + TDP Growth System",
-    headline: "Built for brands that measure content in pipeline, not vanity likes.",
-    body: "We combine Siege-style KOB economics with art-directed production. Here is how to know if we are the right strategic partner for your next stage of growth.",
+    eyebrow: "FIT CHECK",
+    methodName: "KOB Topic Research & Production",
+    headline: "Suited for brands that judge content by enquiries rather than vanity views.",
+    body: "We pair topic prioritization based on commercial intent with planned in-house photo and video production. Here is how to tell if our structure matches your priorities.",
     oldWay: {
-      label: "WE'RE NOT A FIT IF...",
-      text: "You only want high-volume posting without strategic prioritization.",
+      label: "NOT THE RIGHT FIT IF...",
+      text: "You only want high-volume posting with little strategic focus.",
       points: [
-        "Your primary goal is chasing every vanity view or generic traffic spike",
-        "You want a cookie-cutter 30-post checklist without buyer research",
-        "You measure content success by publishing velocity instead of pipeline",
+        "Your main goal is chasing broad view counts regardless of buyer relevance",
+        "You prefer a quick batch of 30 generic posts without customer research",
+        "Publishing frequency matters more to you than attracting qualified leads",
       ],
     },
     ourWay: {
-      label: "WE'RE A GREAT FIT IF...",
-      text: "You want strategy grounded in buyer economics and art-directed production that compounds.",
+      label: "A STRONG FIT IF...",
+      text: "You want editorial topics tied to buyer questions and original visuals produced in-house.",
       points: [
-        "You care more about qualified demand and revenue than views for their own sake",
-        "You want KOB-prioritized topics that balance quick wins with long-term authority",
-        "You are ready to replace generic stock visuals with unmistakable brand storytelling",
+        "Qualified demand and sales conversations matter more than empty impressions",
+        "You want topic research balancing near-term enquiries with steady category authority",
+        "You are ready to replace generic stock photography with real brand shoots",
       ],
     },
   },
   comparison: {
-    eyebrow: "WHY THE DIGITAL PILLAR",
-    headline: "Strategic Content Engine vs. In-House vs. Generic Agency",
+    eyebrow: "HOW WE COMPARE",
+    headline: "Coordinated Strategy & Production vs. In-House vs. Typical Agency",
     subtitle:
-      "See why growth-stage brands pair our KOB strategy + in-house production studio instead of assembling fragmented freelancers.",
+      "Compare working with a combined research and shoot crew against managing separate freelancers or an internal generalist.",
     usLabel: "The Digital Pillar",
     inHouseLabel: "In-House Team",
     typicalAgencyLabel: "Generic Agency",
@@ -3160,60 +3160,60 @@ export const CONTENT_CREATION_DATA: ServiceData = {
     rows: [
       {
         feature: "Topic & Hook Prioritization",
-        us: "KOB (Value-to-Effort) Matrix scored on pipeline & difficulty",
+        us: "KOB (Value-to-Effort) Matrix scored on buyer intent & ranking difficulty",
         inHouse: "Ad-hoc brainstorming based on internal opinions",
-        typicalAgency: "High-volume keyword lists with zero commercial intent",
+        typicalAgency: "High-volume keyword lists with little commercial intent",
       },
       {
         feature: "Art Direction & Shoot Quality",
-        us: "Dedicated Creative Director, cinema crew & lighting in-house",
-        inHouse: "Phone clips or expensive external shoot vendors",
+        us: "Dedicated Creative Director, camera crew & lighting in-house",
+        inHouse: "Phone clips or coordinating external shoot vendors",
         typicalAgency: "Recycled templates and generic stock footage",
       },
       {
         feature: "AI Search & GEO Readiness",
-        us: "Built for Google, Instagram discovery & LLM citations",
-        inHouse: "Rarely structured for AI answer engines",
-        typicalAgency: "Legacy keyword stuffing that AI engines ignore",
+        us: "Structured clearly for Google, Instagram discovery & LLM citations",
+        inHouse: "Rarely formatted for search or AI answer engines",
+        typicalAgency: "Legacy keyword repetition that AI engines overlook",
       },
       {
         feature: "Turnaround & Delivery",
-        us: "Full month shot in 1 day; rough cuts in 5–7 business days",
-        inHouse: "Slow bottlenecks across editing and approvals",
+        us: "Full month shot in 1 day; rough cuts in 5 to 7 business days",
+        inHouse: "Bottlenecks across editing and internal approvals",
         typicalAgency: "Weeks of back-and-forth for a handful of assets",
       },
       {
         feature: "ROI & Pipeline Reporting",
         us: "Tied to traffic value, qualified leads & conversion lift",
         inHouse: "Basic platform analytics without attribution",
-        typicalAgency: "Vanity reach PDFs disconnected from revenue",
+        typicalAgency: "Impression summaries disconnected from sales",
       },
     ],
   },
   valueProposition: {
-    headline: "One strategy, weeks of high-ROI content.",
+    headline: "One editorial plan, weeks of usable photo and video content.",
     card1: {
       title: "KOB Strategy & Roadmaps",
-      description: "Data-backed topic scoring and 90-day plans built around pipeline.",
+      description: "Prioritized topic scoring and 90-day plans centered on buyer demand.",
     },
     card2: {
       title: "Art-Directed Production",
-      description: "Cinema-grade photo and video captured in one planned day.",
+      description: "Planned photo and video captured in one efficient shoot day.",
       imageSrc: "/images/service-template/card-glass.jpg",
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
       metric: "₹14Cr+",
       metricLabel: "Pipeline & Value",
-      title: "Strategic ROI",
+      title: "Measured Return",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "PRODUCTION PROCESS",
+    headline: "How strategy and shoots connect",
     description:
-      "Four organised stages from KOB strategy to ready-to-publish library.",
+      "Four organised stages from KOB topic selection to a ready-to-publish content library.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step content production workflow",
     ctaText: "Let's Talk",
@@ -3223,30 +3223,30 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "01",
         title: "Diagnose",
         description:
-          "Run KOB Analysis and competitor audits to isolate high-ROI topics.",
+          "Run KOB Analysis and competitor audits to identify commercially relevant topics.",
       },
       {
         number: "02",
         title: "Direct",
-        description: "Map the visual look, content hub UX, and exact shot list.",
+        description: "Map visual styling, page layout notes, and an exact shot list.",
       },
       {
         number: "03",
         title: "Shoot",
-        description: "Capture a month of photo and video assets in one planned day.",
+        description: "Capture a month of photography and video in one planned production day.",
       },
       {
         number: "04",
-        title: "Scale",
-        description: "Deliver edited, GEO-ready assets and track pipeline ROI.",
+        title: "Distribute",
+        description: "Deliver edited, search-ready assets and review lead attribution.",
       },
     ],
   },
   resultsBento: {
-    eyebrow: "WHAT'S BEEN COOKIN'",
-    headline: "The results of our strategic work",
+    eyebrow: "RECENT CAMPAIGN RESULTS",
+    headline: "Selected results from strategy and shoots",
     subtitle:
-      "Real campaign outcomes from combining KOB-style topic selection with art-directed production and distribution.",
+      "Measured outcomes from combining buyer-focused topic selection with planned studio and location production.",
     ctaLabel: "Get a free ROI analysis",
     ctaHref: "#service-booking-form",
     featured: {
@@ -3257,7 +3257,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
       metricLabel: "campaign views delivered",
       beforePercent: 25,
       afterPercent: 88,
-      subStat: "Runway-tier commercial cuts and lookbook assets built for feed and paid social",
+      subStat: "Editorial commercial cuts and lookbook assets formatted for feed and paid social",
       ctaLabel: "See Armani Exchange work",
       ctaHref: "#featured-work",
     },
@@ -3271,7 +3271,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         beforePercent: 22,
         afterPercent: 84,
         multiplier: "3.8x",
-        subStat: "Macro culinary storytelling fueling months of organic and ad momentum",
+        subStat: "Macro culinary Reels supplying months of organic and paid campaign assets",
         ctaLabel: "See Benne Bae work",
         ctaHref: "#featured-work",
       },
@@ -3284,7 +3284,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         beforePercent: 30,
         afterPercent: 82,
         multiplier: "2.7x",
-        subStat: "Hybrid photo and video sprint delivering full seasonal collection assets",
+        subStat: "Hybrid photo and video sprint producing seasonal collection assets",
         ctaLabel: "See Ela Couture work",
         ctaHref: "#featured-work",
       },
@@ -3297,7 +3297,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         beforePercent: 18,
         afterPercent: 79,
         multiplier: "4.1x",
-        subStat: "Studio high-speed pours engineered for paid social conversion",
+        subStat: "Studio high-speed pours produced for paid social conversion testing",
         ctaLabel: "See product film",
         ctaHref: "#featured-work",
       },
@@ -3310,7 +3310,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         beforePercent: 45,
         afterPercent: 98,
         multiplier: "2.2x",
-        subStat: "Sunrise-to-twilight resort film and vertical reel suite",
+        subStat: "Sunrise-to-twilight resort video and vertical reel suite",
         ctaLabel: "See resort proof",
         ctaHref: "#featured-work",
       },
@@ -3322,40 +3322,40 @@ export const CONTENT_CREATION_DATA: ServiceData = {
     metric: "₹14Cr+",
     metricLabel: "Client pipeline & organic traffic value influenced across industries",
     summary:
-      "We tailor KOB topic selection, art direction, and production cadence to the exact economics of your sector—from luxury retail and hospitality to high-growth D2C and B2B.",
+      "We tailor topic selection, art direction, and shoot cadence to the economics of your category, from retail and hospitality to D2C and B2B.",
     sectorsLine: "F&B & Cafes, Fashion & Couture, Luxury Resorts, D2C Consumer, B2B & SaaS",
     industryTabs: [
       {
         industry: "F&B & Cafes",
         client: "Benne Bae Foodstudio",
         metric: "2.1M Views",
-        summary: "Culinary film and macro stills fueling months of social and ad momentum from one shoot.",
+        summary: "Culinary video and macro stills fueling months of social and ad momentum from one shoot.",
       },
       {
         industry: "Fashion & Couture",
         client: "Armani Exchange & Ela",
         metric: "3.1M Views",
-        summary: "Runway-grade lighting and editorial framing captured in one focused production sprint.",
+        summary: "Controlled lighting and editorial framing captured in one focused production sprint.",
       },
       {
         industry: "Luxury Resorts",
         client: "Marbella Grand",
         metric: "100% Occupancy",
-        summary: "Sunrise-to-twilight resort film and vertical reel suite driving direct bookings.",
+        summary: "Sunrise-to-twilight resort film and vertical reel suite supporting direct bookings.",
       },
       {
         industry: "D2C & Consumer",
         client: "Kinetic Energy",
         metric: "12.4% CTR",
-        summary: "High-speed studio product visuals engineered to outperform generic UGC ads.",
+        summary: "Studio product visuals produced to outperform generic ad formats.",
       },
     ],
   },
   featuredWork: {
     layout: "cards-inline",
     tag: "SHOOTS WE HAVE PRODUCED",
-    headline: "Strategy beyond words. Content that performs.",
-    subtitle: "Fashion, culinary, and product productions engineered around buyer attention.",
+    headline: "Strategy paired with finished media",
+    subtitle: "Fashion, culinary, and product productions created around buyer attention.",
     items: [
       {
         id: "cc-work-1",
@@ -3369,11 +3369,11 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         poster: videos.tunics03?.thumbnailUrl,
         client: "Tunics Modern",
         deliverables: ["Cinema Direction", "Social Cuts", "Color Grading"],
-        description: "Runway-tier commercial cuts and lookbook assets built for feed and ads.",
+        description: "Editorial commercial cuts and lookbook assets prepared for feed and ads.",
       },
       {
         id: "cc-work-2",
-        title: "Benne Bae Foodstudio Narrative",
+        title: "Benne Bae Foodstudio Shoot",
         category: "CULINARY CINEMA",
         metric: "2.1M Views",
         metricLabel: "Organic Reach",
@@ -3383,7 +3383,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         poster: videos.benneBaeFoodstudio?.thumbnailUrl,
         client: "Benne Bae",
         deliverables: ["Macro Food Capture", "Sound Design", "Viral Cuts"],
-        description: "One planned shoot day producing weeks of mouthwatering reels and stills.",
+        description: "One planned shoot day producing weeks of culinary reels and stills.",
       },
       {
         id: "cc-work-3",
@@ -3397,7 +3397,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         poster: videos.ela01?.thumbnailUrl,
         client: "Ela Couture",
         deliverables: ["Runway Direction", "Editorial Stills", "Motion Kits"],
-        description: "Hybrid photo and video shoot delivering full seasonal collection assets.",
+        description: "Combined photo and video shoot delivering seasonal collection assets.",
       },
       {
         id: "cc-work-4",
@@ -3411,7 +3411,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         poster: videos.productEnergy?.thumbnailUrl,
         client: "DTC Beverage",
         deliverables: ["Macro Visuals", "Sound Design", "Hook Variants"],
-        description: "Studio lighting and high-speed pours built for paid social performance.",
+        description: "Studio lighting and high-speed pours shot for paid social campaigns.",
       },
     ],
   },
@@ -3429,43 +3429,43 @@ export const CONTENT_CREATION_DATA: ServiceData = {
         number: "01",
         question: "How much does content strategy & creation cost?",
         answer:
-          "Standalone Content Strategy + KOB Analysis roadmaps and single-day Shoot Sprints start at ₹45,000, while end-to-end monthly Strategy + Production retainers typically range from ₹65,000 to ₹1,50,000+/month depending on shoot frequency, content design needs, and channel volume.",
+          "Standalone Content Strategy + KOB Analysis roadmaps and single-day Shoot Sprints start at ₹45,000, while monthly Strategy + Production retainers range from ₹65,000 to ₹1,50,000+/month depending on shoot frequency, design needs, and channel volume.",
       },
       {
         id: "faq-cc-2",
         number: "02",
         question: "What is KOB Analysis and why does it matter?",
         answer:
-          "Keyword Opposition to Benefit (KOB) Analysis is our audience-first prioritization method. Instead of chasing raw search or view volume, we score every topic and hook by its real revenue value against ranking/production difficulty—delivering 50–200 high-ROI opportunities you can win fast.",
+          "Keyword Opposition to Benefit (KOB) Analysis is our topic prioritization method. Rather than chasing broad view counts, we score each topic and hook by commercial value against production effort to find 50 to 200 practical opportunities.",
       },
       {
         id: "faq-cc-3",
         number: "03",
         question: "What deliverables are included in a strategy engagement?",
         answer:
-          "Every strategy engagement includes three core deliverables: (1) an overall Content & Hub Strategy with competitor and UX recommendations, (2) a KOB Analysis Matrix of 50–200 prioritized topics, and (3) a 90-day Project Plan & Shot List—plus optional post outlines and full shoot production.",
+          "Every strategy engagement includes a Content & Hub Strategy with competitor and UX recommendations, a KOB Analysis Matrix of 50 to 200 prioritized topics, and a 90-day Project Plan & Shot List, plus optional full shoot production.",
       },
       {
         id: "faq-cc-4",
         number: "04",
         question: "Can we hire you for strategy only if we have an in-house team?",
         answer:
-          "Yes. We frequently run Content Strategy + KOB engagements as a standalone project for brands with internal creators, providing detailed creative briefs, hook playbooks, and editorial feedback on your first batch of assets.",
+          "Standalone Content Strategy + KOB projects work well for teams with internal creators, providing detailed creative briefs, hook playbooks, and editorial feedback on initial assets.",
       },
       {
         id: "faq-cc-5",
         number: "05",
         question: "Can you shoot both photo and video in a single day?",
         answer:
-          "Yes. Our Art Direction team plans the shoot day around your exact social, ad, and website slots—typically delivering 15–30 edited Reels/ads and 50+ retouched stills from a single focused shoot.",
+          "Our Art Direction team plans the shoot schedule around your social, ad, and website needs, typically delivering 15 to 30 edited Reels or ads alongside 50+ retouched stills from one focused shoot day.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE CONTENT ROI ANALYSIS",
-    headline: "Let's create something amazing together.",
+    eyebrow: "CONTENT ROI REVIEW",
+    headline: "Plan your next content sprint around real buyer questions.",
     subline:
-      "Get a free Content ROI Analysis and KOB opportunity preview tailored to your brand. We reply within one working day.",
+      "Share your brand details for a Content ROI Analysis and topic preview. We reply within one working day.",
     ctaLabel: "Let's Talk",
     whatsappPrefill: "Hi The Digital Pillar, I'd like a free Content ROI Analysis and strategy call.",
   },
@@ -3474,16 +3474,16 @@ export const CONTENT_CREATION_DATA: ServiceData = {
 export const VIDEO_EDITING_DATA: ServiceData = {
   slug: "video-editing",
   name: "Video Editing",
-  metaTitle: "Unlimited Video Editing for F&B, Hospitality & Founder Brands | The Digital Pillar",
+  metaTitle: "Video Editing Services for Brands in Pune",
   metaDescription:
-    "Productized flat-monthly video editing with 24–48h turnaround and cancel anytime. Built for F&B, hospitality, and founder brands—with transparent per-asset starting prices and 88% repeat work.",
+    "Flat-monthly video editing for F&B, hospitality, and founder brands in Pune. 24-48h turnaround, per-asset pricing, and no annual lock-in.",
   hero: {
     tag: "VIDEO EDITING",
-    titleLine1: "Video editing built for",
-    titleLine2: "retention & revenue.",
-    headlineHighlight: "retention & revenue.",
+    titleLine1: "Consistent video editing",
+    titleLine2: "with 24 to 48h turnaround.",
+    headlineHighlight: "24 to 48h turnaround.",
     subtitle:
-      "Flat-monthly editing with 24–48h turnaround and cancel anytime—built for F&B, hospitality, and founder brands.",
+      "Flat-monthly editing for F&B, hospitality, and founder channels, paced to hold viewer attention without annual contracts.",
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "Retention-focused video editing studio for F&B, hospitality, and founders",
     primaryCtaLabel: "Book a Strategy Call",
@@ -3508,7 +3508,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
       {
         id: "ve-hero-right",
         type: "video",
-        badge: "0 → 100K FOLLOWERS",
+        badge: "0 to 100K FOLLOWERS",
         src: videos.connectScript1?.videoUrl || "",
         poster: videos.connectScript1?.thumbnailUrl || "/images/service-template/reels/reel-4.jpg",
         alt: "Founder talking-head reel driving 100K followers",
@@ -3518,77 +3518,77 @@ export const VIDEO_EDITING_DATA: ServiceData = {
   proofBar: {
     items: [
       { value: "10M+", label: "views across edited reels" },
-      { value: "24–48h", label: "dedicated editor turnaround" },
+      { value: "24 to 48h", label: "dedicated editor turnaround" },
       { value: "88%", label: "repeat work after 1st project" },
-      { value: "0%", label: "pricing surprises • cancel anytime" },
+      { value: "0%", label: "pricing surprises, cancel anytime" },
     ],
     postureNote:
-      "Flat-monthly editing from ₹45,000/mo (cancel anytime) or per-asset cuts from ₹2,000 • Send 1 raw clip for a free sample edit.",
+      "Flat-monthly editing from ₹45,000/mo or per-asset cuts from ₹2,000. Send one raw clip to preview our edit style.",
   },
   marquee: {
-    text: "24–48H VIDEO EDITING • F&B, HOSPITALITY & FOUNDERS",
+    text: "24 TO 48H VIDEO EDITING FOR F&B, HOSPITALITY & FOUNDERS",
     repeat: 6,
   },
   whatYouGet: {
     eyebrow: "PER-ASSET & MONTHLY TRANSPARENCY",
-    headline: "Every format, clear starting prices, zero lock-ins.",
+    headline: "Published starting rates across every format",
     pricePosture: {
-      label: "0% PRICING SURPRISES",
+      label: "UPFRONT PRICING",
       detail:
-        "Start with a flat-monthly unlimited queue (cancel anytime) or pick transparent per-asset starting prices below.",
+        "Choose a flat-monthly unlimited request queue or order individual cuts at the per-asset starting rates below.",
     },
     cards: [
       {
-        title: "F&B & Hospitality Reels — From ₹2,000",
+        title: "F&B & Hospitality Reels (From ₹2,000)",
         description:
-          "Sensory food pours, chef stories, and property walkthroughs paced to drive weekend table bookings and footfall.",
+          "Dish pours, chef prep, and venue walkthroughs paced cleanly with crisp sound design to support bookings.",
       },
       {
-        title: "Founder & Podcast Cuts — From ₹3,500",
+        title: "Founder & Podcast Cuts (From ₹3,500)",
         description:
-          "Authority-building talking-head reels, tight breath cuts, custom captions, and B-roll that compound subscribers.",
+          "Tight talking-head edits, clean captions, and supporting B-roll from raw founder recordings.",
       },
       {
-        title: "Performance Ad Cuts — From ₹4,500",
+        title: "Performance Ad Cuts (From ₹4,500)",
         description:
-          "3-second hook variants engineered for Meta & Reels ROAS, with clean safe zones and direct-response end cards.",
+          "Three-second hook variants sized for Meta and Reels testing with safe caption zones and clear end cards.",
       },
       {
-        title: "YouTube & Long-Form — From ₹8,500",
+        title: "YouTube & Long-Form (From ₹8,500)",
         description:
-          "Narrative YouTube episodes and podcasts with chapters, sound design, and a full week of short-form cutdowns.",
+          "Full YouTube episodes and podcasts with chapters, clean audio mixing, and weekly short-form clips.",
       },
     ],
   },
   signature: {
-    eyebrow: "WHY PRODUCTIZED EDITING WINS",
-    methodName: METHOD_NAME,
-    headline: "One flat monthly rate. 24–48h turnaround. Cancel anytime.",
-    body: "Freelancers disappear mid-campaign and agencies bill by the hour for every tiny tweak. We lock your brand's fonts, pacing, and sound profile once—then turn around raw footage in 24 to 48 hours.",
+    eyebrow: "DEDICATED EDITING POD",
+    methodName: "Flat-Rate Video Post-Production",
+    headline: "One flat monthly rate, 24 to 48h turnaround, no lock-in.",
+    body: "Freelancers often miss deadlines mid-campaign and traditional agencies bill extra for routine tweaks. We document your brand fonts, caption rules, and audio pacing upfront, then return finished edits in 24 to 48 hours.",
     oldWay: {
       label: "FREELANCERS & DIY",
-      text: "Missed deadlines, inconsistent styles, and endless back-and-forth.",
+      text: "Missed deadlines, uneven styling, and endless file back-and-forth.",
       points: [
-        "Late nights trimming silences instead of running your restaurant or company",
-        "Unpredictable per-revision fees and shifting font styles every week",
-        "Pretty cuts with zero hook strategy—losing 70% of viewers in 2 seconds",
+        "Late nights trimming raw clips instead of running your hospitality venue or team",
+        "Extra revision fees and inconsistent subtitle fonts week to week",
+        "Polished transitions with weak openings that lose viewers in 2 seconds",
       ],
     },
     ourWay: {
       label: "THE DIGITAL PILLAR",
-      text: "A dedicated editing pod that ships on a 24–48h SLA with unlimited revisions.",
+      text: "A dedicated editing team shipping in 24 to 48 hours with unlimited revisions included.",
       points: [
-        "Your visual style, captions, and audio signature locked in week one",
-        "3-step workflow: Request in Slack/Drive, Review with timecoded notes, Download",
-        "88% repeat work rate—no annual contracts, pause or cancel anytime",
+        "Visual style, subtitle fonts, and audio level presets documented in week one",
+        "Simple 3-step queue: Upload raw files, leave timecoded feedback, download exports",
+        "88% repeat client rate with flexible monthly pause or cancellation",
       ],
     },
   },
   valueProposition: {
-    headline: "Built for the first three seconds.",
+    headline: "Fast pacing that holds viewer attention past three seconds.",
     card1: {
       title: "F&B & Hospitality Reels",
-      description: "Sensory pacing and sound design that turn scrollers into bookings.",
+      description: "Clean rhythm and sound design suited to dining and travel.",
     },
     card2: {
       title: "Founder & Performance Cuts",
@@ -3599,7 +3599,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
     card3: {
       metric: "88%",
       metricLabel: "Repeat Work Rate",
-      title: "Retention & Revenue Driven",
+      title: "Reliable Turnaround",
       avatars: DEFAULT_VALUE_PROP_AVATARS,
     },
   },
@@ -3607,7 +3607,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
     tag: "3-STEP WORKFLOW",
     headline: "Request. Review. Download.",
     description:
-      "Three frictionless steps from raw footage upload to ready-to-post cuts in 24–48 hours.",
+      "Three straightforward steps from raw footage upload to ready-to-post cuts in 24 to 48 hours.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Three step video editing workflow",
     ctaText: "Book a Free Strategy Call",
@@ -3623,7 +3623,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         number: "02",
         title: "Review",
         description:
-          "Get your edited cut back in 24–48 hours. Leave frame-accurate notes—unlimited revisions included.",
+          "Receive your edited draft within 24 to 48 hours and leave timecoded notes with unlimited revisions.",
       },
       {
         number: "03",
@@ -3636,29 +3636,29 @@ export const VIDEO_EDITING_DATA: ServiceData = {
   clientProof: {
     eyebrow: "CLIENT OUTCOMES",
     client: "Manish Pinjani & Qova Performance",
-    metric: "0 → 100K Followers",
+    metric: "0 to 100K Followers",
     metricLabel: "+150% Watch Time & 7.2X Paid Ad ROAS",
     summary:
-      "We don't measure edits by transitions—we measure them by subscribers, ROAS, and bookings. Hook-first editing and spatial sound design drove 0 to 100K organic followers in 6 months and 7.2X return on ad spend.",
+      "We judge edits on watch time, subscribers, ROAS, and table enquiries, including helping grow 0 to 100K organic followers in 6 months and supporting a 7.2X return on ad spend.",
     sectorsLine: "F&B & Restaurants, Boutique Hospitality, Founder Brands, D2C Performance Teams",
     industryTabs: [
       {
         industry: "Founder Brands",
         client: "Manish Pinjani",
-        metric: "0 → 100K in 6 mo",
-        summary: "Retention-edited founder reels that compounded organic reach and inbound leads.",
+        metric: "0 to 100K in 6 mo",
+        summary: "Short-form founder edits that grew organic reach and inbound conversations.",
       },
       {
         industry: "Performance Ads",
         client: "Qova Ad Edits",
-        metric: "7.2X ROAS • ₹48L+ Rev",
-        summary: "Rapid 3-second hook swaps built for Meta and Reels direct-response scale.",
+        metric: "7.2X ROAS, ₹48L+ Rev",
+        summary: "Three-second opening hook variants edited for Meta and Reels creative testing.",
       },
       {
         industry: "F&B & Hospitality",
         client: "Hospitality & Dining Partners",
         metric: "3.8X Table Inquiries",
-        summary: "Sensory dish-pour and property walkthrough reels driving weekend reservations.",
+        summary: "Food preparation and property walkthrough reels driving weekend reservations.",
       },
     ],
   },
@@ -3666,7 +3666,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
     layout: "phone-scroll",
     tag: "OUTCOME-LED CASE CARDS",
     headline: "Edits measured by revenue, followers & ROAS",
-    subtitle: "Every cut is engineered for a business outcome—not just a nice timeline.",
+    subtitle: "Each cut is paced around watch time and customer action.",
     items: [
       {
         id: "ve-talking-head",
@@ -3681,8 +3681,8 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         poster: videos.connectScript1?.thumbnailUrl,
         href: "/services/personal-branding",
         description:
-          "Tight breath cuts, kinetic captions, and retention B-roll that turned weekly founder thoughts into 100K+ followers.",
-        deliverables: ["Custom Captions", "Retention Pacing", "24–48h Delivery"],
+          "Tight breath cuts, clean subtitles, and supporting B-roll turning weekly founder clips into 100K+ followers.",
+        deliverables: ["Custom Captions", "Retention Pacing", "24 to 48h Delivery"],
       },
       {
         id: "ve-ad-edit",
@@ -3697,7 +3697,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         poster: videos.gQovaAiEditsBatch4?.thumbnailUrl,
         href: "/services/performance-marketing",
         description:
-          "Multi-hook 3-second opening variations built for rapid Meta creative testing and lower CPA.",
+          "Multi-hook 3-second opening variations prepared for rapid Meta creative testing and lower CPA.",
         deliverables: ["3 Hook Variants", "Bold Subtitles", "9:16 & 4:5 Exports"],
       },
       {
@@ -3713,7 +3713,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         poster: videos.product5BikesreelFinal?.thumbnailUrl,
         href: "/services/content-creation",
         description:
-          "Speed ramps, spatial sound design, and beat-matched cuts engineered for instant replays and shares.",
+          "Speed ramps, crisp exhaust audio, and beat-matched cuts encouraging organic replays and shares.",
         deliverables: ["Spatial SFX", "Speed Ramping", "Color Grade"],
       },
       {
@@ -3729,7 +3729,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         poster: videos.productEnergy?.thumbnailUrl,
         href: "/services/food-beverage",
         description:
-          "Crisp foley sound, pour-shot pacing, and offer-led end cards turning product footage into direct sales.",
+          "Clean foley sound, pour-shot pacing, and direct end cards turning product footage into store clicks.",
         deliverables: ["Foley Sound Mix", "Beat Sync", "Direct-Response CTA"],
       },
     ],
@@ -3739,7 +3739,7 @@ export const VIDEO_EDITING_DATA: ServiceData = {
     headlineLine1: "Questions,",
     headlineLine2: "Answered.",
     description:
-      "Plain answers on our 24–48h turnaround, flat-monthly vs per-asset pricing, and cancel-anytime policy.",
+      "Plain answers on 24 to 48h turnaround, flat-monthly vs per-asset pricing, and cancel-anytime terms.",
     ctaText: "Book a Free Strategy Call",
     ctaHref: "#service-booking-form",
     items: [
@@ -3748,14 +3748,14 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         number: "01",
         question: "How does the flat-monthly unlimited editing plan work?",
         answer:
-          "You get a dedicated editor pod and an unlimited request queue. Submit as many reels, ad cuts, or YouTube edits as you want—we work through them one active request at a time (or two on Scale) with 24–48h turnaround, unlimited revisions, and zero lock-in. Cancel or pause anytime.",
+          "Your team submits reels, ad cuts, or YouTube edits into a single queue and receives one active edit at a time (or two on Scale) within 24 to 48 hours, with unlimited revisions and no annual contract.",
       },
       {
         id: "faq-ve-2",
         number: "02",
         question: "Can I buy single per-asset edits instead of a monthly plan?",
         answer:
-          "Yes. With 0% pricing surprises, our per-asset starting rates are published right on this page—from ₹2,000 for F&B/hospitality reels and ₹3,500 for founder cuts to ₹8,500 for full YouTube episodes.",
+          "Per-asset rates are available without a monthly plan, starting at ₹2,000 for F&B or hospitality reels, ₹3,500 for founder cuts, ₹4,500 for ad hook packs, and ₹8,500 for YouTube episodes.",
       },
       {
         id: "faq-ve-3",
@@ -3769,22 +3769,22 @@ export const VIDEO_EDITING_DATA: ServiceData = {
         number: "04",
         question: "Why do you specialize in F&B, hospitality, and founder brands?",
         answer:
-          "Those categories live or die on sensory pacing, authentic authority, and local/social proof. Our editors already know how to cut a pour shot, a hotel walkthrough, or a founder story so it drives bookings and followers—not just empty views.",
+          "Those categories rely on sensory pacing, founder credibility, and strong local proof. Our editors know how to pace a pour shot, a property walkthrough, or a founder story so it supports bookings and follower growth.",
       },
       {
         id: "faq-ve-5",
         number: "05",
         question: "What if I want to test your quality before subscribing?",
         answer:
-          "Send us one raw clip or book a free 20-minute strategy call. We'll cut a free sample edit or map your monthly content cadence before you spend a rupee.",
+          "Send one raw clip or book a 20-minute call and we will edit a sample clip before you commit to a monthly plan.",
       },
     ],
   },
   close: {
-    eyebrow: "FREE SAMPLE EDIT",
-    headline: "Ready for 24–48h edits that drive real revenue?",
+    eyebrow: "SAMPLE EDIT OFFER",
+    headline: "Get reliable 24 to 48h video turnaround for your brand.",
     subline:
-      "Book a quick strategy call—or send a raw clip for a free sample edit. Cancel anytime, 0% pricing surprises.",
+      "Book a short call or send a raw clip for a sample edit. Pause or cancel monthly plans anytime.",
     ctaLabel: "Book a Free Strategy Call",
     whatsappPrefill: "Hi The Digital Pillar, I'd like to book a strategy call / free sample edit for Video Editing.",
   },
@@ -3793,16 +3793,16 @@ export const VIDEO_EDITING_DATA: ServiceData = {
 export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
   slug: "influencer-management",
   name: "Influencer Management",
-  metaTitle: "Influencer Management & Creator Campaigns | The Digital Pillar",
+  metaTitle: "Influencer Marketing Agency in Pune",
   metaDescription:
-    "The right creators, run like a campaign. Vetted creator roster, end-to-end execution, ad reuse rights, and clear ROI reporting.",
+    "Influencer campaign management in Pune and India. Vetted creator sourcing, briefs, ad usage rights, and performance tracking by CPA and ROAS.",
   hero: {
     tag: "INFLUENCER MANAGEMENT",
     titleLine1: "Accelerate your",
     titleLine2: "influencer marketing machine.",
     headlineHighlight: "influencer marketing machine.",
     subtitle:
-      "Making creator partnerships fast, transparent, and profitable—built around CAC, CPA, and ROAS instead of vanity reach.",
+      "Creator partnerships managed clearly around customer acquisition cost, usage rights, and sales rather than vanity impressions.",
     bannerImage: "/images/service-template/hero-discs.jpg",
     bannerAlt: "Influencer management and vetted creator roster",
     primaryCtaLabel: "Talk to an Expert",
@@ -3849,61 +3849,61 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
   },
   whatYouGet: {
     eyebrow: "WHAT YOU GET",
-    headline: "Access to real creators plus end-to-end accountability",
+    headline: "Creator partnerships managed from vetting through reporting",
     pricePosture: {
-      label: "FREE CAMPAIGN PLAN FIRST",
+      label: "CAMPAIGN PLAN INCLUDED",
       detail:
-        "We map the right creator tiers, deliverables, and expected reach for your budget before any campaign launches.",
+        "We recommend the right creator mix, deliverables, and usage licensing for your budget before campaigns go live.",
     },
     cards: [
       {
         title: "Creator matching",
         description:
-          "We pick creators by fit and real engagement, not just follower count.",
+          "Creators are vetted by audience demographics, comment authenticity, and category relevance.",
       },
       {
         title: "Campaign management",
         description:
-          "Briefs, negotiation, content approval, and scheduling, handled for you.",
+          "Outreach, rate negotiation, creative briefs, content approvals, and payouts managed in one place.",
       },
       {
         title: "Content rights",
         description:
-          "We secure the right to reuse the best content in your own ads.",
+          "Clear commercial usage and whitelisting agreements included so you can run top videos as paid ads.",
       },
       {
         title: "Reporting",
         description:
-          "Reach, engagement, and the results that matter, in one clear view.",
+          "Creator-by-creator tracking across views, engagement, clicks, and attributed conversions.",
       },
     ],
   },
   signature: {
-    eyebrow: "SIGNATURE SYSTEM",
-    methodName: METHOD_NAME,
-    headline: "Access plus accountability.",
-    body: "Anyone can hand you a list of creators. We bring a vetted roster, run the campaign end to end, and hold it to real numbers, so you know what each creator delivered and which ones to run again.",
+    eyebrow: "CAMPAIGN GOVERNANCE",
+    methodName: "Vetted Creator Campaign Management",
+    headline: "Accountability across every creator deliverable.",
+    body: "Hiring influencers one by one takes weeks of DMs, follow-ups, and contract chasing. We pair a vetted creator roster with clear briefs, upfront ad rights, and honest attribution so you know which partnerships generate real customers.",
     oldWay: {
       label: "THE USUAL",
-      text: "Pay a big creator, hope for the best, and never know what it returned.",
+      text: "Book a large creator by follower count alone and never see what sales resulted.",
       points: [
-        "Inflated follower counts with fake or low-intent engagement",
-        "Chasing creators manually for drafts, posting, and invoices",
-        "No usage rights to amplify winning videos in paid ads",
+        "Inflated follower metrics with low buyer intent",
+        "Hours lost chasing drafts, posting dates, and invoices",
+        "No permission to reuse winning creator clips in paid ads",
       ],
     },
     ourWay: {
       label: "OUR WAY",
-      text: "A vetted roster, a managed campaign, and a report on what each creator actually delivered.",
+      text: "Curated creators, full campaign logistics, and clear post-campaign reporting on cost and conversions.",
       points: [
-        "Audience fit and real engagement verified before shortlisting",
-        "Contracts, briefs, approvals, and payouts handled end to end",
-        "Reuse rights secured so top creator videos fuel your Meta ads",
+        "Audience quality and engagement checked before shortlisting",
+        "Briefs, contracts, approvals, and payouts coordinated end to end",
+        "Ad reuse terms agreed upfront so top clips support Meta and YouTube ads",
       ],
     },
   },
   valueProposition: {
-    headline: "Access plus accountability.",
+    headline: "Curated creator selection paired with full logistics.",
     card1: {
       title: "Matching & Management",
       description: "Vetted creators, briefs, approvals, and scheduling.",
@@ -3922,10 +3922,10 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
     },
   },
   framework: {
-    tag: `${METHOD_NAME.toUpperCase()} // HOW WE WORK`,
-    headline: "How we work",
+    tag: "CREATOR WORKFLOW",
+    headline: "How creator campaigns run",
     description:
-      "Four accountable steps from campaign goal to creator-level ROI report.",
+      "Four accountable steps from setting campaign goals to reporting creator ROI.",
     imageSrc: "/images/service-template/framework-discs.jpg",
     imageAlt: "Four step influencer campaign process",
     ctaText: "Book a free campaign plan",
@@ -3934,22 +3934,22 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
       {
         number: "01",
         title: "Plan",
-        description: "We set the goal, the budget, and the kind of creator that fits.",
+        description: "Confirm your target audience, offer, budget, and preferred creator tiers.",
       },
       {
         number: "02",
         title: "Match",
-        description: "We shortlist creators by real engagement and audience fit.",
+        description: "Shortlist vetted creators after checking real engagement and past sponsored content.",
       },
       {
         number: "03",
         title: "Run",
-        description: "Briefs, negotiation, approvals, and posting, all managed.",
+        description: "Manage briefs, contracts, product seeding, draft feedback, and live posting dates.",
       },
       {
         number: "04",
         title: "Report",
-        description: "What each creator returned, and who is worth running again.",
+        description: "Review CPM, clicks, conversions, and ad reuse potential by individual creator.",
       },
     ],
   },
@@ -3959,7 +3959,7 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
     metric: "+620K Views",
     metricLabel: "Organic creator reach & 38% direct web conversion lift",
     summary:
-      "Matched aesthetic wellness and fashion creators with clear creative briefs and reuse rights — driving 620K+ organic views and a 38% uplift in direct website conversions.",
+      "Matched wellness and fashion creators with clear creative briefs and ad usage rights, driving 620K+ organic views and a 38% uplift in direct website conversions.",
     sectorsLine: "Beauty & Wellness, Fashion & Apparel, F&B & Hospitality Launches, D2C",
     industryTabs: [
       {
@@ -4068,35 +4068,35 @@ export const INFLUENCER_MANAGEMENT_DATA: ServiceData = {
         number: "01",
         question: "Do you have your own vetted creator roster?",
         answer:
-          "Yes. We maintain a vetted roster of 250+ creators across beauty, fashion, tech, finance, and hospitality, and we also custom-source niche creators for specific briefs.",
+          "We maintain an active roster of 250+ vetted creators across beauty, fashion, tech, finance, and hospitality, and also source fresh niche creators when a brief calls for it.",
       },
       {
         id: "faq-inf-2",
         number: "02",
         question: "How do you vet creators beyond follower count?",
         answer:
-          "We audit audience demographics, comment authenticity, average view consistency, and past conversion fit—filtering out inflated or low-intent accounts before shortlisting.",
+          "We review audience demographics, comment authenticity, average view consistency, and past campaign fit so inflated or low-intent accounts never make the shortlist.",
       },
       {
         id: "faq-inf-3",
         number: "03",
         question: "Do you handle outreach, contracts, briefs, and payouts?",
         answer:
-          "Yes. Our Logistics pillar owns the entire workflow from outreach and rate negotiation to creative briefs, draft approvals, posting schedules, and creator payouts.",
+          "Every operational step from outreach and fee negotiation to creative briefs, draft reviews, live scheduling, and creator payouts is handled by our campaign team.",
       },
       {
         id: "faq-inf-4",
         number: "04",
         question: "Can we run winning creator videos in our paid ads?",
         answer:
-          "Yes. We negotiate paid whitelisting, Spark Ads, and ad reuse rights upfront so your top-performing creator videos can be amplified for ROAS.",
+          "Paid whitelisting, Spark Ads, and ad reuse terms are negotiated into contracts upfront so top-performing creator videos can run inside your paid campaigns.",
       },
       {
         id: "faq-inf-5",
         number: "05",
         question: "How do you measure campaign success?",
         answer:
-          "We report against your actual business goal—tracking CPM, engagement, UTM clicks, CAC, CPA, and ROAS—so you know exactly which creators to scale.",
+          "We report against your business goal by tracking CPM, engagement, UTM clicks, CAC, CPA, and ROAS so you know which creators to re-book.",
       },
     ],
   },

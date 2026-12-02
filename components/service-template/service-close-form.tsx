@@ -263,7 +263,7 @@ export function ServiceCloseAndForm({
                   {isSubmitted && (
                     <div className="flex items-center gap-2 text-xs sm:text-sm text-[#fdbb11] font-medium">
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      <span>Booked — we reply within one working day.</span>
+                      <span>Booked. We reply within one working day.</span>
                     </div>
                   )}
                 </div>

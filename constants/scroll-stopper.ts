@@ -29,10 +29,10 @@ export const SCROLL_STOPPER_CONTENT: ScrollStopperContent = {
     line2: "to scroll past?",
   },
   description:
-    "A tailoring house that needed to look as premium as its garments. We handled the brand film end to end — direction, motion, sound — then built a reel engine to keep it showing up in the feed.",
+    "From fashion films to hospitality reels and real estate tours, we handle direction, shooting, editing, and sound so your brand earns attention on every feed.",
   bottomHeadline: {
-    line1: "Lets create",
-    line2: "something big !",
+    line1: "Let's build",
+    line2: "something big.",
   },
   ctaHref: "/contact",
   cards: [

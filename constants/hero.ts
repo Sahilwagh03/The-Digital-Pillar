@@ -49,11 +49,11 @@ export const HERO_CONTENT: HeroContent = {
   ],
   rotationIntervalMs: 2600,
   description:
-    "We are The Digital Pillar, a full-service marketing agency based in Pune. We work with believers & big dreamers to help them achieve their vision.",
+    "We are a digital marketing agency in Pune helping businesses attract the right customers, generate qualified leads, and grow revenue.",
   mobileDescription:
-    "Full-service marketing agency in Pune helping ambitious brands scale.",
+    "Digital marketing agency in Pune helping businesses generate leads and grow.",
   cta: {
-    label: "BOOK A DEMO",
+    label: "BOOK A CONSULTATION",
     href: "/contact",
   },
   images: [

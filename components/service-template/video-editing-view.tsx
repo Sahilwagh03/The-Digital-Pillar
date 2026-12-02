@@ -28,7 +28,7 @@ const HOW_IT_WORKS_STEPS = [
     number: "02",
     title: "Review",
     description:
-      "Get your edit back in 24–48 hours. Leave notes directly on the cut—unlimited revisions included.",
+      "Get your edit back in 24 to 48 hours and leave notes directly on the cut with unlimited revisions.",
   },
   {
     number: "03",
@@ -58,7 +58,7 @@ const FORMAT_PRICING_BLOCKS = [
   {
     id: "performance-ads",
     tag: "PAID SOCIAL ADS",
-    title: "Multi-Hook Ad Cuts Built for ROAS",
+    title: "Multi-Hook Ad Cuts for ROAS Testing",
     price: "From ₹4,500 / pack",
     description:
       "Three interchangeable 3-second opening hooks around one core body so your media buyers can test and scale winners fast.",
@@ -69,7 +69,7 @@ const FORMAT_PRICING_BLOCKS = [
     title: "Full Episodes + Weekly Short Clips",
     price: "From ₹8,500 / video",
     description:
-      "Narrative YouTube episodes and podcasts edited with chapters, pacing, and 5–7 vertical cutdowns ready for daily posting.",
+      "YouTube episodes and podcasts edited cleanly with chapters, pacing, and 5 to 7 vertical cutdowns ready for daily posting.",
   },
 ];
 
@@ -78,7 +78,7 @@ const MONTHLY_PLANS = [
     name: "Growth Pod",
     price: "₹45,000",
     period: "/mo",
-    subline: "24–48h turnaround • Cancel anytime",
+    subline: "24 to 48h turnaround • Cancel anytime",
     deliverables: [
       "Unlimited editing queue (1 active request)",
       "Unlimited revisions + locked brand kit",
@@ -115,9 +115,9 @@ const MONTHLY_PLANS = [
 const EXECUTIVE_TESTIMONIALS = [
   {
     quote:
-      "Consistent hook-first editing took our founder reels from 3K views to 100K+ followers in six months—without me ever opening Premiere.",
+      "Consistent hook-first editing took our founder reels from 3K views to 100K+ followers in six months without me ever opening Premiere.",
     name: "Manish Pinjani",
-    role: "Founder, Connect Media • 0 → 100K Followers",
+    role: "Founder, Connect Media • 0 to 100K Followers",
   },
   {
     quote:
@@ -133,7 +133,7 @@ const EXECUTIVE_TESTIMONIALS = [
   },
   {
     quote:
-      "Zero revision drama and 24–48h delivery. Having a dedicated pod that already knows our fonts and pacing saves us 15+ hours a week.",
+      "Zero revision drama and 24 to 48h delivery. Having a dedicated pod that already knows our fonts and pacing saves us 15+ hours a week.",
     name: "Apex Supermoto",
     role: "Automotive & Lifestyle • +410% Shares",
   },
@@ -155,15 +155,15 @@ const COMPARISON_ROWS: {
     dimension: "Turnaround",
     diy: { text: "Hours lost after work", status: "bad" },
     ai: { text: "Needs manual cleanup", status: "mid" },
-    inHouse: { text: "3–5 days per cut", status: "mid" },
-    tdp: { text: "24–48h SLA", status: "good" },
+    inHouse: { text: "3 to 5 days per cut", status: "mid" },
+    tdp: { text: "24 to 48h SLA", status: "good" },
   },
   {
     dimension: "Hook & Retention",
     diy: { text: "Flat pacing", status: "bad" },
     ai: { text: "Generic auto-captions", status: "bad" },
     inHouse: { text: "Varies by hire", status: "mid" },
-    tdp: { text: "3-sec hook engineered", status: "good" },
+    tdp: { text: "3-sec hook pacing", status: "good" },
   },
   {
     dimension: "Revisions & QC",
@@ -176,7 +176,7 @@ const COMPARISON_ROWS: {
     dimension: "Cost & Lock-In",
     diy: { text: "Your founder time", status: "bad" },
     ai: { text: "Low cost, low retention", status: "mid" },
-    inHouse: { text: "₹60k–₹1.2L/mo payroll", status: "bad" },
+    inHouse: { text: "₹60k to ₹1.2L/mo payroll", status: "bad" },
     tdp: { text: "₹45k/mo • Cancel anytime", status: "good" },
   },
 ];
@@ -378,7 +378,7 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
               Every format. Clear starting prices.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-neutral-400">
-              Built for F&amp;B, hospitality, and founder brands—with 0% pricing surprises.
+              Clear starting rates for F&amp;B, hospitality, and founder channels.
             </p>
           </div>
 

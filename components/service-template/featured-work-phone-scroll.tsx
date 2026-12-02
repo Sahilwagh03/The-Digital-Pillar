@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { MediaCard } from "@/components/ui/media-card";
 import { ServiceFeaturedWorkData } from "@/constants/services";
 import { cn } from "@/lib/utils";
@@ -307,6 +308,7 @@ export function FeaturedWorkPhoneScroll({
                         {item.client && (
                           <>
                             <span className="w-1 h-1 rounded-full bg-neutral-600" />
+                            <ClientLogo name={item.client} size="xs" />
                             <span className="text-xs font-mono text-neutral-400 tracking-wider uppercase">
                               {item.client}
                             </span>
@@ -357,7 +359,7 @@ export function FeaturedWorkPhoneScroll({
 
                     <p className="text-sm sm:text-base text-neutral-400 font-normal leading-relaxed max-w-xl font-primary mb-5">
                       {item.description ||
-                        "Engineered for high conversion velocity, native audience retention, and algorithmic amplification across modern social channels."}
+                        "Produced to hold viewer attention past the first three seconds, drive engagement, and support paid and organic campaign goals."}
                     </p>
 
                     {item.deliverables && item.deliverables.length > 0 && (

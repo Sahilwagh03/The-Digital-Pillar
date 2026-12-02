@@ -38,7 +38,7 @@ export const SELECTED_WORK_CONTENT: SelectedWorkContent = {
     category: "PERSONAL BRAND",
     title: "Manish Pinjani",
     description:
-      "0 to 100K followers in 6 months for Times Restaurateur of the Year 2026. Built an organic personal brand and content engine that established industry authority across Pune.",
+      "Grew from 0 to 100K followers in 6 months for Times Restaurateur of the Year 2026 through a consistent personal branding and video content system in Pune.",
     imageSrc:
       "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/work_show_case_1",
     href: "https://www.instagram.com/p/Dft1ZC_xX6D/",
@@ -50,7 +50,7 @@ export const SELECTED_WORK_CONTENT: SelectedWorkContent = {
       category: "PERSONAL BRAND",
       title: "Manish Pinjani",
       description:
-        "0 to 100K followers in 6 months for Times Restaurateur of the Year 2026. Built an organic personal brand and content engine that established industry authority across Pune.",
+        "Grew from 0 to 100K followers in 6 months for Times Restaurateur of the Year 2026 through a consistent personal branding and video content system in Pune.",
       imageSrc:
         "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/work_show_case_1",
       href: "https://www.instagram.com/p/Dft1ZC_xX6D/",
@@ -58,10 +58,10 @@ export const SELECTED_WORK_CONTENT: SelectedWorkContent = {
     },
     {
       id: "rmh-foods-growth",
-      category: "HOSPITALITY SCALE",
+      category: "HOSPITALITY GROWTH",
       title: "RMH Foods",
       description:
-        "Scaled 5+ dining destinations including Chulbul Kebabs, Chulbul Dhaba, and Lehza Veg Divine to 3X revenue with viral culinary storytelling and high-impact local performance marketing.",
+        "Scaled 5+ dining venues including Chulbul Kebabs, Chulbul Dhaba, and Lehza Veg Divine to 3X revenue using local food storytelling and targeted paid campaigns.",
       imageSrc:
         "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/work_show_case_2",
       href: "https://www.instagram.com/p/Dft1XRVRMht/",
@@ -69,10 +69,10 @@ export const SELECTED_WORK_CONTENT: SelectedWorkContent = {
     },
     {
       id: "pune-real-estate-performance",
-      category: "PERFORMANCE ACQUISITION",
+      category: "PERFORMANCE MARKETING",
       title: "Pune Real Estate",
       description:
-        "Generated 100 qualified leads and closed 35 high-ticket property deals in just 3 months across 4 premium projects covering 75K+ sq.ft in Pune.",
+        "Generated 100 qualified buyer leads and closed 35 property deals in 3 months across 4 residential projects covering 75K+ sq.ft in Pune.",
       imageSrc:
         "https://ik.imagekit.io/bnpgvsevn/the-digital-pillar/thumbnails/work_show_case_3",
       href: "https://www.instagram.com/p/Dft1VfjxqpQ/",
@@ -80,19 +80,19 @@ export const SELECTED_WORK_CONTENT: SelectedWorkContent = {
     },
     {
       id: "paradise-real-estate",
-      category: "LUXURY REAL ESTATE",
+      category: "REAL ESTATE",
       title: "Paradise Punawale",
       description:
-        "Architectural visual systems and high-tempo walkthroughs designed to engage high-net-worth property buyers and drive qualified inquiries.",
+        "Produced architectural walkthrough videos and buyer lead funnels built to attract serious property buyers and generate site visit bookings.",
       imageSrc: "/images/selected-work/paradise-real-estate.jpg",
       href: "/services/real-estate",
       ctaLabel: "VIEW CASE STUDY",
     },
   ],
   endCta: {
-    headlineLine1: "Discover our complete collection of",
-    headlineLine2: "digital experiences, brands,",
-    headlineLine3: "and platforms.",
+    headlineLine1: "Explore how our marketing,",
+    headlineLine2: "creative, and web teams",
+    headlineLine3: "work together.",
     ctaLabel: "EXPLORE ALL SERVICES",
     href: "/services",
   },

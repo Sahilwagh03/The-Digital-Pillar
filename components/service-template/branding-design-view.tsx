@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceFaq } from "./service-faq";
@@ -35,7 +36,7 @@ interface BrandingDesignViewProps {
 
 const HERO_STATS = [
   { value: "10+ yrs", label: "Designing cohesive brands" },
-  { value: "120+", label: "Identities built & elevated" },
+  { value: "120+", label: "Identities launched & refreshed" },
   { value: "4.9/5", label: "Average client rating" },
   { value: "250+", label: "Brand systems & rollouts" },
 ];
@@ -92,82 +93,82 @@ const CAPABILITIES: {
 }[] = [
     {
       title: "Brand Strategy & Positioning",
-      timeline: "2 – 4 weeks",
+      timeline: "2 to 4 weeks",
       spanStart: 0,
       spanWidth: 38,
       category: "Strategy",
       description:
-        "We audit your market, competitors, and buyer perception to define a sharp positioning wedge that lets you command higher margins.",
+        "We review your market, competitors, and buyer perception to define clear positioning that supports stronger pricing.",
       deliverables: ["Category & competitor audit", "Positioning statement", "Audience persona map"],
     },
     {
       title: "Naming & Verbal Identity",
-      timeline: "2 – 5 weeks",
+      timeline: "2 to 5 weeks",
       spanStart: 8,
       spanWidth: 42,
       category: "Strategy",
       description:
-        "Memorable brand naming, taglines, and a practical tone-of-voice system so every headline, deck, and post sounds unmistakably yours.",
+        "Memorable brand naming, taglines, and a practical tone-of-voice guide so headlines, decks, and posts read clearly.",
       deliverables: ["Name & domain exploration", "Tagline & messaging pillars", "Voice & tone rules"],
     },
     {
       title: "Brand Idea & Creative Platform",
-      timeline: "1 – 3 weeks",
+      timeline: "1 to 3 weeks",
       spanStart: 12,
       spanWidth: 28,
       category: "Strategy",
       description:
-        "The conceptual metaphor and visual territory that anchors every campaign, launch, and physical space before any pixel is finalized.",
+        "The visual direction and creative concept that anchors campaigns, packaging, and spaces before final production.",
       deliverables: ["Word mapping", "Visual moodboards", "Creative territory lock"],
     },
     {
       title: "Logo Design & Mark Architecture",
-      timeline: "2 – 6 weeks",
+      timeline: "2 to 6 weeks",
       spanStart: 22,
       spanWidth: 48,
       category: "Visual System",
       description:
-        "Timeless primary marks, responsive secondary lockups, and clear-space grids engineered to stay crisp from favicons to billboards.",
+        "Distinct primary logos, secondary lockups, and clear-space grids tested to stay readable from favicons to signage.",
       deliverables: ["3 curated directions", "Primary & icon lockups", "Print + digital vector suite"],
     },
     {
       title: "Visual Language & Design System",
-      timeline: "3 – 8 weeks",
+      timeline: "3 to 8 weeks",
       spanStart: 32,
       spanWidth: 58,
       category: "Visual System",
       description:
-        "Color psychology, typography hierarchy, grid rules, and graphic motifs unified into one scalable system across web, social, and print.",
+        "Color choices, typography hierarchy, grid rules, and graphic motifs unified into one practical system across web, social, and print.",
       deliverables: ["RGB / HEX / CMYK palette", "Typography scale & pairings", "Layout & grid templates"],
     },
     {
       title: "Illustrations, Iconography & Motion",
-      timeline: "2 – 4 weeks",
+      timeline: "2 to 4 weeks",
       spanStart: 44,
       spanWidth: 34,
       category: "Visual System",
       description:
-        "Bespoke icon families, brand illustrations, and animated logo stings that give your digital product and reels unmistakable character.",
+        "Custom icon sets, brand illustrations, and animated logo stings that give your digital product and reels a recognizable look.",
       deliverables: ["Custom icon set", "Editorial graphics", "Animated logo & motion rules"],
     },
     {
       title: "Packaging, Print & Social Collateral",
-      timeline: "2 – 5 weeks",
+      timeline: "2 to 5 weeks",
       spanStart: 54,
       spanWidth: 40,
       category: "Collateral & Portals",
       description:
-        "The daily assets your customers hold and scroll — packaging dielines, menus, pitch decks, business cards, and social kit templates.",
+        "The daily assets your customers hold and see, from packaging dielines and menus to pitch decks, business cards, and social kit templates.",
       deliverables: ["Packaging & store graphics", "Pitch deck & stationery", "Editable social templates"],
     },
     {
       title: "Brand Playbook & Ongoing Support",
-      timeline: "1 – 2 weeks / Ongoing",
+      timeline: "1 to 2 weeks / Ongoing",
       spanStart: 72,
       spanWidth: 28,
       category: "Collateral & Portals",
       description:
-        "A clear, practical brand book with do's, don'ts, and real-world mockups so internal teams and vendors never drift off-brand.",
+        "A clear, practical brand book with do's, don'ts, and real-world mockups so internal teams and vendors stay consistent.",
       deliverables: ["Interactive / PDF brand book", "Usage do's & don'ts", "Optional design retainer"],
     },
   ];
@@ -179,7 +180,7 @@ const CRAFT_PROCESS = [
     ramotionTitle: "Identify the core",
     subtitle: "Audit your market, story & perception before sketching a line.",
     description:
-      "We study your existing brand touchpoints, interview key stakeholders, and map what your audience actually feels in the first 3 seconds. No guesswork — every visual choice starts from a clear strategic brief.",
+      "We study your existing brand touchpoints, interview key stakeholders, and review what your audience notices in the first 3 seconds so every visual choice starts from a clear brief.",
     artifacts: ["Brand perception audit", "Logo & tone questionnaire", "Word mapping & moodboards"],
   },
   {
@@ -188,25 +189,25 @@ const CRAFT_PROCESS = [
     ramotionTitle: "Align objectives & vision",
     subtitle: "Explore distinct creative territories before committing.",
     description:
-      "Discovery insights become 3 distinct visual directions. We share raw sketches, typography pairings, and conceptual metaphors early so you see the thinking and lock the right direction with zero surprises.",
+      "Discovery insights become 3 distinct visual directions. We share raw sketches, typography pairings, and conceptual options early so you lock the right direction with zero surprises.",
     artifacts: ["Creative brief lock", "3 distinct concept territories", "Early mark & palette trials"],
   },
   {
     step: "03",
     lollypopTitle: "The Final Finished Gems",
     ramotionTitle: "Unravel distinctiveness",
-    subtitle: "Refine the chosen direction into a razor-sharp identity.",
+    subtitle: "Refine the chosen direction into a clean visual identity.",
     description:
-      "We iterate on your chosen territory until every curve, kerning pair, and color contrast is airtight — then stress-test the identity across real-world mockups, mobile screens, signage, and packaging.",
+      "We refine your chosen territory until every curve, kerning pair, and color contrast holds up, then test the identity across real-world mockups, mobile screens, signage, and packaging.",
     artifacts: ["Finalized logo suite", "Refined color & type system", "Real-world application mockups"],
   },
   {
     step: "04",
     lollypopTitle: "Brand Playbook & Rollout",
     ramotionTitle: "Craft a cohesive identity",
-    subtitle: "Everything codified so anyone on your team can scale it.",
+    subtitle: "Everything documented so anyone on your team can apply it.",
     description:
-      "Marks, colors, typography, iconography, do's & don'ts, and daily collateral are packaged into your Brand Playbook and production-ready asset library — ready for printers, developers, and marketing teams.",
+      "Marks, colors, typography, iconography, do's & don'ts, and daily collateral are packaged into your Brand Playbook and production-ready files for printers, developers, and marketing teams.",
     artifacts: ["Complete Brand Playbook", "Print & digital master files", "Social & pitch deck kits"],
   },
 ];
@@ -254,14 +255,14 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "The Digital Pillar didn't just hand us a logo — they gave us an editorial visual language and brand playbook our whole team can execute on without second-guessing.",
+      "The Digital Pillar didn't just hand us a logo. They gave us a clear visual language and brand playbook our whole team can follow without second-guessing.",
     author: "Brand & Creative Lead",
     company: "Ela Couture",
     result: "1.8M collection reach",
   },
   {
     quote:
-      "Our township and buyer touchpoints needed to signal trust from the first glance. Their brand presentation elevated how prospects perceived our entire inventory.",
+      "Our township and buyer touchpoints needed to signal trust from the first glance. Their brand presentation lifted how prospects viewed our entire inventory.",
     author: "Marketing Director",
     company: "Paradise Group",
     result: "₹120Cr+ inventory",
@@ -356,9 +357,9 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
               </h1>
 
               <p className="mt-5 max-w-2xl text-base sm:text-lg text-white/70 leading-relaxed">
-                Designing brand identities that narrate your brand story visually —
-                combining strategic positioning, distinctive logos, color systems, and
-                practical brand playbooks built to command trust from the first glance.
+                Visual identities designed to express your positioning clearly,
+                combining brand strategy, distinctive marks, color rules, and
+                practical guidelines for everyday marketing.
               </p>
 
               {/* Single Primary CTA + Section Anchor Pills */}
@@ -504,10 +505,13 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
                 className="group rounded-2xl border border-white/[0.08] bg-[#0c0e17] p-6 transition-all hover:border-[#fdbb11]/40"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-heading text-xl font-bold text-white">
-                    {item.client}
-                  </h3>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/65">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <ClientLogo name={item.client} size="sm" showFallbackMonogram />
+                    <h3 className="font-heading text-xl font-bold text-white">
+                      {item.client}
+                    </h3>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/65">
                     {item.sector}
                   </span>
                 </div>
@@ -562,10 +566,10 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
             <div className="hidden lg:grid lg:grid-cols-12 items-center border-b border-white/[0.08] bg-white/[0.02] px-7 py-3.5 text-[11px] font-mono uppercase tracking-[0.16em] text-white/45">
               <div className="col-span-5">Capability Track</div>
               <div className="col-span-4 grid grid-cols-4 text-center">
-                <span>W1–W2</span>
-                <span>W3–W4</span>
-                <span>W5–W6</span>
-                <span>W7–W8</span>
+                <span>W1 to W2</span>
+                <span>W3 to W4</span>
+                <span>W5 to W6</span>
+                <span>W7 to W8</span>
               </div>
               <div className="col-span-3 text-right">Key Deliverables</div>
             </div>
@@ -725,7 +729,7 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
             <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#07080d] p-7 sm:p-10">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#fdbb11]/30 bg-[#fdbb11]/10 px-3 py-1 text-xs font-semibold text-[#fdbb11]">
                 <Compass className="h-3.5 w-3.5" />
-                Step {currentProcess.step} — {currentProcess.ramotionTitle}
+                Step {currentProcess.step}: {currentProcess.ramotionTitle}
               </div>
 
               <h3 className="mt-5 font-heading text-2xl sm:text-3xl font-bold text-white">
@@ -767,7 +771,7 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
               INDUSTRIES
             </p>
             <h2 className="mt-2 font-heading text-2xl sm:text-4xl font-bold tracking-tight">
-              Built for ambitious brands across high-trust categories
+              Visual systems across high-trust categories
             </h2>
           </div>
 

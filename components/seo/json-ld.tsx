@@ -11,7 +11,7 @@ export const LocalBusinessJsonLd: FC = () => {
     logo: "https://thedigitalpillar.com/logo-main.svg",
     image: "https://thedigitalpillar.com/why-choose-us.jpg",
     description:
-      "The Digital Pillar is a premier digital marketing, performance ads, personal branding, video production, and AI automation agency based in Karvenagar, Pune, Maharashtra.",
+      "The Digital Pillar is a digital marketing, paid advertising, personal branding, video production, and AI automation agency based in Karvenagar, Pune, Maharashtra.",
     telephone: "+917770010286",
     email: "info@thedigitalpillar.com",
     priceRange: "$$$",
@@ -81,43 +81,43 @@ export const LocalBusinessJsonLd: FC = () => {
             "@type": "Service",
             name: "Performance Marketing & Meta/Google Paid Ads",
             description:
-              "High-ROAS Meta & Google ad campaigns engineered for predictable customer acquisition in Pune & Mumbai.",
+              "Meta and Google ad campaigns managed around cost per lead and return on ad spend for businesses in Pune and Mumbai.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Personal Branding & Executive PR",
+            name: "Personal Branding & Executive Content",
             description:
-              "Authority-building personal branding for founders, restaurateurs, and industry leaders across Pune.",
+              "LinkedIn and Instagram personal branding in the founder's own voice for business leaders and industry specialists.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Luxury Real Estate & Hospitality Marketing",
+            name: "Real Estate & Hospitality Marketing",
             description:
-              "High-ticket property acquisition funnels and viral culinary media designed for premier Pune venues.",
+              "Property buyer lead generation, architectural walkthroughs, and local hospitality campaigns across Pune.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "AI Automations & Intelligent Workflows",
+            name: "AI Automation & Lead Workflows",
             description:
-              "Custom AI lead qualification bots, WhatsApp CRM pipelines, and autonomous sales workflows.",
+              "Custom WhatsApp lead response, CRM sync, and automated booking workflows built on your existing tools.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Video Production & Studio Media",
+            name: "Video Production & Short-Form Editing",
             description:
-              "High-tempo architectural walkthroughs, commercial cinema films, and organic short-form video reels.",
+              "Brand films, architectural walkthroughs, commercial shoots, and short-form video editing for Reels and ads.",
           },
         },
       ],

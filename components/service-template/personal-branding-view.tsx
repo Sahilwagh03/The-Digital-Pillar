@@ -24,6 +24,7 @@ import {
   Video,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { ServiceFaq } from "./service-faq";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceCloseAndForm } from "./service-close-form";
@@ -78,7 +79,7 @@ const AT_A_GLANCE_ROWS = [
   },
   {
     label: "Voice capture",
-    value: "30-min bi-weekly founder interviews — zero generic AI fluff",
+    value: "30-min bi-weekly founder interviews, no generic AI copy",
   },
   {
     label: "Creative engine",
@@ -90,11 +91,11 @@ const AT_A_GLANCE_ROWS = [
   },
   {
     label: "Typical scope",
-    value: "₹45,000 – ₹1,20,000/month depending on shoot & platform volume",
+    value: "₹45,000 to ₹1,20,000/month depending on shoot & platform volume",
   },
   {
     label: "Ownership",
-    value: "100% yours — accounts, raw footage, scripts, edits & follower base",
+    value: "100% yours: accounts, raw footage, scripts, edits & follower base",
   },
   {
     label: "Client retention",
@@ -110,27 +111,27 @@ const PLATFORM_SYSTEMS = [
     icon: Briefcase,
     headline: "B2B Authority, Inbound Deals & Executive Trust",
     description:
-      "We turn your real operating lessons into high-signal posts, carousels, and founder clips that decision-makers read—and reply to.",
+      "We turn your real operating lessons into clear, credible posts, carousels, and founder clips that decision-makers read and reply to.",
     bullets: [
-      "Profile rebuilt as a conversion landing page with clear ICP hook & CTA",
-      "3–5 voice-matched posts/week: contrarian takes, teardowns & proof stories",
-      "Strategic comment & DM workflows that convert profile views into calls",
+      "Profile updated as a conversion landing page with a clear ICP headline & CTA",
+      "3 to 5 voice-matched posts weekly: operating lessons, teardowns & case stories",
+      "Comment & DM follow-up workflows helping convert profile views into calls",
     ],
     proofMetric: "+350K Reach",
-    proofContext: "B2B executive series built from 30-minute monthly voice captures",
+    proofContext: "B2B executive series produced from 30-minute monthly voice captures",
   },
   {
     id: "instagram",
     name: "Instagram Reels",
     tagline: "Short Video & Category Fame",
     icon: Film,
-    headline: "High-Retention Short Video & Category Fame",
+    headline: "High-Retention Short Video & Category Recognition",
     description:
-      "Scroll-stopping talking-head reels, behind-the-scenes founder reality, and sharp visual storytelling engineered for Indian & global feeds.",
+      "Clear talking-head reels, behind-the-scenes founder operations, and concise stories shaped for Indian and international audiences.",
     bullets: [
-      "Hook-engineered 30–60s scripts tailored to your natural speaking cadence",
-      "Planned monthly shoot sprints (12–20 reels in a single half-day)",
-      "Bio, Highlights & ManyChat/DM funnels turning views into enquiries",
+      "Natural 30 to 60s scripts tailored to your everyday speaking cadence",
+      "Planned monthly shoot sprints (12 to 20 reels in a single half-day)",
+      "Bio, Highlights & ManyChat DM workflows turning profile traffic into enquiries",
     ],
     proofMetric: "0 to 100K",
     proofContext: "Manish Pinjani • 100K organic followers in 6 months",
@@ -142,11 +143,11 @@ const PLATFORM_SYSTEMS = [
     icon: PlaySquare,
     headline: "Long-Form Depth & Evergreen Search Authority",
     description:
-      "Deep-dive founder videos, podcast appearances, and Shorts cutdowns that build trust long before a prospect gets on a call with you.",
+      "Detailed founder videos, podcast conversations, and Shorts cutdowns that establish credibility before a prospect books a call.",
     bullets: [
-      "Long-form episodes sliced into 10+ native Shorts & LinkedIn clips",
-      "Search-indexed titles & thumbnails built around buyer-intent questions",
-      "Compounding library that warms up high-ticket clients 24/7",
+      "Long-form episodes sliced into 10+ vertical Shorts & LinkedIn clips",
+      "Search-friendly titles & thumbnails addressing real buyer questions",
+      "An evergreen video library answering common pre-sales questions",
     ],
     proofMetric: "4.2X Retention",
     proofContext: "Watch-time lift on founder business & unit-economics breakdowns",
@@ -160,9 +161,9 @@ const PLATFORM_SYSTEMS = [
     description:
       "Crisp daily observations, frameworks, and industry commentary that put you in front of founders, investors, and media.",
     bullets: [
-      "Fast-turnaround commentary on industry shifts in your exact tone",
-      "Thread breakdowns of your best case studies and operating playbooks",
-      "Cross-pollinated into LinkedIn carousels and newsletter issues",
+      "Timely commentary on industry changes written in your natural tone",
+      "Thread breakdowns of real case studies and operating lessons",
+      "Adapted into LinkedIn carousels and email memos",
     ],
     proofMetric: "15 Min/Wk",
     proofContext: "Total founder review time needed to stay active daily",
@@ -178,10 +179,10 @@ const PLATFORM_SYSTEMS = [
     bullets: [
       "Bi-weekly founder memo repurposed directly from your voice notes",
       "Entity-rich bio, press & topic clusters for AI answer-engine visibility",
-      "Direct lead-magnet capture so algorithm shifts never hurt your pipeline",
+      "Direct email capture so platform algorithm shifts never stop lead flow",
     ],
     proofMetric: "10M+ Views",
-    proofContext: "Cross-channel organic impressions compounding into owned pipeline",
+    proofContext: "Cross-channel organic views supporting steady inbound enquiries",
   },
 ];
 
@@ -200,7 +201,7 @@ const SAMPLE_PLAN_TABS = [
     notes: [
       "Names the exact category, geography, and hard-won proof upfront",
       "Filters out generic followers and attracts franchise & B2B buyers",
-      "Gives every Reel and LinkedIn post a clear recurring narrative",
+      "Gives every Reel and LinkedIn post a clear recurring point of view",
     ],
   },
   {
@@ -211,13 +212,13 @@ const SAMPLE_PLAN_TABS = [
     beforeLabel: "Weak Original Opener",
     beforeText:
       '"Today I want to talk about why quality control is really important when you open new restaurant outlets."',
-    afterLabel: "TDP Engineered Hook",
+    afterLabel: "TDP Revised Hook",
     afterText:
-      '"I walked into my own Hinjewadi outlet unannounced at 11 PM—and found 3 things that would have cost us ₹4L/month if I hadn\'t."',
+      '"I walked into my own Hinjewadi outlet unannounced at 11 PM and found 3 things that would have cost us ₹4L/month if I hadn\'t."',
     notes: [
-      "Opens with an immediate, specific scene instead of a lecture",
+      "Opens with an immediate, specific scene",
       "Ties operational rigor to a concrete ₹ number in the first 3 seconds",
-      "Builds founder credibility through transparency, not bragging",
+      "Builds founder credibility through real detail",
     ],
   },
   {
@@ -230,9 +231,9 @@ const SAMPLE_PLAN_TABS = [
       "Founder shares a quick story about rejecting a bad franchise location despite a ₹25L upfront offer because footfall quality didn't match.",
     afterLabel: "TDP Shot-Ready Script",
     afterText:
-      '[0–3s Hook]: "We turned down ₹25 Lakhs on the table this week. Here\'s why." → [4–25s Story]: 3 unit-economics checks the location failed → [26–45s Lesson]: Why short-term franchise fees kill long-term brand equity → [46–60s CTA]: "Comment \'CHECKLIST\' and I\'ll send our 9-point site audit."',
+      '[0 to 3s Hook]: "We turned down ₹25 Lakhs on the table this week. Here\'s why." Then [4 to 25s Story]: 3 unit-economics checks the location failed, followed by [26 to 45s Lesson]: Why short-term franchise fees weaken long-term store economics, closing with [46 to 60s CTA]: "Comment CHECKLIST and I will send our 9-point site audit."',
     notes: [
-      "Written from your real voice note—zero made-up corporate jargon",
+      "Written from your real voice note with zero made-up corporate jargon",
       "Includes visual B-roll cues and on-screen caption pacing",
       "Built-in keyword CTA to capture warm inbound leads in DMs",
     ],
@@ -262,7 +263,7 @@ const SPRINT_STEPS = [
     timing: "Week 1",
     title: "Positioning & Audit",
     description:
-      "Audit profiles, competitors, and buyer objections—then lock your category angle.",
+      "Audit profiles, competitors, and buyer objections, then lock your category angle.",
   },
   {
     number: "02",
@@ -280,7 +281,7 @@ const SPRINT_STEPS = [
   },
   {
     number: "04",
-    timing: "Weeks 2–3",
+    timing: "Weeks 2 to 3",
     title: "First Launch",
     description:
       "First batch of scripts, carousels, and edited reels goes live after 5-min approval.",
@@ -297,7 +298,7 @@ const SPRINT_STEPS = [
     timing: "Day 45+",
     title: "Scale Inbound",
     description:
-      "Monthly teardown of profile visits, DMs, and booked calls—scaling winning formats.",
+      "Monthly review of profile visits, DMs, and booked calls to expand winning formats.",
   },
 ];
 
@@ -317,8 +318,8 @@ const THREE_LEVERS = [
     eyebrow: "PRODUCTION",
     title: "High-Velocity Content Engine",
     description:
-      "From hook scripting and teleprompter-free direction to cinema-grade editing and LinkedIn carousels—one 2-hour sprint fuels an entire month.",
-    metric: "12–20 Assets / Mo",
+      "From hook scripting and natural camera direction to sharp editing and LinkedIn carousels, one 2-hour sprint fuels an entire month.",
+    metric: "12 to 20 Assets / Mo",
   },
   {
     number: "03",
@@ -369,23 +370,23 @@ const WHY_CHOOSE_TDP = [
     icon: UserCheck,
     title: "Senior strategists write your voice",
     description:
-      "No handing your reputation to junior copywriters or raw ChatGPT prompts. Strategists who understand business run your narrative.",
+      "Your reputation never gets handed to junior writers or generic AI templates. Senior strategists write every piece from your voice notes.",
   },
   {
     icon: Layers,
     title: "Strategy, shoot & edit under one roof",
     description:
-      "The same team that studies your analytics writes your next hook and directs your next shoot—zero agency relay.",
+      "The same team reviewing your analytics writes your next hook and directs your next shoot, with no outside handoffs.",
   },
   {
     icon: Sparkles,
-    title: "Built for busy founders (minutes/week)",
+    title: "Minimal founder time needed",
     description:
       "You spend 30 minutes on voice capture and 5 minutes approving the batch. We handle scripting, editing, design, and scheduling.",
   },
   {
     icon: ShieldCheck,
-    title: "Judged on inbound & trust, not vanity",
+    title: "Judged on inbound leads and trust",
     description:
       "We track qualified DMs, profile-to-call conversion, speaking invites, and inbound deal flow alongside reach.",
   },
@@ -393,16 +394,16 @@ const WHY_CHOOSE_TDP = [
 
 const SHORTLIST_QUESTIONS = [
   {
-    q: "How will you make sure the content actually sounds like me—not like AI?",
+    q: "How will you make sure the content actually sounds like me and not like AI?",
     a: "Ask to see their voice-capture process. We run recorded 30-minute interviews and extract your exact phrasing, stories, and opinions before writing a single word.",
   },
   {
-    q: "What happens if a post goes viral—how does that turn into business?",
+    q: "What happens if a post goes viral and brings profile visits?",
     a: "Most agencies stop at views. Ask how they rebuild your bio, pinned posts, lead magnets, and DM triggers to capture warm buyers.",
   },
   {
     q: "How many hours of my time will this take every week?",
-    a: "A founder-ready partner needs ~30–60 minutes twice a month for capture/filming and 5 minutes a week for async approval.",
+    a: "A founder-ready partner needs roughly 30 to 60 minutes twice a month for capture or filming and 5 minutes a week for async approval.",
   },
   {
     q: "Who owns the raw footage, scripts, and social accounts if we stop?",
@@ -410,11 +411,11 @@ const SHORTLIST_QUESTIONS = [
   },
   {
     q: "Can you show a sample of the strategy work before I sign a retainer?",
-    a: "That's why we give you a Free Authority Plan—custom positioning, hook rewrites, and a 30-day roadmap—before you commit.",
+    a: "That's why we give you a Free Authority Plan covering custom positioning, hook rewrites, and a 30-day roadmap before you commit.",
   },
   {
     q: "How long before personal branding drives real inbound?",
-    a: "Profile conversion lifts immediately in weeks 2–4; compounding inbound enquiries typically accelerate between days 45 and 90.",
+    a: "Profile conversion improves within weeks 2 to 4, while organic inbound enquiries typically develop between days 45 and 90.",
   },
 ];
 
@@ -651,8 +652,9 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                 <p className="mt-2 text-xs leading-relaxed text-white/65">
                   {item.detail}
                 </p>
-                <div className="mt-4 text-[11px] font-medium text-white/45">
-                  {item.client}
+                <div className="mt-4 flex items-center gap-2 text-[11px] font-medium text-white/60">
+                  <ClientLogo name={item.client} size="xs" showFallbackMonogram />
+                  <span>{item.client}</span>
                 </div>
               </div>
             ))}
@@ -675,10 +677,10 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                 What a personal branding agency actually does
               </h2>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75">
-                A personal branding partner turns your lived expertise into a compounding inbound asset. We define your positioning, extract your real voice through short interviews, produce platform-native video and writing, and rebuild your profiles to convert attention into calls.
+                A personal branding partner turns your practical expertise into an inbound sales asset. We define your positioning, capture your real voice through short interviews, produce platform-ready video and writing, and update your profiles to convert attention into calls.
               </p>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75">
-                The Digital Pillar runs all of it in one senior team—strategy, scripting, cinema-grade shoots, editing, and profile funnel optimization—so you spend minutes a week, not hours.
+                The Digital Pillar runs everything inside one senior team, handling strategy, scripting, shoots, editing, and profile funnel setup so you spend minutes a week instead of hours.
               </p>
 
               <div className="mt-7">
@@ -732,7 +734,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
               Every platform that builds founder authority, run as one system
             </h2>
             <p className="mt-3 text-sm sm:text-base text-white/70">
-              Select a channel to see how we run it from a single voice capture—and a published benchmark.
+              Select a channel to see how we run it from a single voice capture, alongside a published benchmark.
             </p>
           </div>
 
@@ -831,7 +833,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                 Inside your Free Authority Plan
               </h2>
               <p className="mt-3 text-sm sm:text-base text-white/70">
-                Instead of a generic sales call, we build a custom 30-day Authority Plan for your profile. Inspect an actual sample below.
+                Before any sales pitch, we draft a custom 30-day Authority Plan for your profile. Inspect an actual sample below.
               </p>
             </div>
             <Link
@@ -916,7 +918,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                 Voice, production, and profile conversion
               </h2>
               <p className="mt-3 text-sm text-white/65 leading-relaxed">
-                Every founder authority engine rests on three levers working together—remove one and reach never turns into revenue.
+                Every founder content system depends on three pieces working together. Skip one, and reach rarely turns into enquiries.
               </p>
               <div className="mt-6">
                 <Link
@@ -966,7 +968,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
           <div className="mt-20">
             <div className="max-w-2xl mb-8">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11]">
-                BUILT FOR YOUR CATEGORY
+                INDUSTRY SPECIALIZATION
               </p>
               <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 Authority playbooks by founder vertical

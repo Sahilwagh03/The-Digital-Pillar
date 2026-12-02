@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { TrendingUp } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { ServiceClientProofData } from "@/constants/services";
 import { cn } from "@/lib/utils";
 
@@ -53,9 +54,12 @@ export function ServiceClientProof({ clientProof }: ServiceClientProofProps) {
             </div>
 
             <div className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/10 pt-5 lg:pt-0 lg:pl-10">
-              <p className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">
-                {client}
-              </p>
+              <div className="flex items-center gap-2.5 mb-2">
+                <ClientLogo name={client} size="xs" showFallbackMonogram />
+                <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
+                  {client}
+                </p>
+              </div>
               <p className="text-lg sm:text-xl lg:text-2xl font-medium text-white font-primary leading-snug">
                 {summary}
               </p>
@@ -95,9 +99,12 @@ export function ServiceClientProof({ clientProof }: ServiceClientProofProps) {
               {activeTab && (
                 <div className="rounded-xl border border-white/10 bg-black/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <span className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
-                      {activeTab.client}
-                    </span>
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <ClientLogo name={activeTab.client} size="xs" showFallbackMonogram />
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+                        {activeTab.client}
+                      </span>
+                    </div>
                     <p className="text-sm sm:text-base text-neutral-200 font-primary">
                       {activeTab.summary}
                     </p>

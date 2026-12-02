@@ -12,6 +12,7 @@ import {
   Target,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { ClientLogo } from "@/components/ui/client-logo";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceHero } from "./service-hero";
 import { ServiceFaq } from "./service-faq";
@@ -41,17 +42,17 @@ const FUNNEL_STAGES = [
     bullets: [
       "Above-the-fold clarity matched to search/ad intent",
       "Internal linking architecture & conversion paths",
-      "Editorial templates designed for readability",
+      "Editorial templates styled for readability",
     ],
   },
   {
     number: "03",
     title: "Art-Directed Shoots",
-    question: "Do your visuals look unmistakably yours—or like stock?",
+    question: "Do your visuals look unmistakably yours or like stock?",
     bullets: [
-      "15–30 Reels + 50+ brand stills in one shoot day",
-      "Cinema lighting, set direction & hook variants",
-      "Sized natively for Reels, Shorts, Ads & Web",
+      "15 to 30 Reels + 50+ brand stills in one shoot day",
+      "Controlled lighting, set direction & hook variants",
+      "Sized cleanly for Reels, Shorts, Ads & Web",
     ],
   },
   {
@@ -59,15 +60,15 @@ const FUNNEL_STAGES = [
     title: "GEO & AI Citations",
     question: "Will ChatGPT & Perplexity recommend your brand?",
     bullets: [
-      "Entity-rich structure for LLM answer engines",
-      "Credibility statements & original data hooks",
-      "Topic clusters that build category authority",
+      "Entity-rich structure for answer engines",
+      "Clear evidence statements & original insights",
+      "Topic clusters that reinforce category authority",
     ],
   },
   {
     number: "05",
     title: "Conversion & Refresh",
-    question: "Which existing assets are silently leaking pipeline?",
+    question: "Which existing assets are silently losing enquiries?",
     bullets: [
       "Content decay audits & quick-win refreshes",
       "CTA & lead-magnet alignment per funnel stage",
@@ -79,7 +80,7 @@ const FUNNEL_STAGES = [
 const RACI_ROWS = [
   {
     stage: "01. KOB & Buyer Audit",
-    tdp: "Runs competitor, search & social audits; delivers 50–200 scored topics",
+    tdp: "Runs competitor, search & social audits; delivers 50 to 200 scored topics",
     client: "Shares business priorities, margins & past winners",
   },
   {
@@ -94,7 +95,7 @@ const RACI_ROWS = [
   },
   {
     stage: "04. Post-Production & GEO",
-    tdp: "Edits, color-grades, captions & packages for search/AI in 5–7 days",
+    tdp: "Edits, color-grades, captions & packages for search/AI in 5 to 7 days",
     client: "One consolidated round of feedback",
   },
   {
@@ -109,7 +110,7 @@ const BUYER_GUIDE_CARDS = [
     number: "01",
     title: "Can they connect search, social, and AI (GEO) into one journey?",
     summary:
-      "Most agencies treat blog SEO, Reels, and paid creative as separate silos. Your buyers don't. Every topic we pick is engineered to rank, stop the scroll, and get cited by AI engines.",
+      "Most agencies keep blog SEO, Reels, and paid creative in separate silos even though buyers look across all three. We prioritize topics structured to rank well, hold social attention, and answer search questions clearly.",
     points: [
       "Search & KOB intent mapping",
       "Platform-native video & stills",
@@ -120,7 +121,7 @@ const BUYER_GUIDE_CARDS = [
     number: "02",
     title: "What evidence should you ask for before signing?",
     summary:
-      "Ask for traffic value, pipeline attribution, and before/after conversion lifts—not just raw impression screenshots or follower counts.",
+      "Ask for traffic value, lead attribution, and before-and-after conversion changes rather than raw impression screenshots or follower counts.",
     points: [
       "Prioritized KOB topic matrix",
       "Real client views & CTR lifts",
@@ -131,11 +132,11 @@ const BUYER_GUIDE_CARDS = [
     number: "03",
     title: "A one-time Strategy + Shoot Sprint, or an ongoing programme?",
     summary:
-      "Start with a fixed-scope Strategy + Shoot Sprint if you have an internal team or want fast assets. Choose the Monthly Programme when you want compounding pipeline every month.",
+      "Begin with a fixed-scope Strategy + Shoot Sprint if you have an internal team or want fast campaign media. Select the Monthly Programme when you want consistent research and regular shoot days every month.",
     points: [
       "Sprint: ₹45,000 starting scope",
-      "Retainer: ₹65K–₹1.5L+/month",
-      "Zero hidden production fees",
+      "Retainer: ₹65K to ₹1.5L+/month",
+      "Transparent production pricing",
     ],
   },
 ];
@@ -155,11 +156,11 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
     const addedLeads = projectedLeads - currentLeads;
     // Assume 18% close rate on qualified content leads
     const addedPipeline = Math.round(addedLeads * 0.18 * dealValue);
-    let verdict = "Strong KOB & shoot-sprint fit — quick wins available in 30–60 days.";
+    let verdict = "Strong KOB & shoot-sprint fit: quick wins available in 30 to 60 days.";
     if (monthlyVisitors < 10000) {
-      verdict = "Start with a Strategy + Shoot Sprint to build foundational traffic & ad assets.";
+      verdict = "Start with a Strategy + Shoot Sprint to establish baseline traffic & ad assets.";
     } else if (monthlyVisitors >= 50000) {
-      verdict = "High-leverage scale — full Monthly Programme will compound pipeline fastest.";
+      verdict = "High-leverage scale: full Monthly Programme fits active publishing volume.";
     }
     return { currentLeads, projectedLeads, addedLeads, addedPipeline, verdict };
   }, [monthlyVisitors, convRate, dealValue]);
@@ -190,13 +191,13 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
           },
           {
             pill: "TUNICS MODERN · COMMERCIAL",
-            headline: "Cinema-grade campaign reels built to convert",
+            headline: "Planned campaign reels supporting seasonal drops",
             metric: "10M+",
             metricLabel: "organic views",
           },
           {
             pill: "HERITAGE · BRAND FILM",
-            headline: "Story-driven visual production that compounds",
+            headline: "Story-driven visual production supporting enquiries",
             metric: "₹14Cr+",
             metricLabel: "pipeline driven",
           },
@@ -253,11 +254,11 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
               <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-primary mb-4">
                 Generic agencies measure success by how many posts they ship. We start with{" "}
                 <span className="text-white font-semibold">Keyword Opposition to Benefit (KOB) Analysis</span>{" "}
-                and buyer economics—isolating the exact topics, hooks, and visual formats that move pipeline.
+                and buyer economics to isolate the topics, hooks, and visual formats that drive enquiries.
               </p>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed font-primary">
-                Then our in-house creative directors, filmmakers, and GEO copywriters turn that roadmap into a
-                ready-to-publish library in days—so you stop paying twice for attention that never converts.
+                Then our creative directors, filmmakers, and search copywriters turn that roadmap into a
+                ready-to-publish library in days so you stop spending twice on attention that does not convert.
               </p>
             </div>
 
@@ -295,7 +296,7 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
               Five content stages, one testing &amp; production system.
             </h2>
             <p className="text-sm sm:text-base text-neutral-400 font-primary">
-              Generic content stops at publishing. Brands lose buyers across five distinct stages—each requiring its own data, creative format, and metric.
+              Generic content stops at publishing. Brands lose buyers across five distinct stages, each needing its own data, format, and metric.
             </p>
           </div>
 
@@ -349,7 +350,7 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
               Start with a Strategy &amp; Shoot Sprint, or go full-retainer.
             </h2>
             <p className="text-sm sm:text-base text-neutral-400 font-primary">
-              Both options are scoped clearly in your proposal before you sign—no surprise add-ons.
+              Both options are scoped clearly in your proposal before you sign, with no surprise add-ons.
             </p>
           </div>
 
@@ -373,9 +374,9 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
                 </p>
                 <ul className="space-y-3 mb-8">
                   {[
-                    "KOB Analysis matrix (50–200 prioritized topics & hooks)",
+                    "KOB Analysis matrix (50 to 200 prioritized topics & hooks)",
                     "Competitor & content hub UX recommendations",
-                    "1-day art-directed shoot (15–30 Reels + 50+ stills)",
+                    "1-day art-directed shoot (15 to 30 Reels + 50+ stills)",
                     "Post outlines & editorial QA for your internal team",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-200 font-primary">
@@ -402,7 +403,7 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
                     FULL-SERVICE ENGINE
                   </span>
                   <span className="rounded-full bg-[#fdbb11] px-3 py-1 text-xs font-mono font-bold text-black">
-                    ₹65K – ₹1.5L+/mo
+                    ₹65K to ₹1.5L+/mo
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold text-white font-primary mb-2">
@@ -415,7 +416,7 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
                   {[
                     "Dedicated Strategist, Creative Director, Shoot Crew & Editors",
                     "Monthly KOB topic refreshes & AI/GEO optimization",
-                    "Recurring studio/on-location shoots + 5–7d edit turnaround",
+                    "Recurring studio/on-location shoots + 5 to 7d edit turnaround",
                     "Conversion-focused content hub & landing page tweaks",
                     "Monthly traffic value & pipeline attribution dashboard",
                   ].map((item) => (
@@ -700,11 +701,14 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
                   </div>
                 </div>
                 <div className="p-5">
-                  <div className="text-2xl font-bold text-[#fdbb11] font-primary leading-none mb-1">
+                  <div className="text-2xl font-bold text-[#fdbb11] font-primary leading-none mb-2">
                     {item.metric}
                   </div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                    {item.client}
+                  <div className="flex items-center gap-2 mb-2">
+                    <ClientLogo name={item.client} size="xs" showFallbackMonogram />
+                    <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                      {item.client}
+                    </div>
                   </div>
                   <p className="text-xs sm:text-sm text-neutral-300 font-primary leading-snug">
                     {item.description}
@@ -743,9 +747,12 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
 
               <div className="rounded-2xl border border-white/10 bg-black/35 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block mb-1">
-                    {activeTab.client}
-                  </span>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <ClientLogo name={activeTab.client} size="xs" showFallbackMonogram />
+                    <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                      {activeTab.client}
+                    </span>
+                  </div>
                   <p className="text-sm sm:text-base text-neutral-200 font-primary">
                     {activeTab.summary}
                   </p>
