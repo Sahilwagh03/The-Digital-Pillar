@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ServiceData } from "@/constants/services";
 import { ServiceHero } from "./service-hero";
 import { ServiceProofBar } from "./service-proof-bar";
@@ -17,16 +18,36 @@ import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceValueProposition } from "./service-value-proposition";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
-import { ContentStrategyView } from "./content-strategy-view";
-import { PersonalBrandingView } from "./personal-branding-view";
-import { UgcAiUgcView } from "./ugc-ai-ugc-view";
-import { VideoEditingView } from "./video-editing-view";
-import { InfluencerManagementView } from "./influencer-management-view";
-import { WebsiteDevelopmentView } from "./website-development-view";
-import { AiAutomationView } from "./ai-automation-view";
-import { BrandingDesignView } from "./branding-design-view";
-import { LocalSeoView } from "./local-seo-view";
-import { MetaGoogleAdsView } from "./meta-google-ads-view";
+const ContentStrategyView = dynamic(() =>
+  import("./content-strategy-view").then((m) => m.ContentStrategyView)
+);
+const PersonalBrandingView = dynamic(() =>
+  import("./personal-branding-view").then((m) => m.PersonalBrandingView)
+);
+const UgcAiUgcView = dynamic(() =>
+  import("./ugc-ai-ugc-view").then((m) => m.UgcAiUgcView)
+);
+const VideoEditingView = dynamic(() =>
+  import("./video-editing-view").then((m) => m.VideoEditingView)
+);
+const InfluencerManagementView = dynamic(() =>
+  import("./influencer-management-view").then((m) => m.InfluencerManagementView)
+);
+const WebsiteDevelopmentView = dynamic(() =>
+  import("./website-development-view").then((m) => m.WebsiteDevelopmentView)
+);
+const AiAutomationView = dynamic(() =>
+  import("./ai-automation-view").then((m) => m.AiAutomationView)
+);
+const BrandingDesignView = dynamic(() =>
+  import("./branding-design-view").then((m) => m.BrandingDesignView)
+);
+const LocalSeoView = dynamic(() =>
+  import("./local-seo-view").then((m) => m.LocalSeoView)
+);
+const MetaGoogleAdsView = dynamic(() =>
+  import("./meta-google-ads-view").then((m) => m.MetaGoogleAdsView)
+);
 
 interface ServicePageViewProps {
   data: ServiceData;

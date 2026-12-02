@@ -2,6 +2,7 @@
 
 import { MediaCard } from "@/components/ui/media-card";
 import { ServiceHeroMediaItem, DEFAULT_SERVICE_HERO_MEDIA } from "@/constants/services";
+import { buildImageKitUrl } from "@/lib/imagekit";
 import { cn } from "@/lib/utils";
 
 interface ServiceHeroMediaProps {
@@ -45,10 +46,15 @@ export function ServiceHeroMedia({
           >
             <MediaCard
               type={item.type || "video"}
-              src={item.src}
+              src={
+                item.type === "image" && item.src.includes("ik.imagekit.io")
+                  ? buildImageKitUrl(item.src, { width: 720, quality: 75, format: "auto" })
+                  : item.src
+              }
               alt={item.alt || `${title} Hero Showcase ${index + 1}`}
               poster={item.poster}
-              priority
+              priority={index === 0}
+              preload={index === 0 ? "metadata" : "none"}
               autoPlay
               loop
               muted
