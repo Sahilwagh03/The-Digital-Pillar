@@ -27,7 +27,9 @@ export function NumberTicker({
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(direction === "down" ? value : startValue);
+  // Start animation close to the final value so the HTML default is never 0
+  const animationStart = direction === "up" ? Math.max(0, value - Math.ceil(value * 0.08)) : startValue;
+  const motionValue = useMotionValue(direction === "down" ? value : animationStart);
   const springValue = useSpring(motionValue, {
     damping,
     stiffness,
@@ -39,10 +41,10 @@ export function NumberTicker({
 
     if (isInView) {
       timer = setTimeout(() => {
-        motionValue.set(direction === "down" ? startValue : value);
+        motionValue.set(direction === "down" ? animationStart : value);
       }, delay * 1000);
     } else {
-      motionValue.set(direction === "down" ? value : startValue);
+      motionValue.set(direction === "down" ? value : animationStart);
     }
 
     return () => {
@@ -50,7 +52,7 @@ export function NumberTicker({
         clearTimeout(timer);
       }
     };
-  }, [motionValue, isInView, delay, value, direction, startValue]);
+  }, [motionValue, isInView, delay, value, direction, animationStart]);
 
   useEffect(
     () =>
@@ -77,7 +79,7 @@ export function NumberTicker({
       {Intl.NumberFormat("en-US", {
         minimumFractionDigits: decimalPlaces,
         maximumFractionDigits: decimalPlaces,
-      }).format(direction === "down" ? value : startValue)}
+      }).format(direction === "down" ? value : value)}
     </span>
   );
 }

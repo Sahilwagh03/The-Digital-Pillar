@@ -2790,7 +2790,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
   },
   clientProof: {
     eyebrow: "CLIENT PROOF",
-    client: "Armani Exchange & Chulbul QSR Rollout",
+    client: "Ela Couture & Chulbul QSR Rollout",
     metric: "3.1M Impressions",
     metricLabel: "Consistent physical + digital identity across touchpoints",
     summary:
@@ -2805,7 +2805,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
       },
       {
         industry: "Luxury Fashion",
-        client: "Armani Exchange & Ela",
+        client: "Ela Couture",
         metric: "3.1M Impressions",
         summary: "Editorial visual direction bridging physical garments and digital campaigns.",
       },
@@ -2837,7 +2837,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
         span: "full",
       },
       {
-        id: "branding-armani",
+        id: "branding-ela-couture",
         title: "Ela Couture Editorial Identity",
         category: "Luxury Fashion",
         metric: "1.8M Views",
@@ -3250,7 +3250,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
     ctaLabel: "Get a free ROI analysis",
     ctaHref: "#service-booking-form",
     featured: {
-      client: "Armani Exchange",
+      client: "Ela Couture",
       direction: "higher",
       tags: ["COMMERCIAL CAMPAIGN", "ART DIRECTION"],
       metric: "3.1M",
@@ -3258,7 +3258,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
       beforePercent: 25,
       afterPercent: 88,
       subStat: "Editorial commercial cuts and lookbook assets formatted for feed and paid social",
-      ctaLabel: "See Armani Exchange work",
+      ctaLabel: "See Ela Couture work",
       ctaHref: "#featured-work",
     },
     items: [
@@ -3318,7 +3318,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
   },
   clientProof: {
     eyebrow: "INDUSTRY PROOF WALL",
-    client: "Armani Exchange, Benne Bae, Ela Couture & Marbella Grand",
+    client: "Ela Couture, Benne Bae & Marbella Grand",
     metric: "₹14Cr+",
     metricLabel: "Client pipeline & organic traffic value influenced across industries",
     summary:
@@ -3333,7 +3333,7 @@ export const CONTENT_CREATION_DATA: ServiceData = {
       },
       {
         industry: "Fashion & Couture",
-        client: "Armani Exchange & Ela",
+        client: "Ela Couture",
         metric: "3.1M Views",
         summary: "Controlled lighting and editorial framing captured in one focused production sprint.",
       },

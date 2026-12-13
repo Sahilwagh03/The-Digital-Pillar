@@ -30,6 +30,7 @@ export function ContactFormSection() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const handleChange = (
     e: ChangeEvent<
@@ -43,13 +44,13 @@ export function ContactFormSection() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(false);
 
     try {
-      await fetch(
+      const res = await fetch(
         "https://script.google.com/macros/s/AKfycbyTYrkxE6VcvM3yJLwdHDH3k9QgQa3-uchW-riMMv4Ui0iJnr6EdTazqpo1A-4vFk1x/exec",
         {
           method: "POST",
-          mode: "no-cors",
           headers: {
             "Content-Type": "application/json",
           },
@@ -60,10 +61,16 @@ export function ContactFormSection() {
           }),
         }
       );
-    } catch {
-      // Continue even if network error
-    } finally {
-      setIsSubmitting(false);
+
+      if (!res.ok) {
+        throw new Error(`Server responded with ${res.status}`);
+      }
+
+      const data = await res.json().catch(() => null);
+      if (data && data.result === "error") {
+        throw new Error(data.error || "Submission failed");
+      }
+
       setIsSubmitted(true);
       setTimeout(() => {
         setIsSubmitted(false);
@@ -76,6 +83,11 @@ export function ContactFormSection() {
           message: "",
         });
       }, 5000);
+    } catch {
+      setSubmitError(true);
+      setTimeout(() => setSubmitError(false), 6000);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -147,7 +159,7 @@ export function ContactFormSection() {
                     : "bg-transparent text-neutral-300 border border-neutral-700 hover:border-[#fdbb11]/50 hover:text-[#fdbb11]"
                 )}
               >
-                FOR CREATOR
+                FOR CREATORS
               </button>
             </div>
 
@@ -207,6 +219,8 @@ export function ContactFormSection() {
                     id="contact-phone"
                     name="contact"
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9+\s\-()]+"
                     placeholder="Your Phone Number"
                     value={formData.contact}
                     onChange={handleChange}
@@ -331,6 +345,16 @@ export function ContactFormSection() {
                     >
                       <CheckCircle2 className="w-4 h-4 text-[#fdbb11]" />
                       <span>Thank you! Your message has been sent successfully.</span>
+                    </motion.div>
+                  )}
+                  {submitError && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      className="flex items-center gap-2 text-xs text-red-400 font-semibold"
+                    >
+                      <span>Something went wrong. Please try again or email us at info@thedigitalpillar.com</span>
                     </motion.div>
                   )}
                 </AnimatePresence>

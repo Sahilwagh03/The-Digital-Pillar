@@ -80,15 +80,33 @@ export function FeaturedWorkLaptopScroll({
         }
       });
 
-      // Mobile & Tablet (< 1024px): Auto-advance slideshow continuously
+      // Mobile & Tablet (< 1024px): Auto-advance only while section is in viewport
       mm.add("(max-width: 1023px)", () => {
+        let isVisible = true;
+        const observer =
+          typeof IntersectionObserver !== "undefined"
+            ? new IntersectionObserver(
+                ([entry]) => {
+                  isVisible = entry.isIntersecting;
+                },
+                { threshold: 0.05 }
+              )
+            : null;
+
+        if (observer && section) {
+          observer.observe(section);
+        }
+
         const interval = setInterval(() => {
-          if (!isPausedRef.current) {
+          if (!isPausedRef.current && isVisible) {
             setActiveStep((prev) => (prev + 1) % items.length);
           }
         }, 3500);
 
-        return () => clearInterval(interval);
+        return () => {
+          clearInterval(interval);
+          observer?.disconnect();
+        };
       });
     },
     { scope: sectionRef, dependencies: [items] }

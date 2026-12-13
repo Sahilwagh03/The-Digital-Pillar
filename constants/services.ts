@@ -988,3 +988,50 @@ export function getServiceBySlug(rawSlug: string): ServiceData {
 export function getAllServiceSlugs(): string[] {
   return Object.keys(SERVICES_DATA);
 }
+
+/**
+ * Canonical service slugs only — these are the URLs that go in the sitemap
+ * and get their own canonical tag pointing to themselves.
+ * Legacy alias keys in SERVICES_DATA are excluded here.
+ */
+export const CANONICAL_SERVICE_SLUGS: readonly string[] = [
+  "social-media-marketing",
+  "performance-marketing",
+  "local-seo",
+  "ugc",
+  "personal-branding",
+  "website-development",
+  "ai-automation",
+  "branding-design",
+  "content-creation",
+  "video-editing",
+  "influencer-management",
+  "meta-google-ads",
+  // Industry verticals
+  "fashion",
+  "restaurant",
+  "food-beverage",
+  "real-estate",
+  "resorts",
+  "products",
+  "lifestyle",
+] as const;
+
+export function getCanonicalServiceSlugs(): string[] {
+  return [...CANONICAL_SERVICE_SLUGS];
+}
+
+/**
+ * Maps duplicate/alias slugs to their canonical counterpart.
+ * Used to issue 301 redirects at the Next.js routing layer.
+ */
+export const SERVICE_SLUG_REDIRECTS: Record<string, string> = {
+  "social-media": "social-media-marketing",
+  "web-design": "website-development",
+  "ai-automations": "ai-automation",
+  branding: "branding-design",
+  "influencer-marketing": "influencer-management",
+  "creator-management": "influencer-management",
+  "paid-ads": "performance-marketing",
+  "creator-content": "content-creation",
+};

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getAllServiceSlugs } from "@/constants/services";
+import { getCanonicalServiceSlugs } from "@/constants/services";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
@@ -36,11 +38,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    {
+      url: `${baseUrl}/careers`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 
-  // Dynamic service pages across Pune & India service offerings
-  const serviceSlugs = getAllServiceSlugs();
-  const servicePages: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
+  // Only canonical slugs in sitemap — no aliases or duplicates
+  const canonicalSlugs = getCanonicalServiceSlugs();
+  const servicePages: MetadataRoute.Sitemap = canonicalSlugs.map((slug) => ({
     url: `${baseUrl}/services/${slug}`,
     lastModified: now,
     changeFrequency: "weekly",

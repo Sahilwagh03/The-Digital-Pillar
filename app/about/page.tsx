@@ -36,7 +36,7 @@ export default function AboutPage() {
         ctaText="EXPLORE OUR SERVICES"
         ctaHref="/services"
       />
-      <AboutTeam />
+      {/* <AboutTeam /> */}
       <AboutStats />
     </main>
   );

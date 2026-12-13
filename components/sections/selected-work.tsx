@@ -111,9 +111,9 @@ export function SelectedWork() {
             </h2>
           </div>
 
-          {/* 4 Cards in a Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-5 xl:gap-6">
-            {projects.slice(0, 4).map((project, idx) => (
+          {/* 3 Cards Covering the Full Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-6 xl:gap-7">
+            {projects.slice(0, 3).map((project, idx) => (
               <ProjectCard key={project.id || idx} project={project} />
             ))}
           </div>

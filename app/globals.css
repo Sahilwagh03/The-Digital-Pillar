@@ -15,6 +15,11 @@
   --foreground: #ededed;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--background);
   background-image: 
@@ -70,6 +75,24 @@ body::-webkit-scrollbar {
   [data-cursor="view"],
   [data-cursor="view"] * {
     cursor: none !important;
+  }
+}
+
+/* ===== Reduced Motion ===================================================== */
+/* Respect the OS/browser "prefers-reduced-motion" setting by turning off      */
+/* animations and transitions for users who need it.                           */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee {
+    animation: none !important;
   }
 }
 

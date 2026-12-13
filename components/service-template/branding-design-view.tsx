@@ -37,13 +37,13 @@ interface BrandingDesignViewProps {
 const HERO_STATS = [
   { value: "10+ yrs", label: "Designing cohesive brands" },
   { value: "120+", label: "Identities launched & refreshed" },
-  { value: "4.9/5", label: "Average client rating" },
+  { value: "4.8/5", label: "Average client rating" },
   { value: "250+", label: "Brand systems & rollouts" },
 ];
 
 const FEATURED_CLIENT_PROOF = [
   {
-    client: "Armani Exchange",
+    client: "Ela Couture",
     sector: "Luxury Fashion",
     stat: "3.1M editorial reach across campaign touchpoints",
     scope: "Visual direction & editorial identity",

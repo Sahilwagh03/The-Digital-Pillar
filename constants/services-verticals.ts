@@ -728,7 +728,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
     },
     proofBar: {
       items: [
-        { value: "3.1M", label: "views on Armani Exchange campaign" },
+        { value: "3.1M", label: "views on fashion editorial campaign" },
         { value: "1.8M", label: "organic reach for Ela Couture" },
         { value: "14.8%", label: "engagement rate (Tunics drop)" },
         { value: "48h", label: "capsule launch sell-out" },
@@ -776,7 +776,7 @@ export const EXTRA_SERVICES_DATA: Record<string, ServiceData> = {
       subtitle: "Luxury fashion campaigns, runway showcases, and heritage textile stories.",
       items: [
         {
-          id: "fashion-armani",
+          id: "fashion-ela-couture",
           title: "Ela Couture Editorial Campaign",
           client: "Ela Couture",
           category: "Runway & Editorial",

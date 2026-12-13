@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: "export",
+  trailingSlash: true,
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80, 85, 90, 95],
     remotePatterns: [
@@ -28,8 +31,6 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

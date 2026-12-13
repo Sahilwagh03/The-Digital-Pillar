@@ -146,7 +146,7 @@ export function ServiceHeroStackedCards({
       onTouchEnd={() => resumePlayback(RESUME_DELAY_MS)}
     >
       {/* 3-Card Fan Stage */}
-      <div className="relative w-full h-[320px] sm:h-[360px] lg:h-[400px] flex items-center justify-center">
+      <div className="relative w-full h-[320px] sm:h-[360px] lg:h-[400px] flex items-center justify-center overflow-hidden">
         {cardStates.map(({ item, index, isCenter, transform }) => (
           <motion.div
             key={item.id || `${item.src}-${index}`}

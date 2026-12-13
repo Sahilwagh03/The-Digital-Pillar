@@ -48,7 +48,7 @@ export const ABOUT_HERO_CONTENT: AboutHeroData = {
   description:
     "From brand identity and video shoots to paid ads, web development, and AI workflows, our Pune team brings strategy and execution together so growing businesses get real commercial results.",
   scrollLabel: "Scroll to explore",
-  backgroundImage: "/images/about/hero-team.jpg",
+  backgroundImage: "/images/about/hero-team.png",
 };
 
 export interface ValueCard {
@@ -327,27 +327,19 @@ export const ABOUT_TEAM_DATA: AboutTeamData = {
   headlineLine2: "your brand's growth",
   members: [
     {
-      id: "mehul-garud-1",
-      name: "Mehul Garud",
-      role: "Founder & CEO",
+      id: "founder-1",
+      name: "Swapnil",
+      role: "Co-Founder",
       imageSrc: "/images/about/team-1.jpg",
-      imageAlt: "Mehul Garud, Founder and CEO at The Digital Pillar",
+      imageAlt: "Swapnil, Co-Founder at The Digital Pillar",
       size: "portrait",
     },
     {
-      id: "mehul-garud-2",
+      id: "founder-2",
       name: "Mehul Garud",
-      role: "Founder & CEO",
+      role: "Co-Founder",
       imageSrc: "/images/about/team-2.jpg",
-      imageAlt: "Mehul Garud in the Pune studio",
-      size: "portrait",
-    },
-    {
-      id: "mehul-garud-3",
-      name: "Mehul Garud",
-      role: "Founder & CEO",
-      imageSrc: "/images/about/team-3.jpg",
-      imageAlt: "Mehul Garud leading client strategy",
+      imageAlt: "Mehul Garud, Co-Founder at The Digital Pillar",
       size: "portrait",
     },
     {

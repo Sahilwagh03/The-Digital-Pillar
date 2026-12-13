@@ -70,7 +70,7 @@ export function Hero() {
     <section
       id="hero"
       data-nav-theme="dark"
-      className="relative w-full sm:min-h-screen flex flex-col justify-start sm:justify-between overflow-hidden bg-transparent pt-24 sm:pt-20 pb-4 sm:pb-4"
+      className="relative w-full min-h-screen flex flex-col justify-start sm:justify-between overflow-hidden bg-transparent pt-24 sm:pt-20 pb-4 sm:pb-4"
     >
       {/* Box Design: Unified Blueprint Grid & Perfectly Nested Floating Glass Cells */}
       <div
@@ -246,7 +246,7 @@ export function Hero() {
           variants={heroGridVariants}
           initial="hidden"
           animate="visible"
-          className="w-full -mt-10 sm:-mt-14 md:-mt-18 lg:-mt-22 relative"
+          className="w-full -mt-6 sm:-mt-14 md:-mt-18 lg:-mt-22 relative"
         >
           <TiltedGridHero
             images={HERO_CONTENT.images}

@@ -7,6 +7,7 @@ import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { CustomCursor } from "@/components/common/custom-cursor";
 import { WhatsAppButton } from "@/components/common/whatsapp-button";
 import { LocalBusinessJsonLd } from "@/components/seo/json-ld";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -113,6 +114,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://ik.imagekit.io" crossOrigin="" />
         <link rel="dns-prefetch" href="https://ik.imagekit.io" />
+        <GoogleAnalytics />
       </head>
       <body className="min-h-full flex flex-col font-primary bg-[#07080d] text-white relative">
         {/* LocalBusiness Schema JSON-LD for Local Search & Maps Rankings */}

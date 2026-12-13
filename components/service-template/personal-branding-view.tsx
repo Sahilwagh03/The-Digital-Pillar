@@ -99,7 +99,7 @@ const AT_A_GLANCE_ROWS = [
   },
   {
     label: "Client retention",
-    value: "98% retention rate • 4.9/5 average founder satisfaction",
+    value: "98% retention rate • 4.8/5 average founder satisfaction",
   },
 ];
 
@@ -470,7 +470,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
               <div>
                 <div className="mb-4 flex flex-wrap items-center gap-3 text-xs tracking-wide text-white/65">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#fdbb11]">
-                    <Star className="h-3.5 w-3.5 fill-[#fdbb11]" /> 4.9/5
+                    <Star className="h-3.5 w-3.5 fill-[#fdbb11]" /> 4.8/5
                   </span>
                   <span className="text-white/25">/</span>
                   <span>120+ Founders Advised</span>
