@@ -35,6 +35,7 @@ export interface ServiceHeroData {
   bannerImage: string;
   bannerAlt: string;
   tag?: string;
+  whoThisIsFor?: string;
   primaryCtaLabel?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
@@ -281,6 +282,7 @@ export interface ServicePricingTier {
   cadenceHighlight?: string;
   features: string[];
   ctaLabel?: string;
+  ctaHref?: string;
   highlighted?: boolean;
 }
 
@@ -290,6 +292,7 @@ export interface ServicePricingData {
   subtitle?: string;
   startingAtNote?: string;
   tiers: ServicePricingTier[];
+  riskReversal?: string[];
 }
 
 export interface ServiceComparisonRow {
@@ -502,7 +505,7 @@ export const CORE_SERVICES: CoreServiceSummary[] = [
     deliverables: ["Logo & Identity", "Brand System", "Collateral", "Brand Guide"],
     imageSrc: "/images/services/branding.jpg",
     imageAlt: "Branding and Design Systems",
-    metric: "4.8/5",
+    metric: "5/5",
     metricLabel: "Client Rating",
   },
   {

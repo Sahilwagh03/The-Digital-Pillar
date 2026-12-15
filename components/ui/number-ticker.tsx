@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useMemo, useRef, type ComponentPropsWithoutRef } from "react";
 import { useInView, useMotionValue, useSpring } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -27,6 +27,7 @@ export function NumberTicker({
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const lastFormattedRef = useRef<string>("");
   // Start animation close to the final value so the HTML default is never 0
   const animationStart = direction === "up" ? Math.max(0, value - Math.ceil(value * 0.08)) : startValue;
   const motionValue = useMotionValue(direction === "down" ? value : animationStart);
@@ -34,37 +35,36 @@ export function NumberTicker({
     damping,
     stiffness,
   });
-  const isInView = useInView(ref, { once: false, margin: "0px" });
+  const isInView = useInView(ref, { once: true, margin: "0px" });
+  const formatter = useMemo(
+    () =>
+      new Intl.NumberFormat("en-US", {
+        minimumFractionDigits: decimalPlaces,
+        maximumFractionDigits: decimalPlaces,
+      }),
+    [decimalPlaces]
+  );
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | null = null;
+    if (!isInView) return;
+    const timer = setTimeout(() => {
+      motionValue.set(direction === "down" ? animationStart : value);
+    }, delay * 1000);
 
-    if (isInView) {
-      timer = setTimeout(() => {
-        motionValue.set(direction === "down" ? animationStart : value);
-      }, delay * 1000);
-    } else {
-      motionValue.set(direction === "down" ? value : animationStart);
-    }
-
-    return () => {
-      if (timer !== null) {
-        clearTimeout(timer);
-      }
-    };
+    return () => clearTimeout(timer);
   }, [motionValue, isInView, delay, value, direction, animationStart]);
 
   useEffect(
     () =>
       springValue.on("change", (latest) => {
-        if (ref.current) {
-          ref.current.textContent = Intl.NumberFormat("en-US", {
-            minimumFractionDigits: decimalPlaces,
-            maximumFractionDigits: decimalPlaces,
-          }).format(Number(latest.toFixed(decimalPlaces)));
+        if (!ref.current) return;
+        const formatted = formatter.format(Number(latest.toFixed(decimalPlaces)));
+        if (formatted !== lastFormattedRef.current) {
+          lastFormattedRef.current = formatted;
+          ref.current.textContent = formatted;
         }
       }),
-    [springValue, decimalPlaces]
+    [springValue, decimalPlaces, formatter]
   );
 
   return (

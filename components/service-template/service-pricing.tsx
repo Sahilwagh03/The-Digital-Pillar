@@ -1,17 +1,27 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { Container } from "@/components/ui/container";
 import { ServicePricingData } from "@/constants/services";
+import { RiskReversalStrip } from "./risk-reversal-strip";
 import { cn } from "@/lib/utils";
+
+const COLLAPSE_THRESHOLD = 7;
 
 interface ServicePricingProps {
   pricing?: ServicePricingData;
 }
 
 export function ServicePricing({ pricing }: ServicePricingProps) {
+  const [expandedTiers, setExpandedTiers] = useState<Record<string, boolean>>({});
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const savedScrollYRef = useRef<Record<string, number>>({});
+  const lenis = useLenis();
+
   if (!pricing || !pricing.tiers || pricing.tiers.length === 0) {
     return null;
   }
@@ -22,13 +32,46 @@ export function ServicePricing({ pricing }: ServicePricingProps) {
     subtitle,
     startingAtNote,
     tiers,
+    riskReversal,
   } = pricing;
+
+  const toggleTierFeatures = (tierName: string) => {
+    const nextExpanded = !expandedTiers[tierName];
+    if (nextExpanded && typeof window !== "undefined") {
+      savedScrollYRef.current[tierName] = window.scrollY;
+    }
+
+    setExpandedTiers((prev) => ({
+      ...prev,
+      [tierName]: nextExpanded,
+    }));
+
+    if (!nextExpanded) {
+      const targetY = savedScrollYRef.current[tierName];
+      requestAnimationFrame(() => {
+        if (targetY !== undefined) {
+          if (lenis) {
+            lenis.scrollTo(targetY, { duration: 0.55 });
+          } else {
+            window.scrollTo({ top: targetY, behavior: "smooth" });
+          }
+        } else if (sectionRef.current) {
+          if (lenis) {
+            lenis.scrollTo(sectionRef.current, { offset: -96, duration: 0.55 });
+          } else {
+            sectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    }
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="pricing"
       data-nav-theme="dark"
-      className="relative w-full bg-transparent text-white py-14 sm:py-20 lg:py-28 border-t border-white/[0.08] overflow-hidden"
+      className="relative w-full bg-transparent text-white py-14 sm:py-20 lg:py-28 border-t border-white/[0.08] overflow-hidden scroll-mt-24"
     >
       <Container size="lg">
         {/* Section Header */}
@@ -155,28 +198,77 @@ export function ServicePricing({ pricing }: ServicePricingProps) {
                     {tier.description}
                   </p>
 
-                  {/* Features List */}
-                  <ul className="space-y-3 border-t border-white/[0.08] pt-6 mb-8">
-                    {tier.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-200 font-primary leading-snug"
-                      >
-                        <Check
-                          className={cn(
-                            "w-4 h-4 shrink-0 mt-0.5",
-                            isHighlighted ? "text-[#fdbb11]" : "text-[#fdbb11]/80"
-                          )}
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Features List (collapsible with fade-out peek if > 5 items) */}
+                  {(() => {
+                    const isCollapsible = tier.features.length > COLLAPSE_THRESHOLD;
+                    const isExpanded = Boolean(expandedTiers[tier.name]);
+                    const visibleFeatures =
+                      isCollapsible && !isExpanded
+                        ? tier.features.slice(0, COLLAPSE_THRESHOLD + 1)
+                        : tier.features;
+
+                    return (
+                      <div className="relative border-t border-white/[0.08] pt-6 mb-8">
+                        <ul className="space-y-3">
+                          {visibleFeatures.map((feature, fIdx) => {
+                            const isPeek = isCollapsible && !isExpanded && fIdx === COLLAPSE_THRESHOLD;
+                            return (
+                              <li
+                                key={feature}
+                                className={cn(
+                                  "flex items-start gap-2.5 text-xs sm:text-sm text-neutral-200 font-primary leading-snug",
+                                  isPeek && "opacity-40 select-none pointer-events-none"
+                                )}
+                              >
+                                <Check
+                                  className={cn(
+                                    "w-4 h-4 shrink-0 mt-0.5",
+                                    isHighlighted ? "text-[#fdbb11]" : "text-[#fdbb11]/80"
+                                  )}
+                                />
+                                <span>{feature}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+
+                        {isCollapsible && (
+                          <div
+                            className={cn(
+                              "flex justify-center",
+                              !isExpanded
+                                ? "-mt-8 pt-8 pb-1 bg-gradient-to-b from-transparent via-[#0b0e17]/90 to-[#0b0e17]"
+                                : "mt-4 pt-2"
+                            )}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => toggleTierFeatures(tier.name)}
+                              aria-expanded={isExpanded}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#fdbb11]/40 bg-[#0b0e17] px-4 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#fdbb11] hover:bg-[#fdbb11] hover:text-black transition-all cursor-pointer"
+                            >
+                              {isExpanded ? (
+                                <>
+                                  <span>Show less</span>
+                                  <ChevronUp className="w-3.5 h-3.5" />
+                                </>
+                              ) : (
+                                <>
+                                  <span>View all</span>
+                                  <ChevronDown className="w-3.5 h-3.5" />
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* CTA */}
                 <Link
-                  href="#service-booking-form"
+                  href={tier.ctaHref || "#service-booking-form"}
                   className={cn(
                     "w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 font-primary",
                     isHighlighted
@@ -191,6 +283,10 @@ export function ServicePricing({ pricing }: ServicePricingProps) {
             );
           })}
         </div>
+
+        {riskReversal && riskReversal.length > 0 && (
+          <RiskReversalStrip items={riskReversal} compact className="mt-8" />
+        )}
       </Container>
     </section>
   );

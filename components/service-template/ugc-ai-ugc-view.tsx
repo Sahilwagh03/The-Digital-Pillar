@@ -13,17 +13,14 @@ import {
   ShieldAlert,
   ShieldCheck,
   Target,
-  TrendingUp,
   UserCheck,
   Video,
   Volume2,
   VolumeX,
-  X,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { MediaCard } from "@/components/ui/media-card";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
-import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
@@ -87,39 +84,6 @@ const ANATOMY_STAGES = [
   },
 ];
 
-const PROVEN_HOOKS = [
-  {
-    name: "Pattern Interrupt",
-    example: '"Stop scrolling if your Meta ROAS dropped after day 7."',
-    useCase: "Cold prospecting & creative fatigue resets",
-  },
-  {
-    name: "Objection Crusher",
-    example: '"I thought generated UGC looked fake until we tested this cut."',
-    useCase: "Overcoming skepticism in the first 3 seconds",
-  },
-  {
-    name: "Myth Bust",
-    example: '"3 things we stopped doing before scaling to 50+ ads/month."',
-    useCase: "Educating high-intent buyers & lowering CPA",
-  },
-  {
-    name: "Reaction First",
-    example: "Split-screen creator reaction to real product result or review.",
-    useCase: "Social proof & high thumbstop on Reels/TikTok",
-  },
-  {
-    name: "POV Routine",
-    example: '"Day 14 using this: here is what actually changed."',
-    useCase: "Skincare, wellness, apparel & daily-use DTC",
-  },
-  {
-    name: "Expert / Founder List",
-    example: '"The 3 numbers every media buyer checks before scaling a winner."',
-    useCase: "B2B SaaS, apps & high-ticket lead generation",
-  },
-];
-
 const DECISION_MATRIX = [
   {
     job: "Test 10+ hooks for one winning offer fast",
@@ -153,58 +117,6 @@ const NEVER_SHIPS = [
   "Made-up app screens or fabricated product demonstrations",
   "Generic claims that trigger Meta, TikTok, or Google ad rejections",
   "Raw unedited clips shipped without 3-second hooks and safe-zone captions",
-];
-
-const TDP_MODEL_POINTS = [
-  "Structured around ROAS, CPA, and creative testing velocity",
-  "3 to 4 hook variations per concept so media buyers can split-test",
-  "Human-checked AI takes + vetted real creators in one pipeline",
-  "Performance feedback loop: winners inform next month's scripts",
-  "100% commercial ad & whitelisting rights included",
-];
-
-const TRADITIONAL_AGENCY_POINTS = [
-  "Treats UGC like one-off lifestyle videos with no ad-buying lens",
-  "Single hook per video: if the first 3 seconds miss, the budget is wasted",
-  "Weeks of back-and-forth creator casting and shipping delays",
-  "No post-launch iteration or creative fatigue replacement plan",
-  "Hidden usage-rights fees or restrictive licensing windows",
-];
-
-const TESTING_LOOP = [
-  {
-    number: "01",
-    title: "Audit & Hook Matrix",
-    description:
-      "We audit your ad account's current winners, drop-off points, and buyer objections to map a multi-angle testing matrix.",
-  },
-  {
-    number: "02",
-    title: "Cast or Generate",
-    description:
-      "We match niche-vetted creators for physical shoots, or produce rapid AI presenter & scene takes for speed and hook volume.",
-  },
-  {
-    number: "03",
-    title: "Edit & Human QA",
-    description:
-      "Every take is edited with real product footage, native captions, and checked frame-by-frame by a human editor before delivery.",
-  },
-  {
-    number: "04",
-    title: "ROAS Feedback Loop",
-    description:
-      "We track thumbstop, hold rate, and CPA with your media team, then build winning hooks into the next batch.",
-  },
-];
-
-const PLATFORMS = [
-  { name: "Meta (FB + IG)", specs: "9:16 Reels, 4:5 Feed, Partnership Ads" },
-  { name: "TikTok", specs: "9:16 Native, Spark Ads, Hook Variants" },
-  { name: "YouTube Shorts", specs: "9:16 Vertical + Demand Gen Cuts" },
-  { name: "Google & App Ads", specs: "9:16, 1:1 & 16:9 Performance Suites" },
-  { name: "Snapchat", specs: "Fast-Paced 9:16 Direct-Response" },
-  { name: "LinkedIn", specs: "4:5 & 1:1 B2B Founder/Presenter Cuts" },
 ];
 
 const CREATIVE_PACKS = [
@@ -280,7 +192,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
     if (!vid) return;
     vid.muted = isMuted;
     if (isPlaying) {
-      vid.play().catch(() => {});
+      vid.play().catch(() => { });
     } else {
       vid.pause();
     }
@@ -295,7 +207,7 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
     const vid = heroVideoRef.current;
     if (!vid) return;
     if (vid.paused) {
-      vid.play().catch(() => {});
+      vid.play().catch(() => { });
       setIsPlaying(true);
     } else {
       vid.pause();
@@ -557,13 +469,10 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
         </Container>
       </section>
 
-      {/* 2. Proof Bar: Hard ROAS & Turnaround Numbers */}
-      <ServiceProofBar proofBar={data.proofBar} />
-
-      {/* 3. Brand Marquee */}
+      {/* 2. Brand Marquee */}
       <BrandsWeMoved compact />
 
-      {/* 4. Filterable UGC & AI UGC Ad Library (Admiral Media inspired) */}
+      {/* 3. Filterable UGC & AI UGC Ad Library (Admiral Media inspired) */}
       <section id="featured-work" className="py-16 md:py-24">
         <Container>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -755,29 +664,6 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
               </div>
             </div>
           </div>
-
-          {/* 6 Proven Hook Archetypes */}
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PROVEN_HOOKS.map((hook, idx) => (
-              <div
-                key={hook.name}
-                className="rounded-2xl border border-white/[0.08] bg-[#0d0e15] p-5 flex flex-col justify-between hover:border-white/20 transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm font-semibold text-white">{hook.name}</span>
-                    <span className="text-[11px] font-mono text-neutral-500">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <p className="text-sm text-neutral-200 leading-relaxed border-l-2 border-[#fdbb11]/50 pl-3 py-0.5 mb-3">
-                    {hook.example}
-                  </p>
-                </div>
-                <p className="text-xs text-neutral-400">{hook.useCase}</p>
-              </div>
-            ))}
-          </div>
         </Container>
       </section>
 
@@ -865,124 +751,6 @@ export function UgcAiUgcView({ data }: UgcAiUgcViewProps) {
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 7. Two-Column Comparison: TDP Model vs. Traditional UGC Agency (inBeat inspired) */}
-      <section className="py-16 md:py-24 border-t border-white/[0.06] bg-white/[0.015]">
-        <Container>
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11] mb-3">
-              <TrendingUp className="w-3.5 h-3.5" />
-              WHY PERFORMANCE TEAMS SWITCH
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-              The Digital Pillar vs. traditional UGC agencies
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-3xl border border-[#fdbb11]/40 bg-[#0d0e15] p-6 sm:p-8 shadow-[0_0_40px_rgba(253,187,17,0.06)]">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/[0.08]">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#fdbb11]">
-                    THE TDP MODEL
-                  </span>
-                  <h3 className="text-2xl font-bold text-white mt-1">
-                    Performance Creative System
-                  </h3>
-                </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#fdbb11] text-[#07080d]">
-                  ROAS-First
-                </span>
-              </div>
-              <ul className="space-y-4">
-                {TDP_MODEL_POINTS.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-[#fdbb11]/15 text-[#fdbb11] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="text-sm sm:text-base text-neutral-200">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-3xl border border-white/[0.08] bg-[#0a0b10] p-6 sm:p-8 opacity-90">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/[0.06]">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
-                    THE OLD WAY
-                  </span>
-                  <h3 className="text-2xl font-bold text-neutral-300 mt-1">
-                    Traditional UGC Agency
-                  </h3>
-                </div>
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.05] text-neutral-400">
-                  One-Off Shoots
-                </span>
-              </div>
-              <ul className="space-y-4">
-                {TRADITIONAL_AGENCY_POINTS.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-white/[0.05] text-neutral-500 flex items-center justify-center shrink-0 mt-0.5">
-                      <X className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="text-sm sm:text-base text-neutral-400">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 8. 4-Step Creative Testing Loop + Platforms */}
-      <section className="py-16 md:py-24 border-t border-white/[0.06]">
-        <Container>
-          <div className="max-w-3xl mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fdbb11] block mb-3">
-              HOW WE OPERATE
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-              From audit to live testing in 4 steps
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TESTING_LOOP.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-2xl border border-white/[0.08] bg-[#0d0e15] p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-3xl font-bold font-mono text-[#fdbb11]">
-                    {step.number}
-                  </span>
-                  <h3 className="text-xl font-bold text-white mt-4 mb-2">{step.title}</h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">{step.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Platforms Strip */}
-          <div className="mt-12 rounded-2xl border border-white/[0.08] bg-[#0d0e15] p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400 mb-4">
-              FORMATTED &amp; SAFE-ZONED FOR EVERY PAID CHANNEL
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {PLATFORMS.map((platform) => (
-                <div
-                  key={platform.name}
-                  className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]"
-                >
-                  <div className="text-sm font-semibold text-white">{platform.name}</div>
-                  <div className="text-xs text-neutral-400 mt-1">{platform.specs}</div>
-                </div>
-              ))}
             </div>
           </div>
         </Container>

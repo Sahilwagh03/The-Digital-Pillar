@@ -55,7 +55,7 @@ const SERVICES_PROOF_BAR_DATA: ServiceProofBarData = {
   items: [
     { value: "120+", label: "growing brands served" },
     { value: "250+", label: "projects delivered" },
-    { value: "4.8/5", label: "average client rating" },
+    { value: "5/5", label: "average client rating" },
     { value: "98%", label: "client retention rate" },
   ],
   postureNote:

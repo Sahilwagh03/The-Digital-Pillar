@@ -56,7 +56,7 @@ export const FAQ_CONTENT: FaqContent = {
       number: "05",
       question: "How is pricing structured across retainers and projects?",
       answer:
-        "Project builds like websites and brand systems are scoped at a fixed price upfront. Ongoing marketing retainers are billed monthly based on channel scope and production volume, and ad spend goes directly to Meta or Google from your own account.",
+        "We offer transparent fixed monthly retainers starting at ₹15,000/mo, per-asset video cuts from ₹2,000, and custom scopes for complex builds.",
     },
   ],
 };

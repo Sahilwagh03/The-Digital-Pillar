@@ -15,6 +15,7 @@ import { Container } from "@/components/ui/container";
 import { ServiceHero } from "./service-hero";
 import { ServiceFramework } from "./service-framework";
 import { ServiceFaq } from "./service-faq";
+import { ServicePricingTable } from "./service-pricing-table";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
 import { cn } from "@/lib/utils";
@@ -108,11 +109,11 @@ const PROVIDER_COMPARISON = [
 const BUILD_TYPES = [
   {
     id: "landing",
-    label: "Growth Landing / Brand Flagship",
+    label: "Brand Flagship / Landing Site",
     desc: "Focused site for a flagship offer or studio",
-    baseMin: 150000,
-    baseMax: 220000,
-    weeks: "3 to 4 weeks",
+    baseMin: 65000,
+    baseMax: 120000,
+    weeks: "2 to 3 weeks",
   },
   {
     id: "corporate",
@@ -175,10 +176,10 @@ function formatINR(amount: number): string {
 
 export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
   const lenis = useLenis();
-  // Instant Website Estimate state
-  const [buildTypeId, setBuildTypeId] = useState<string>("corporate");
-  const [pageScopeId, setPageScopeId] = useState<string>("medium");
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(["copy", "seo"]);
+  // Instant Website Estimate state (defaults to 1 to 5 page entry band: From ₹65,000)
+  const [buildTypeId, setBuildTypeId] = useState<string>("landing");
+  const [pageScopeId, setPageScopeId] = useState<string>("small");
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
 
   const handleBookingClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const targetEl = document.getElementById("service-booking-form");
@@ -360,6 +361,9 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
                 <p className="text-4xl sm:text-5xl font-bold text-white font-primary mb-2">
                   {estimate.minLabel} to {estimate.maxLabel}
                 </p>
+                <p className="text-xs font-mono font-semibold text-[#fdbb11] mb-2">
+                  Excl. 18% GST
+                </p>
                 <p className="text-sm text-neutral-400 mb-6">
                   Estimated launch timeline:{" "}
                   <span className="text-white font-semibold">
@@ -413,6 +417,77 @@ export function WebsiteDevelopmentView({ data }: WebsiteDevelopmentViewProps) {
           </div>
         </Container>
       </section>
+
+      {/* 2B. THREE-TIER BASELINE PRICING TABLE (Table 8B + Risk-Reversal Strip) */}
+      <ServicePricingTable
+        id="pricing"
+        eyebrow="TRANSPARENT BUILD TIERS"
+        headline="Baseline website packages. Full ownership."
+        subtitle="Compare our fixed-scope landing sites, growth websites, and custom web applications."
+        gstNote="Excl. 18% GST"
+        tiers={[
+          {
+            name: "Brand Flagship / Landing Site",
+            price: "From ₹65,000",
+            ctaLabel: "Select Brand Flagship →",
+            ctaHref: "/contact?service=website-development&tier=Brand+Flagship",
+          },
+          {
+            name: "Multi-Page Growth Website",
+            badge: "Most Popular",
+            price: "₹1,50,000 to ₹3,50,000",
+            highlighted: true,
+            ctaLabel: "Select Growth Website →",
+            ctaHref: "/contact?service=website-development&tier=Growth+Website",
+          },
+          {
+            name: "Custom Web App / E-Commerce",
+            price: "₹3,50,000+",
+            billingCycle: "(custom)",
+            ctaLabel: "Get Custom Build Quote →",
+            ctaHref: "/contact?service=website-development&tier=Custom+Web+App",
+          },
+        ]}
+        rows={[
+          {
+            label: "Investment Band",
+            values: ["From ₹65,000", "₹1,50,000 to ₹3,50,000", "₹3,50,000+ (custom)"],
+          },
+          {
+            label: "Timeline",
+            values: ["2 to 3 weeks", "4 to 6 weeks", "6 to 10+ weeks"],
+          },
+          {
+            label: "Page Scope",
+            values: [
+              "1 to 5 custom pages",
+              "6 to 12 pages plus blog or case study CMS",
+              "15+ pages, portals, calculators, or store",
+            ],
+          },
+          {
+            label: "Design, Copy, SEO",
+            values: [
+              "Custom UI/UX plus copy plus basic SEO",
+              "Wireframes plus copy plus schema and technical SEO",
+              "Design system plus advanced CRO and API",
+            ],
+          },
+          {
+            label: "Integrations and Ownership",
+            values: [
+              "WhatsApp plus lead form plus full code handover",
+              "CRM sync plus analytics plus CMS training",
+              "Payment gateways, custom backend, SLA support",
+            ],
+          },
+        ]}
+        riskReversal={[
+          "90+ Google PageSpeed Score Guaranteed",
+          "100% Code, Domain & CMS Ownership",
+          "30 Days Free Post-Launch Bug & SEO Care",
+        ]}
+      />
 
       {/* 3. BETTER STRATEGY DIAGNOSIS — Huemor Row 4 */}
       <section

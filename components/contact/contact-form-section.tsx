@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
-import { ChevronDown, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ChevronDown, ArrowRight, CheckCircle2, Loader2, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
 import {
@@ -18,6 +18,15 @@ type AudienceType = "brands" | "creator";
 export function ContactFormSection() {
   const { headline, description, teamImage } = CONTACT_FORM_DATA;
 
+  const searchString = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => ""
+  );
+  const urlParams = new URLSearchParams(searchString);
+  const urlService = urlParams.get("service");
+  const selectedTier = urlParams.get("tier") || "";
+
   const [audience, setAudience] = useState<AudienceType>("brands");
   const [formData, setFormData] = useState({
     name: "",
@@ -27,6 +36,11 @@ export function ContactFormSection() {
     projectTimeline: "",
     message: "",
   });
+  const effectiveMessage =
+    formData.message ||
+    (urlService || selectedTier
+      ? `Interested in ${urlService || "service"}${selectedTier ? ` — ${selectedTier}` : ""}`
+      : "");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -57,6 +71,8 @@ export function ContactFormSection() {
           body: JSON.stringify({
             audience,
             ...formData,
+            message: effectiveMessage,
+            tier: selectedTier || undefined,
             submittedAt: new Date().toISOString(),
           }),
         }
@@ -136,7 +152,7 @@ export function ContactFormSection() {
           {/* ================================================================ */}
           <div className="lg:col-span-6 flex flex-col justify-start">
             {/* Pill Selector (FOR BRANDS / FOR CREATOR) */}
-            <div className="flex items-center gap-3 mb-8 sm:mb-10">
+            <div className="flex flex-wrap items-center gap-3 mb-8 sm:mb-10">
               <button
                 type="button"
                 onClick={() => setAudience("brands")}
@@ -161,6 +177,12 @@ export function ContactFormSection() {
               >
                 FOR CREATORS
               </button>
+              {selectedTier && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fdbb11]/40 bg-[#fdbb11]/10 px-3.5 py-1.5 text-xs font-mono font-semibold text-[#fdbb11]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Selected: {selectedTier}</span>
+                </span>
+              )}
             </div>
 
             {/* Form */}
@@ -308,7 +330,7 @@ export function ContactFormSection() {
                   name="message"
                   rows={4}
                   placeholder="Leave your message"
-                  value={formData.message}
+                  value={effectiveMessage}
                   onChange={handleChange}
                   className="w-full bg-[#0c0c14] border border-white/10 rounded-md px-4 py-3 sm:py-3.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all resize-y min-h-[110px] font-primary"
                 />
@@ -352,9 +374,17 @@ export function ContactFormSection() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="flex items-center gap-2 text-xs text-red-400 font-semibold"
+                      className="text-xs text-red-400 font-semibold space-y-1"
                     >
-                      <span>Something went wrong. Please try again or email us at info@thedigitalpillar.com</span>
+                      <p>Something went wrong. Please message us on WhatsApp or email info@thedigitalpillar.com.</p>
+                      <a
+                        href="https://wa.me/917770010286"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block text-[#fdbb11] underline"
+                      >
+                        Chat on WhatsApp (+91 7770010286)
+                      </a>
                     </motion.div>
                   )}
                 </AnimatePresence>

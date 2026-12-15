@@ -1073,7 +1073,6 @@ export const LOCAL_SEO_DATA: ServiceData = {
     ],
   },
   signature: {
-    eyebrow: "LOCAL SEARCH APPROACH",
     methodName: "Local Map & Search Optimization",
     headline: "Found first, chosen first.",
     body: "Most local buyers click one of the top three results on the map without scrolling further. We strengthen your Google Business Profile, clean up local citations, and set up review workflows so nearby customers call or visit you first.",
@@ -2668,7 +2667,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
   proofBar: {
     items: [
       { value: "120+", label: "brands launched or refreshed" },
-      { value: "4.8/5", label: "client rating" },
+      { value: "5/5", label: "client rating" },
       { value: "250+", label: "projects delivered" },
       { value: "10+ yrs", label: "designing brands" },
     ],
@@ -2747,7 +2746,7 @@ export const BRANDING_DESIGN_DATA: ServiceData = {
       imageAlt: "Organic sculpted glass artwork",
     },
     card3: {
-      metric: "4.8/5",
+      metric: "5/5",
       metricLabel: "Client Rating",
       title: "Identity Quality",
       avatars: DEFAULT_VALUE_PROP_AVATARS,

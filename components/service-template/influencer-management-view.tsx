@@ -29,6 +29,7 @@ import { ClientLogo } from "@/components/ui/client-logo";
 import { MediaCard } from "@/components/ui/media-card";
 import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFaq } from "./service-faq";
+import { RiskReversalStrip } from "./risk-reversal-strip";
 import { ServiceData } from "@/constants/services";
 import { LEAD_WEBHOOK_URL } from "@/constants/contact";
 import { FOOTER_CONTENT } from "@/constants/footer";
@@ -626,6 +627,31 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
         className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
       >
         <Container size="lg">
+          {/* Campaign Floor Anchor & Risk-Reversal Strip */}
+          <div className="mb-10 space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm sm:text-base text-white font-primary">
+                Turnkey creator campaigns from{" "}
+                <span className="text-[#fdbb11] font-bold">₹1,50,000 total budget</span>, inclusive of vetted creator fees, seeding, ad rights, and management.
+              </p>
+              <Link
+                href="/contact?service=influencer-management&tier=Turnkey+Creator+Campaign"
+                className="inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-5 py-2.5 text-xs font-bold text-black hover:bg-[#e5a70b] transition-colors shrink-0"
+              >
+                <span>Plan Creator Campaign</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <RiskReversalStrip
+              compact
+              items={[
+                "Fake-follower vetting",
+                "Paid whitelisting rights upfront",
+                "CPA and ROAS tracking",
+              ]}
+            />
+          </div>
+
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#fdbb11] mb-3">

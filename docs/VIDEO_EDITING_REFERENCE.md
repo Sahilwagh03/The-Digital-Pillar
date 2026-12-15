@@ -39,7 +39,7 @@ Content Beta wins on **specificity and pricing transparency**: it niches hard (B
    - **Layout:** Centered eyebrow/heading (`"Trusted by 200+ SaaS & AI Product Companies"`) over a clean horizontal logo strip.
 3. **Retention & Transparency Stats Bar (`service-stats`):**
    - **Layout:** Heading (`"No annual lock-ins. Yet clients keep coming back."`) + 3-column stat cards:
-     - `4.8/5` — Average video project approval rating
+     - `5/5` — Average video project approval rating
      - `88%` — Repeat work after the 1st project
      - `0%` — Pricing Surprises with Clear SLAs
 4. **Format & Per-Asset Pricing Showcase (`svb-section`):**

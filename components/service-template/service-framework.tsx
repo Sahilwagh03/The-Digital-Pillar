@@ -322,7 +322,7 @@ export function ServiceFramework({
             </div>
 
             {/* Mobile View (< sm) */}
-            <div className="block sm:hidden w-full space-y-3">
+            <div aria-hidden="true" className="block sm:hidden w-full space-y-3">
               {steps.map((step, idx) => (
                 <div key={step.number} className="relative">
                   <div className="bg-white text-neutral-950 p-5 flex flex-col justify-between min-h-[140px] rounded-xl shadow-xl">

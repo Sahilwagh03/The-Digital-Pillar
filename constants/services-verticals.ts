@@ -30,7 +30,7 @@ export function withServiceSpine(data: ServiceData): ServiceData {
       items: [
         { value: "120+", label: "brands served" },
         { value: "250+", label: "projects delivered" },
-        { value: "4.8/5", label: "client rating" },
+        { value: "5/5", label: "client rating" },
         { value: "98%", label: "client retention rate" },
       ],
       postureNote:

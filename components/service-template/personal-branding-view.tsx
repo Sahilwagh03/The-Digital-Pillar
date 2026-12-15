@@ -26,6 +26,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { ClientLogo } from "@/components/ui/client-logo";
 import { ServiceFaq } from "./service-faq";
+import { ServicePricingTable } from "./service-pricing-table";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
@@ -99,7 +100,7 @@ const AT_A_GLANCE_ROWS = [
   },
   {
     label: "Client retention",
-    value: "98% retention rate • 4.8/5 average founder satisfaction",
+    value: "98% retention rate • 5/5 average founder satisfaction",
   },
 ];
 
@@ -470,7 +471,7 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
               <div>
                 <div className="mb-4 flex flex-wrap items-center gap-3 text-xs tracking-wide text-white/65">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#fdbb11]">
-                    <Star className="h-3.5 w-3.5 fill-[#fdbb11]" /> 4.8/5
+                    <Star className="h-3.5 w-3.5 fill-[#fdbb11]" /> 5/5
                   </span>
                   <span className="text-white/25">/</span>
                   <span>120+ Founders Advised</span>
@@ -479,6 +480,10 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
                     {data.hero.tag || "PERSONAL BRANDING"}
                   </span>
                 </div>
+
+                <p className="mb-3 text-xs sm:text-sm text-neutral-300 font-primary max-w-xl">
+                  For founders, CEOs, doctors, and consultants turning expertise into inbound deal flow.
+                </p>
 
                 <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] leading-[1.06]">
                   {data.hero.titleLine1}{" "}
@@ -905,6 +910,90 @@ export function PersonalBrandingView({ data }: PersonalBrandingViewProps) {
           </div>
         </Container>
       </section>
+
+      {/* 7. Transparent Founder Tiers + Risk-Reversal Strip (Table 5B) */}
+      <ServicePricingTable
+        eyebrow="TRANSPARENT FOUNDER TIERS"
+        headline="Choose LinkedIn authority or omnichannel executive presence."
+        subtitle="Built around 60 minutes a month of your time, with zero generic copy."
+        gstNote="Excl. 18% GST"
+        tiers={[
+          {
+            name: "LinkedIn Authority",
+            price: "₹45,000",
+            billingCycle: "/ month",
+            ctaLabel: "Select LinkedIn Authority →",
+            ctaHref: "/contact?service=personal-branding&tier=LinkedIn+Authority",
+          },
+          {
+            name: "Founder Omnichannel",
+            badge: "Most Popular",
+            price: "₹75,000",
+            billingCycle: "/ month",
+            highlighted: true,
+            ctaLabel: "Select Founder Omnichannel →",
+            ctaHref: "/contact?service=personal-branding&tier=Founder+Omnichannel",
+          },
+          {
+            name: "Executive Studio",
+            price: "₹1,20,000+",
+            billingCycle: "/ month",
+            ctaLabel: "Get Executive Studio Quote →",
+            ctaHref: "/contact?service=personal-branding&tier=Executive+Studio",
+          },
+        ]}
+        rows={[
+          {
+            label: "Monthly Investment",
+            values: ["₹45,000", "₹75,000", "₹1,20,000+"],
+          },
+          {
+            label: "Platforms",
+            values: [
+              "LinkedIn plus X/Threads",
+              "LinkedIn plus IG Reels plus YT Shorts",
+              "All platforms plus video podcast or PR",
+            ],
+          },
+          {
+            label: "Founder Time",
+            values: [
+              "Two 30-min voice interviews / month",
+              "One 2-hour shoot plus 30-min call / month",
+              "Half-day studio shoot plus exec sync",
+            ],
+          },
+          {
+            label: "Written Posts",
+            values: [
+              "12 to 16 voice-matched posts",
+              "16 to 20 posts",
+              "20+ posts plus monthly newsletter",
+            ],
+          },
+          {
+            label: "Short-Form Videos",
+            values: [
+              "4 edited clips",
+              "10 to 12 studio Reels",
+              "16+ studio Reels plus long-form YouTube",
+            ],
+          },
+          {
+            label: "Profile and DM Ops",
+            values: [
+              "Bio, banner, featured overhaul",
+              "Full funnel plus comment and DM triage",
+              "Dedicated strategist plus outbound warming",
+            ],
+          },
+        ]}
+        riskReversal={[
+          "Only 60 Minutes a Month of Founder Time",
+          "100% Voice-Matched with Zero Generic Copy",
+          "Full Account and Raw Footage Ownership",
+        ]}
+      />
 
       {/* 8. Sticky Left + Stacked Editorial Rows (Three Levers) + Hairline Category Matrix */}
       <section className="py-16 sm:py-20">

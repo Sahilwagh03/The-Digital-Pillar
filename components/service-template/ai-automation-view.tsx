@@ -23,6 +23,7 @@ import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { ClientLogo } from "@/components/ui/client-logo";
 import { ServiceFaq } from "./service-faq";
+import { ServicePricingTable } from "./service-pricing-table";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ConnectedWorkflowGraph } from "./connected-workflow-graph";
 import { ServiceData } from "@/constants/services";
@@ -106,62 +107,62 @@ const TECH_STACK_CATEGORIES: {
   icon: typeof Database;
   tools: TechTool[];
 }[] = [
-  {
-    category: "Automation & Messaging",
-    tag: "ORCHESTRATION",
-    icon: Workflow,
-    tools: [
-      { name: "n8n", logo: "/images/ai-logos/n8n.svg" },
-      { name: "Make.com", logo: "/images/ai-logos/make.svg" },
-      { name: "Zapier", logo: "/images/ai-logos/zapier.svg" },
-      { name: "WhatsApp API", logo: "/images/ai-logos/whatsapp.svg" },
-    ],
-  },
-  {
-    category: "Artificial Intelligence",
-    tag: "LLM & VOICE",
-    icon: Bot,
-    tools: [
-      { name: "Claude", logo: "/images/ai-logos/claude.svg" },
-      { name: "OpenAI / GPT", logo: "/images/ai-logos/openai.svg" },
-      { name: "Voice AI", icon: Mic },
-      { name: "Prompt Guardrails", icon: ShieldCheck },
-    ],
-  },
-  {
-    category: "CRM & Revenue Ops",
-    tag: "PIPELINES",
-    icon: Database,
-    tools: [
-      { name: "HubSpot", logo: "/images/ai-logos/hubspot.svg" },
-      { name: "Zoho CRM", icon: Database },
-      { name: "GoHighLevel", icon: Zap },
-      { name: "Monday.com", icon: Layers },
-    ],
-  },
-  {
-    category: "Workspaces & Data",
-    tag: "STATE & OPS",
-    icon: Layers,
-    tools: [
-      { name: "Airtable", logo: "/images/ai-logos/airtable.svg" },
-      { name: "Notion", icon: Layers },
-      { name: "ClickUp", icon: Activity },
-      { name: "Monday.com", icon: Database },
-    ],
-  },
-  {
-    category: "Custom Engineering",
-    tag: "CODE & APIS",
-    icon: Cpu,
-    tools: [
-      { name: "TypeScript / JS", icon: Code2 },
-      { name: "Python", icon: Terminal },
-      { name: "RAG Pipelines", icon: Cpu },
-      { name: "Webhooks & REST", icon: Webhook },
-    ],
-  },
-];
+    {
+      category: "Automation & Messaging",
+      tag: "ORCHESTRATION",
+      icon: Workflow,
+      tools: [
+        { name: "n8n", logo: "/images/ai-logos/n8n.svg" },
+        { name: "Make.com", logo: "/images/ai-logos/make.svg" },
+        { name: "Zapier", logo: "/images/ai-logos/zapier.svg" },
+        { name: "WhatsApp API", logo: "/images/ai-logos/whatsapp.svg" },
+      ],
+    },
+    {
+      category: "Artificial Intelligence",
+      tag: "LLM & VOICE",
+      icon: Bot,
+      tools: [
+        { name: "Claude", logo: "/images/ai-logos/claude.svg" },
+        { name: "OpenAI / GPT", logo: "/images/ai-logos/openai.svg" },
+        { name: "Voice AI", icon: Mic },
+        { name: "Prompt Guardrails", icon: ShieldCheck },
+      ],
+    },
+    {
+      category: "CRM & Revenue Ops",
+      tag: "PIPELINES",
+      icon: Database,
+      tools: [
+        { name: "HubSpot", logo: "/images/ai-logos/hubspot.svg" },
+        { name: "Zoho CRM", icon: Database },
+        { name: "GoHighLevel", icon: Zap },
+        { name: "Monday.com", icon: Layers },
+      ],
+    },
+    {
+      category: "Workspaces & Data",
+      tag: "STATE & OPS",
+      icon: Layers,
+      tools: [
+        { name: "Airtable", logo: "/images/ai-logos/airtable.svg" },
+        { name: "Notion", icon: Layers },
+        { name: "ClickUp", icon: Activity },
+        { name: "Monday.com", icon: Database },
+      ],
+    },
+    {
+      category: "Custom Engineering",
+      tag: "CODE & APIS",
+      icon: Cpu,
+      tools: [
+        { name: "TypeScript / JS", icon: Code2 },
+        { name: "Python", icon: Terminal },
+        { name: "RAG Pipelines", icon: Cpu },
+        { name: "Webhooks & REST", icon: Webhook },
+      ],
+    },
+  ];
 
 const ARCHITECTURE_PILLARS = [
   {
@@ -282,7 +283,7 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 flex flex-col items-start"
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fdbb11] mb-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fdbb11] mb-2">
                 AI AUTOMATION AGENCY
               </span>
 
@@ -453,60 +454,7 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
         </Container>
       </section>
 
-      {/* 3. OUR APPROACH */}
-      <section
-        data-nav-theme="dark"
-        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
-      >
-        <Container size="lg">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
-            <div className="max-w-2xl">
-              <span className="inline-block text-xs font-semibold tracking-[0.12em] uppercase text-[#fdbb11] mb-3">
-                OUR APPROACH
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12]">
-                Our practical approach to{" "}
-                <span className="text-[#fdbb11]">automating your operations.</span>
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-neutral-300 font-primary leading-relaxed">
-                Every business needs one reliable source of truth, predictable
-                handoffs, and automation across high-volume workflows.
-              </p>
-            </div>
-
-            <Link
-              href="#service-booking-form"
-              className="group inline-flex items-center gap-2 self-start lg:self-auto rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 hover:bg-[#e5a70b] transition-all"
-            >
-              <span>Free Consultation</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-            {FOUR_PHASES.map((item) => (
-              <div
-                key={item.phase}
-                className="rounded-3xl bg-[#0c0e17]/80 border border-white/10 p-6 sm:p-7 flex flex-col justify-between hover:border-[#fdbb11]/40 transition-colors"
-              >
-                <div>
-                  <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#fdbb11] mb-4">
-                    {item.phase}
-                  </span>
-                  <h3 className="text-xl font-bold text-white font-primary mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-neutral-300 font-primary leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 4. CASE STUDIES — Client Work and Results */}
+      {/* 3. CASE STUDIES — Moved UP right below Tech Stack */}
       <section
         id="ai-case-studies"
         data-nav-theme="dark"
@@ -566,6 +514,132 @@ export function AiAutomationView({ data }: AiAutomationViewProps) {
                   </div>
                 </div>
               </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. PRODUCTIZED SPRINTS PRICING (Table 7B + Risk-Reversal) */}
+      <ServicePricingTable
+        id="pricing"
+        eyebrow="PRODUCTIZED AI SPRINTS"
+        headline="Fixed-price automation sprints. Zero vendor lock-in."
+        subtitle="Start with a 5-to-7 day lead sprint or deploy a custom AI sales qualification agent inside your own cloud."
+        gstNote="Excl. 18% GST"
+        tiers={[
+          {
+            name: "Instant Lead and Review Sprint",
+            price: "₹25,000",
+            billingCycle: "one-time",
+            ctaLabel: "Book Lead and Review Sprint →",
+            ctaHref: "/contact?service=ai-automation&tier=Instant+Lead+Sprint",
+          },
+          {
+            name: "AI Sales Qualification Agent",
+            badge: "Most Popular",
+            price: "₹55,000",
+            billingCycle: "one-time",
+            highlighted: true,
+            ctaLabel: "Deploy AI Sales Agent →",
+            ctaHref: "/contact?service=ai-automation&tier=AI+Sales+Agent",
+          },
+          {
+            name: "Custom Multi-Agent Architecture",
+            price: "From ₹1,20,000+",
+            billingCycle: "(custom)",
+            ctaLabel: "Get Custom Architecture Quote →",
+            ctaHref: "/contact?service=ai-automation&tier=Custom+Multi-Agent",
+          },
+        ]}
+        rows={[
+          {
+            label: "Setup",
+            values: ["₹25,000 one-time", "₹55,000 one-time", "From ₹1,20,000+ (custom)"],
+          },
+          {
+            label: "Optional Monthly Care",
+            values: ["₹4,500 / month", "₹9,500 / month", "Custom SLA"],
+          },
+          {
+            label: "Best For",
+            values: [
+              "Clinics, restaurants, local businesses",
+              "Real estate and high-ticket B2B",
+              "Multi-outlet brands and complex ops",
+            ],
+          },
+          {
+            label: "Core Workflows",
+            values: [
+              "Form to under-15s WhatsApp reply plus CRM sync plus review funnel",
+              "Custom AI trained on catalog plus lead scoring plus booking",
+              "End-to-end orchestration, voice AI, CRM sync, dashboards",
+            ],
+          },
+          {
+            label: "Deployment",
+            values: [
+              "5 to 7 days, full SOPs",
+              "10 to 14 days, guardrails and routing",
+              "3 to 6 weeks, dedicated architect",
+            ],
+          },
+        ]}
+        riskReversal={[
+          "Deployed Inside Your Own Cloud and API Keys",
+          "Zero Vendor Lock-In",
+          "Full Team SOPs and Video Training",
+        ]}
+      />
+
+      {/* 5. OUR APPROACH */}
+      <section
+        data-nav-theme="dark"
+        className="w-full py-16 sm:py-20 lg:py-24 border-t border-white/10"
+      >
+        <Container size="lg">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+            <div className="max-w-2xl">
+              <span className="inline-block text-xs font-semibold tracking-[0.12em] uppercase text-[#fdbb11] mb-3">
+                OUR APPROACH
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-primary leading-[1.12]">
+                Our practical approach to{" "}
+                <span className="text-[#fdbb11]">automating your operations.</span>
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-neutral-300 font-primary leading-relaxed">
+                Every business needs one reliable source of truth, predictable
+                handoffs, and automation across high-volume workflows.
+              </p>
+            </div>
+
+            <Link
+              href="#service-booking-form"
+              className="group inline-flex items-center gap-2 self-start lg:self-auto rounded-full bg-[#fdbb11] text-black font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 hover:bg-[#e5a70b] transition-all"
+            >
+              <span>Free Consultation</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            {FOUR_PHASES.map((item) => (
+              <div
+                key={item.phase}
+                className="rounded-3xl bg-[#0c0e17]/80 border border-white/10 p-6 sm:p-7 flex flex-col justify-between hover:border-[#fdbb11]/40 transition-colors"
+              >
+                <div>
+                  <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#fdbb11] mb-4">
+                    {item.phase}
+                  </span>
+                  <h3 className="text-xl font-bold text-white font-primary mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-neutral-300 font-primary leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </Container>

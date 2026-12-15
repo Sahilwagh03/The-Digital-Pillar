@@ -117,11 +117,17 @@ export function ServiceHero({
         <span
           className={cn(
             "inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]",
-            compact ? "mb-2" : "mb-3 sm:mb-4"
+            hero.whoThisIsFor ? "mb-2" : compact ? "mb-2" : "mb-3 sm:mb-4"
           )}
         >
           {hero.tag}
         </span>
+      )}
+
+      {hero.whoThisIsFor && (
+        <p className="text-xs sm:text-sm text-neutral-300 font-primary mb-3 max-w-xl">
+          {hero.whoThisIsFor}
+        </p>
       )}
 
       <h1
@@ -203,9 +209,15 @@ export function ServiceHero({
             className="flex flex-col items-center text-center max-w-4xl mx-auto"
           >
             {hero.tag && (
-              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.22em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
+              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.22em] text-[#fdbb11] uppercase font-primary mb-2.5 sm:mb-3 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
                 {hero.tag}
               </span>
+            )}
+
+            {hero.whoThisIsFor && (
+              <p className="text-xs sm:text-sm text-neutral-300 font-primary mb-3 max-w-2xl">
+                {hero.whoThisIsFor}
+              </p>
             )}
 
             <h1 className="font-bold text-white tracking-[-0.03em] font-primary text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] leading-[1.08] pb-2 text-balance">

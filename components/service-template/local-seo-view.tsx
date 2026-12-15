@@ -9,6 +9,7 @@ import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceWhatYouGet } from "./service-what-you-get";
+import { ServicePricingTable } from "./service-pricing-table";
 import { ServiceFramework } from "./service-framework";
 import { ServiceSignature } from "./service-signature";
 import { ServiceClientProof } from "./service-client-proof";
@@ -187,7 +188,7 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
               className="lg:col-span-5 flex flex-col items-start"
             >
               {data.hero.tag && (
-                <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4">
+                <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary mb-2">
                   {data.hero.tag}
                 </span>
               )}
@@ -459,96 +460,100 @@ export function LocalSeoView({ data }: LocalSeoViewProps) {
       {/* 6. What You Get: Native TDP 4-Card Deliverables */}
       <ServiceWhatYouGet whatYouGet={data.whatYouGet} />
 
-      {/* 7. Transparent Monthly Pricing (Whitespark + W3era Structure, Native TDP Styling) */}
-      <section
+      {/* 7. Transparent Monthly Pricing (Table 3B + Risk-Reversal Strip) */}
+      <ServicePricingTable
         id="pricing"
-        data-nav-theme="dark"
-        className="w-full bg-transparent text-white py-14 sm:py-20 lg:py-28 border-t border-white/[0.08]"
-      >
-        <Container size="lg">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
-            <div className="max-w-2xl">
-              <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.25em] text-[#fdbb11] uppercase font-primary mb-3">
-                TRANSPARENT PLANS
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary mb-3">
-                Clear monthly plans. No lock-in.
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-400 font-primary leading-relaxed">
-                Month-to-month GMB and local SEO management with no setup traps. Stay because calls and walk-ins grow.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-            {LOCAL_PACKAGES.map((tier) => (
-              <div
-                key={tier.name}
-                className={cn(
-                  "rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300",
-                  tier.highlighted
-                    ? "border border-[#fdbb11]/45 bg-white/[0.035]"
-                    : "border border-white/10 bg-white/[0.02] hover:border-white/20"
-                )}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <h3 className="text-xl sm:text-2xl font-bold text-white font-primary tracking-tight">
-                      {tier.name}
-                    </h3>
-                    <span
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider shrink-0",
-                        tier.highlighted
-                          ? "bg-[#fdbb11] text-[#07080d]"
-                          : "border border-white/15 bg-white/[0.03] text-neutral-300"
-                      )}
-                    >
-                      {tier.badge}
-                    </span>
-                  </div>
-
-                  <div className="flex items-baseline gap-1 mb-1">
-                    <span className="text-3xl sm:text-4xl font-bold text-white font-primary">
-                      {tier.price}
-                    </span>
-                    <span className="text-sm text-neutral-400 font-mono">{tier.billing}</span>
-                  </div>
-                  <p className="text-xs font-mono text-[#fdbb11] mb-3">{tier.note}</p>
-                  <p className="text-sm text-neutral-400 font-primary leading-relaxed mb-6">
-                    {tier.description}
-                  </p>
-
-                  <ul className="space-y-3 mb-8">
-                    {tier.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-sm text-neutral-200 font-primary"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#fdbb11] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href="#service-booking-form"
-                  className={cn(
-                    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all",
-                    tier.highlighted
-                      ? "bg-[#fdbb11] text-[#07080d] hover:bg-[#facc15]"
-                      : "border border-white/20 bg-white/[0.04] text-white hover:border-white/40"
-                  )}
-                >
-                  Book a call
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+        eyebrow="TRANSPARENT PLANS"
+        headline="Clear monthly plans. No lock-in."
+        subtitle="Month-to-month GMB and local SEO management with explicit UTM tracking, Q&A management, and zero setup traps."
+        gstNote="Excl. 18% GST"
+        tiers={[
+          {
+            name: "Single Location",
+            badge: "Starter",
+            price: "₹15,000",
+            billingCycle: "/ month",
+            ctaLabel: "Select Single Location →",
+            ctaHref: "/contact?service=local-seo&tier=Single+Location",
+          },
+          {
+            name: "Map Pack Growth",
+            badge: "Most Popular",
+            price: "₹28,000",
+            billingCycle: "/ month",
+            highlighted: true,
+            ctaLabel: "Select Map Pack Growth →",
+            ctaHref: "/contact?service=local-seo&tier=Map+Pack+Growth",
+          },
+          {
+            name: "Multi-Location",
+            badge: "2–10+ Outlets",
+            price: "Custom",
+            billingCycle: "Starts at ₹12,000/outlet",
+            ctaLabel: "Get Multi-Location Quote →",
+            ctaHref: "/contact?service=local-seo&tier=Multi-Location",
+          },
+        ]}
+        rows={[
+          {
+            label: "Monthly Investment (Excl. 18% GST)",
+            values: ["₹15,000 / month", "₹28,000 / month", "Custom (Starts at ₹12,000/outlet)"],
+          },
+          {
+            label: "Contract Lock-In",
+            values: ["None (Month-to-month)", "None (Month-to-month)", "None (Month-to-month)"],
+          },
+          {
+            label: "GBP Audit, Categories & Location Pin",
+            values: ["Included", "Included", "Centralized Multi-Outlet Sync"],
+          },
+          {
+            label: "GMB Posts with Valid CTAs & Offers",
+            values: ["4 Posts / month (Weekly)", "8 Posts / month (Bi-weekly)", "8+ Posts / month per outlet"],
+          },
+          {
+            label: "Geo-Tagged Photos & Short Media",
+            values: ["8 Photos / month", "15 Photos + Short Clips / month", "Custom Outlet Media Rollout"],
+          },
+          {
+            label: "UTM Link Tracking (Website & Booking)",
+            values: ["Included", "Included", "Outlet-Level UTM Attribution"],
+          },
+          {
+            label: "NAP Consistency & Directory Citations",
+            values: [
+              "Core Local Citations",
+              "Expanded Niche + Authority Citations",
+              "Enterprise Citation & Duplicate Cleanup",
+            ],
+          },
+          {
+            label: "QR & WhatsApp 5-Star Review Funnel",
+            values: ["Setup Included", "Setup + Automated Follow-Up", "Branch-Wise Review Engine"],
+          },
+          {
+            label: "ORM (Review Replies & Q&A Management)",
+            values: [
+              "Reply Templates Provided",
+              "Weekly Managed Replies & Q&A",
+              "Daily Managed ORM Across Outlets",
+            ],
+          },
+          {
+            label: "On-Site LocalBusiness Schema & SEO",
+            values: [
+              "Basic Profile Sync",
+              "On-Site Local Signals + Schema",
+              "Dedicated Location Landing Pages",
+            ],
+          },
+        ]}
+        riskReversal={[
+          "Zero Lock-In Month-to-Month",
+          "100% Google Guideline-Safe (Zero Fake Reviews)",
+          "Full Profile Ownership",
+        ]}
+      />
 
       {/* 8. How We Work (4-Step Framework) */}
       <ServiceFramework

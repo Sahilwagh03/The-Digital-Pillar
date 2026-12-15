@@ -132,7 +132,10 @@ export function OurValues({
         </div>
 
         {/* BOTTOM-LEFT: Giant Dynamic Number (0 remains static, digit rolls up) */}
-        <div className="absolute bottom-10 xl:bottom-14 left-8 sm:left-12 lg:left-16 xl:left-24 z-20 pointer-events-none select-none">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-10 xl:bottom-14 left-8 sm:left-12 lg:left-16 xl:left-24 z-20 pointer-events-none select-none"
+        >
           <div className="flex items-center text-white font-bold font-primary leading-none tracking-tighter tabular-nums text-8xl sm:text-9xl xl:text-[10.5rem] 2xl:text-[12rem]">
             {/* The static 0 that remains as it is */}
             <span className="inline-flex items-center justify-center leading-none text-white/90">

@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { ServiceFaqData } from "@/constants/services";
+import { FaqJsonLd } from "@/components/seo/json-ld";
 
 interface ServiceFaqProps {
   faq: ServiceFaqData;
@@ -34,6 +35,7 @@ export function ServiceFaq({ faq }: ServiceFaqProps) {
       data-nav-theme="dark"
       className="relative w-full bg-transparent text-white pt-10 sm:pt-14 lg:pt-24 pb-12 sm:pb-18 lg:pb-28 border-t border-white/10 overflow-hidden"
     >
+      <FaqJsonLd items={items} />
       <Container size="lg" className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 xl:gap-16 items-start">
           <div className="lg:col-span-4 xl:col-span-4 flex flex-col items-start">

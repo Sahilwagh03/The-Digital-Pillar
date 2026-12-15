@@ -62,13 +62,13 @@ export const WHY_CHOOSE_US_CONTENT: WhyChooseUsContent = {
       label: "Projects delivered for brands in India and abroad",
     },
     ratingCard: {
-      rating: "4.8/5",
-      ratingNumber: 4.8,
+      rating: "5/5",
+      ratingNumber: 5,
       ratingSuffix: "/5",
-      value: "250+",
-      number: 250,
+      value: "50+",
+      number: 50,
       suffix: "+",
-      label: "Projects delivered with measurable results",
+      label: "Active brands scaled across Pune, Mumbai & India",
     },
   },
 };

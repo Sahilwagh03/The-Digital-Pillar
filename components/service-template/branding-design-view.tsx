@@ -26,6 +26,7 @@ import { ClientLogo } from "@/components/ui/client-logo";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceFeaturedWork } from "./service-featured-work";
 import { ServiceFaq } from "./service-faq";
+import { RiskReversalStrip } from "./risk-reversal-strip";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ interface BrandingDesignViewProps {
 const HERO_STATS = [
   { value: "10+ yrs", label: "Designing cohesive brands" },
   { value: "120+", label: "Identities launched & refreshed" },
-  { value: "4.8/5", label: "Average client rating" },
+  { value: "5/5", label: "Average client rating" },
   { value: "250+", label: "Brand systems & rollouts" },
 ];
 
@@ -71,12 +72,6 @@ const FEATURED_CLIENT_PROOF = [
     sector: "Hospitality & Nightlife",
     stat: "Cohesive experiential identity across venue, social & web",
     scope: "Creative platform & visual universe",
-  },
-  {
-    client: "Ela Couture",
-    sector: "Contemporary Couture",
-    stat: "1.8M organic collection impact with timeless editorial craft",
-    scope: "Lookbook direction, typography & mark",
   },
 ];
 
@@ -522,6 +517,65 @@ export function BrandingDesignView({ data }: BrandingDesignViewProps) {
               </div>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* 2B. THREE-COLUMN STARTING INVESTMENT STRIP + RISK-REVERSAL */}
+      <section className="py-10 sm:py-12 border-b border-white/[0.06]">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-5">
+            <Link
+              href="/contact?service=branding-design&tier=Launch+Identity+Kit"
+              className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 hover:border-[#fdbb11]/50 transition-colors"
+            >
+              <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
+                2 to 3 weeks
+              </span>
+              <h3 className="text-lg font-bold text-white font-primary mt-1">
+                Launch Identity Kit
+              </h3>
+              <p className="text-xl font-bold text-[#fdbb11] font-primary mt-1">
+                From ₹35,000
+              </p>
+            </Link>
+            <Link
+              href="/contact?service=branding-design&tier=Complete+Brand+System"
+              className="rounded-2xl border border-[#fdbb11]/45 bg-[#fdbb11]/[0.06] p-5 hover:border-[#fdbb11] transition-colors"
+            >
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#fdbb11]">
+                Most Popular · 4 to 6 weeks
+              </span>
+              <h3 className="text-lg font-bold text-white font-primary mt-1">
+                Complete Brand System &amp; Playbook
+              </h3>
+              <p className="text-xl font-bold text-[#fdbb11] font-primary mt-1">
+                From ₹75,000
+              </p>
+            </Link>
+            <Link
+              href="/contact?service=branding-design&tier=Packaging+%26+Full+Rebrand"
+              className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 hover:border-[#fdbb11]/50 transition-colors"
+            >
+              <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
+                Enterprise / Multi-SKU
+              </span>
+              <h3 className="text-lg font-bold text-white font-primary mt-1">
+                Packaging &amp; Full Rebrand
+              </h3>
+              <p className="text-xl font-bold text-white font-primary mt-1">
+                Custom Scope
+              </p>
+            </Link>
+          </div>
+
+          <RiskReversalStrip
+            compact
+            items={[
+              "3 curated creative directions",
+              "100% vector and source ownership",
+              "Brand playbook included",
+            ]}
+          />
         </Container>
       </section>
 

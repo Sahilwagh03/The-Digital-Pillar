@@ -21,6 +21,7 @@ import { ClientLogo } from "@/components/ui/client-logo";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceFaq } from "./service-faq";
+import { RiskReversalStrip } from "./risk-reversal-strip";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
 import { cn } from "@/lib/utils";
@@ -454,6 +455,31 @@ export function MetaGoogleAdsView({ data }: MetaGoogleAdsViewProps) {
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* Starting Fee Anchor & Risk-Reversal Strip */}
+          <div className="mt-8 space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm sm:text-base text-white font-primary">
+                Meta CAPI and Google Search management from{" "}
+                <span className="text-[#fdbb11] font-bold">₹25,000/mo</span>, ad spend paid directly to platforms, recommended minimum spend ₹60,000+/mo.
+              </p>
+              <Link
+                href="/contact?service=meta-google-ads&tier=Meta+%26+Google+Ads"
+                className="inline-flex items-center gap-2 rounded-full bg-[#fdbb11] px-5 py-2.5 text-xs font-bold text-black hover:bg-[#e5a70b] transition-colors shrink-0"
+              >
+                <span>Start Paid Ads Audit</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <RiskReversalStrip
+              compact
+              items={[
+                "Server-side CAPI included",
+                "Weekly creative testing",
+                "Direct billing",
+              ]}
+            />
           </div>
         </Container>
       </section>

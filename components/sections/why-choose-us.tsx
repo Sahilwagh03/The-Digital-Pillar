@@ -30,7 +30,7 @@ const CHART_BAR_HEIGHTS = [
 
 function AnimatedBarChart({ years }: { years: string[] }) {
   const chartRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(chartRef, { once: false, margin: "-40px" });
+  const isInView = useInView(chartRef, { once: true, margin: "-40px" });
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
@@ -67,15 +67,20 @@ function AnimatedBarChart({ years }: { years: string[] }) {
             >
               <div
                 className={cn(
-                  "w-full rounded-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] origin-bottom",
+                  "w-full rounded-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] origin-bottom",
                   isHovered
-                    ? "bg-[#fdbb11] shadow-[0_0_14px_rgba(253,187,17,0.7)] scale-y-105"
+                    ? "bg-[#fdbb11] shadow-[0_0_14px_rgba(253,187,17,0.7)]"
                     : isMax
                       ? "bg-[#fdbb11] shadow-[0_0_10px_rgba(253,187,17,0.5)]"
-                      : "bg-white/15 group-hover/bar:bg-white/25 backdrop-blur-sm"
+                      : "bg-white/15 group-hover/bar:bg-white/25"
                 )}
                 style={{
-                  height: isInView ? `${heightPercent}%` : "0%",
+                  height: `${heightPercent}%`,
+                  transform: isInView
+                    ? isHovered
+                      ? "scaleY(1.05)"
+                      : "scaleY(1)"
+                    : "scaleY(0)",
                   transitionDelay: `${idx * 16}ms`,
                 }}
               />
@@ -123,7 +128,7 @@ export function WhyChooseUs() {
           variants={headerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-50px" }}
+          viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-14 sm:mb-20 items-start"
         >
           {/* Eyebrow Tag */}
@@ -171,13 +176,13 @@ export function WhyChooseUs() {
           variants={bentoGridVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-30px" }}
+          viewport={{ once: true, margin: "-30px" }}
           className="grid grid-cols-2 gap-3 sm:hidden"
         >
           {/* Mobile Card 1: Retention */}
           <motion.div
             variants={bentoCardVariants}
-            className="border border-white/[0.14] bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-2xl rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
+            className="border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
           >
             <div>
               <h3 className="text-3xl font-bold tracking-tight text-white font-primary flex items-baseline">
@@ -198,7 +203,7 @@ export function WhyChooseUs() {
           {/* Mobile Card 2: Speed / Growth */}
           <motion.div
             variants={bentoCardVariants}
-            className="border border-white/[0.14] bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-2xl rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
+            className="border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
           >
             <div>
               <h3 className="text-3xl font-bold tracking-tight text-white font-primary flex items-baseline">
@@ -220,7 +225,7 @@ export function WhyChooseUs() {
           {/* Mobile Card 3: Projects */}
           <motion.div
             variants={bentoCardVariants}
-            className="border border-white/[0.14] bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-2xl rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
+            className="border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
           >
             <div>
               <h3 className="text-3xl font-bold tracking-tight text-white font-primary flex items-baseline">
@@ -242,7 +247,7 @@ export function WhyChooseUs() {
           {/* Mobile Card 4: Rating */}
           <motion.div
             variants={bentoCardVariants}
-            className="border border-white/[0.14] bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-2xl rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
+            className="border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl p-4 flex flex-col justify-between shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_10px_25px_-8px_rgba(0,0,0,0.6)] relative overflow-hidden"
           >
             <div>
               <div className="flex items-center justify-between mb-1">
@@ -277,13 +282,13 @@ export function WhyChooseUs() {
           variants={bentoGridVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-40px" }}
+          viewport={{ once: true, margin: "-40px" }}
           className="hidden sm:grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch"
         >
           {/* Column 1: Revenue Generated & Bar Chart */}
           <motion.div
             variants={bentoCardVariants}
-            className="relative overflow-hidden border border-white/[0.14] bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.01] backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[26rem] sm:min-h-[29rem] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-white/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_0_20px_0_rgba(255,255,255,0.02),0_20px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_28px_60px_-15px_rgba(0,0,0,0.85),0_0_35px_rgba(253,187,17,0.12)] group"
+            className="relative overflow-hidden border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl sm:rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[26rem] sm:min-h-[29rem] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-white/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_0_20px_0_rgba(255,255,255,0.02),0_20px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_28px_60px_-15px_rgba(0,0,0,0.85),0_0_35px_rgba(253,187,17,0.12)] group"
           >
             {/* Top Gloss Specular Highlight */}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent" />
@@ -313,7 +318,7 @@ export function WhyChooseUs() {
             {/* Top Card: 12x Speed */}
             <motion.div
               variants={bentoCardVariants}
-              className="relative overflow-hidden border border-white/[0.14] bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.01] backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden flex-1 min-h-[12.5rem] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-white/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_0_20px_0_rgba(255,255,255,0.02),0_20px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_28px_60px_-15px_rgba(0,0,0,0.85),0_0_35px_rgba(253,187,17,0.12)] group"
+              className="relative overflow-hidden border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl sm:rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden flex-1 min-h-[12.5rem] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-white/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_0_20px_0_rgba(255,255,255,0.02),0_20px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_28px_60px_-15px_rgba(0,0,0,0.85),0_0_35px_rgba(253,187,17,0.12)] group"
             >
               {/* Top Gloss Specular Highlight */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent" />
@@ -345,7 +350,7 @@ export function WhyChooseUs() {
             {/* Bottom Card: 250+ Projects with Globe */}
             <motion.div
               variants={bentoCardVariants}
-              className="relative overflow-hidden border border-white/[0.14] bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.01] backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden flex-1 min-h-[12.5rem] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-white/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_0_20px_0_rgba(255,255,255,0.02),0_20px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_28px_60px_-15px_rgba(0,0,0,0.85),0_0_35px_rgba(253,187,17,0.12)] group"
+              className="relative overflow-hidden border border-white/[0.14] bg-[#0c0f1a]/90 rounded-2xl sm:rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden flex-1 min-h-[12.5rem] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-white/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_0_20px_0_rgba(255,255,255,0.02),0_20px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_28px_60px_-15px_rgba(0,0,0,0.85),0_0_35px_rgba(253,187,17,0.12)] group"
             >
               {/* Top Gloss Specular Highlight */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent" />
@@ -393,7 +398,7 @@ export function WhyChooseUs() {
             {/* Vignette Gradients */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/75 pointer-events-none" />
 
-            {/* Top Bar: Logo & 4.8/5 Rating */}
+            {/* Top Bar: Logo & 5/5 Rating */}
             <div className="relative z-10 flex items-center justify-between w-full">
               <div className="p-2 sm:p-2.5 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15)]">
                 <Logo className="brightness-110" />

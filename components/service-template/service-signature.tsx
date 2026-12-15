@@ -18,7 +18,6 @@ export function ServiceSignature({
   if (!signature) return null;
 
   const {
-    eyebrow = "THE DIFFERENCE",
     headline,
     body,
     methodName,
@@ -37,7 +36,7 @@ export function ServiceSignature({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 sm:mb-14">
           <div className="lg:col-span-6">
             <span className="inline-block text-xs sm:text-[0.8125rem] font-semibold tracking-[0.2em] text-[#fdbb11] uppercase font-primary mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(253,187,17,0.3)]">
-              {methodName ? `${eyebrow} // ${methodName}` : eyebrow}
+              {methodName}
             </span>
             <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold text-white tracking-[-0.025em] leading-[1.12] font-primary">
               {headline}

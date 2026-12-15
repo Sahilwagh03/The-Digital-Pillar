@@ -36,7 +36,7 @@ export function About() {
           variants={aboutHeaderContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-50px" }}
+          viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start mb-16 sm:mb-20"
         >
           {/* Eyebrow Tag */}
@@ -53,16 +53,16 @@ export function About() {
           <div className="lg:col-span-9">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-bold tracking-tight text-white leading-[1.14] sm:leading-[1.18] font-primary text-balance pb-1">
               {words.map((word, idx) => (
-                <span
-                  key={idx}
-                  className="inline-block overflow-hidden pt-0.5 pb-2 -mb-2 mr-[0.25em] last:mr-0 align-top"
-                >
-                  <motion.span
-                    variants={aboutWordVariants}
-                    className="inline-block origin-bottom-left"
-                  >
-                    {word}
-                  </motion.span>
+                <span key={idx}>
+                  <span className="inline-block overflow-hidden pt-0.5 pb-2 -mb-2 mr-[0.25em] last:mr-0 align-top">
+                    <motion.span
+                      variants={aboutWordVariants}
+                      className="inline-block origin-bottom-left"
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                  {idx < words.length - 1 ? " " : ""}
                 </span>
               ))}
             </h2>
@@ -74,7 +74,7 @@ export function About() {
           variants={aboutContentContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-50px" }}
+          viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start"
         >
           <div className="hidden lg:block lg:col-span-3" />

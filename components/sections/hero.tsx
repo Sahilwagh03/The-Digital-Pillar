@@ -70,7 +70,7 @@ export function Hero() {
     <section
       id="hero"
       data-nav-theme="dark"
-      className="relative w-full min-h-screen flex flex-col justify-start sm:justify-between overflow-hidden bg-transparent pt-24 sm:pt-20 pb-4 sm:pb-4"
+      className="relative w-full min-h-0 sm:min-h-screen flex flex-col justify-start sm:justify-between overflow-hidden bg-transparent pt-20 sm:pt-20 pb-6 sm:pb-4"
     >
       {/* Box Design: Unified Blueprint Grid & Perfectly Nested Floating Glass Cells */}
       <div

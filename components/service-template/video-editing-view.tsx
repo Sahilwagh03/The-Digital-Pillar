@@ -8,10 +8,10 @@ import { Container } from "@/components/ui/container";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ClientStories } from "@/components/sections/client-stories";
 import { ServiceProofBar } from "./service-proof-bar";
+import { ServicePricingTable } from "./service-pricing-table";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
-import { cn } from "@/lib/utils";
 
 interface VideoEditingViewProps {
   data: ServiceData;
@@ -70,45 +70,6 @@ const FORMAT_PRICING_BLOCKS = [
     price: "From ₹8,500 / video",
     description:
       "YouTube episodes and podcasts edited cleanly with chapters, pacing, and 5 to 7 vertical cutdowns ready for daily posting.",
-  },
-];
-
-const MONTHLY_PLANS = [
-  {
-    name: "Growth Pod",
-    price: "₹45,000",
-    period: "/mo",
-    subline: "24 to 48h turnaround • Cancel anytime",
-    deliverables: [
-      "Unlimited editing queue (1 active request)",
-      "Unlimited revisions + locked brand kit",
-      "Dedicated editor + Creative QC",
-    ],
-    highlighted: true,
-  },
-  {
-    name: "Scale Studio Pod",
-    price: "₹75,000",
-    period: "/mo",
-    subline: "24h priority turnaround • Cancel anytime",
-    deliverables: [
-      "2 active requests simultaneously",
-      "Includes long-form YouTube + short-clip packs",
-      "Direct Slack channel with your editing pod",
-    ],
-    highlighted: false,
-  },
-  {
-    name: "Per-Asset Packs",
-    price: "From ₹2,000",
-    period: "/asset",
-    subline: "0% pricing surprises • No retainer",
-    deliverables: [
-      "Reels from ₹2,000 • Founder cuts from ₹3,500",
-      "Ad hook packs from ₹4,500 • YouTube from ₹8,500",
-      "Free sample edit on 1 raw clip",
-    ],
-    highlighted: false,
   },
 ];
 
@@ -237,10 +198,13 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
-                className="text-xs font-mono uppercase tracking-[0.22em] text-[#fdbb11] mb-4"
+                className="text-xs font-mono uppercase tracking-[0.22em] text-[#fdbb11] mb-2"
               >
                 {data.hero.tag || "VIDEO EDITING"}
               </motion.p>
+              <p className="text-xs sm:text-sm text-neutral-300 font-primary mb-4 max-w-lg">
+                For F&amp;B brands, founders, podcasts, and media buyers needing a dedicated editing pod without payroll overhead.
+              </p>
 
               <motion.h1
                 initial={{ opacity: 0, y: 12 }}
@@ -407,11 +371,10 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
 
                 <div className="mt-6 pt-4 border-t border-white/[0.07]">
                   <Link
-                    href="#service-booking-form"
+                    href="/contact?service=video-editing&tier=Per-Asset+Cut"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#fdbb11] hover:underline"
                   >
-                    <span>Book a Free Strategy Call</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span>Order Single Cut →</span>
                   </Link>
                 </div>
               </div>
@@ -478,72 +441,87 @@ export function VideoEditingView({ data }: VideoEditingViewProps) {
         </Container>
       </section>
 
-      {/* 7. FLAT-MONTHLY PLANS + PER-ASSET */}
-      <section
+      {/* 7. FLAT-MONTHLY PLANS + PER-ASSET (Table 1B + Risk-Reversal) */}
+      <ServicePricingTable
         id="monthly-plans"
-        data-nav-theme="dark"
-        className="relative w-full py-16 sm:py-24 border-t border-white/[0.08]"
-      >
-        <Container size="lg">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#fdbb11] mb-3">
-              PLANS
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] font-primary">
-              Pick a plan. Cancel anytime.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {MONTHLY_PLANS.map((plan) => (
-              <div
-                key={plan.name}
-                className={cn(
-                  "rounded-2xl p-7 flex flex-col justify-between border",
-                  plan.highlighted
-                    ? "border-[#fdbb11]/50 bg-[#fdbb11]/[0.04]"
-                    : "border-white/10 bg-white/[0.02]"
-                )}
-              >
-                <div>
-                  <h3 className="text-lg font-bold text-white font-primary mb-2">
-                    {plan.name}
-                  </h3>
-                  <div className="flex items-baseline gap-1 mb-1">
-                    <span className="text-3xl font-bold text-white font-primary">
-                      {plan.price}
-                    </span>
-                    <span className="text-xs text-neutral-400 font-mono">{plan.period}</span>
-                  </div>
-                  <p className="text-xs font-mono text-[#fdbb11] mb-6">{plan.subline}</p>
-
-                  <ul className="space-y-2.5 mb-8">
-                    {plan.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-2 text-sm text-neutral-300">
-                        <Check className="w-4 h-4 text-[#fdbb11] shrink-0 mt-0.5" />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href="#service-booking-form"
-                  className={cn(
-                    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors",
-                    plan.highlighted
-                      ? "bg-[#fdbb11] text-black hover:bg-[#e5a70b]"
-                      : "border border-white/15 text-white hover:border-white/40"
-                  )}
-                >
-                  <span>Get Started</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+        eyebrow="PLANS & PODS"
+        headline="Pick a plan. Cancel anytime."
+        subtitle="Dedicated editing pods or zero-lock-in per-asset packs."
+        gstNote="Excl. 18% GST"
+        tiers={[
+          {
+            name: "Per-Asset Packs",
+            badge: "No Retainer",
+            price: "From ₹2,000",
+            billingCycle: "/ asset",
+            ctaLabel: "Order Single Cut →",
+            ctaHref: "/contact?service=video-editing&tier=Per-Asset+Cut",
+          },
+          {
+            name: "Growth Pod",
+            badge: "Most Popular",
+            price: "₹45,000",
+            billingCycle: "/ month",
+            highlighted: true,
+            ctaLabel: "Start Growth Pod →",
+            ctaHref: "/contact?service=video-editing&tier=Growth+Pod",
+          },
+          {
+            name: "Scale Studio Pod",
+            price: "₹75,000",
+            billingCycle: "/ month",
+            ctaLabel: "Start Scale Studio Pod →",
+            ctaHref: "/contact?service=video-editing&tier=Scale+Studio+Pod",
+          },
+        ]}
+        rows={[
+          {
+            label: "Investment (Excl. 18% GST)",
+            values: ["From ₹2,000 / asset", "₹45,000 / month", "₹75,000 / month"],
+          },
+          {
+            label: "Format Breakdown / Queue",
+            values: [
+              "F&B ₹2,000 | Founder ₹3,500 | Ad Pack ₹4,500 | YouTube ₹8,500",
+              "Unlimited Editing Queue (1 active request at a time)",
+              "Unlimited Queue (2 active requests simultaneously)",
+            ],
+          },
+          {
+            label: "Turnaround SLA",
+            values: ["48 to 72 Hours per asset", "24 to 48 Hours SLA", "24 Hours Priority SLA"],
+          },
+          {
+            label: "Long-Form YouTube / Podcasts",
+            values: [
+              "Included in ₹8,500 tier (+ 5–7 shorts)",
+              "Short-form & standard cuts included",
+              "Long-form YouTube + vertical clip packs included",
+            ],
+          },
+          {
+            label: "Revisions, QC & Brand Kit",
+            values: [
+              "2 Rounds + Creative QC",
+              "Unlimited revisions + Locked brand kit + QC",
+              "Unlimited revisions + Direct Slack pod channel",
+            ],
+          },
+          {
+            label: "Lock-In & Sample Trial",
+            values: [
+              "Zero lock-in • Free 1-clip sample",
+              "Pause or cancel anytime",
+              "Pause or cancel anytime",
+            ],
+          },
+        ]}
+        riskReversal={[
+          "Free Sample Edit on One Raw Clip",
+          "Pause or Cancel Anytime",
+          "Full Project and Source File Handover",
+        ]}
+      />
 
       {/* 8. CLIENT VIDEO REVIEWS */}
       <ClientStories />

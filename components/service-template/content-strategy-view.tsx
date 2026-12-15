@@ -15,6 +15,7 @@ import { Container } from "@/components/ui/container";
 import { ClientLogo } from "@/components/ui/client-logo";
 import { BrandsWeMoved } from "@/components/sections/brands-we-moved";
 import { ServiceHero } from "./service-hero";
+import { ServicePricingTable } from "./service-pricing-table";
 import { ServiceFaq } from "./service-faq";
 import { ServiceCloseAndForm } from "./service-close-form";
 import { ServiceData } from "@/constants/services";
@@ -335,109 +336,76 @@ export function ContentStrategyView({ data }: ContentStrategyViewProps) {
         </Container>
       </section>
 
-      {/* 5. TWO-PATH OFFERS: Strategy Sprint vs Monthly Programme */}
-      <section
+      {/* 5. TWO-PATH OFFERS: Strategy Sprint vs Monthly Programme (Table 4B + Risk-Reversal) */}
+      <ServicePricingTable
         id="offers"
-        data-nav-theme="dark"
-        className="relative w-full py-14 sm:py-20 lg:py-24 border-t border-white/[0.08]"
-      >
-        <Container size="lg">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-            <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#fdbb11] mb-3">
-              TRANSPARENT ENGAGEMENTS
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-bold tracking-tight leading-[1.12] font-primary mb-4">
-              Start with a Strategy &amp; Shoot Sprint, or go full-retainer.
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-400 font-primary">
-              Both options are scoped clearly in your proposal before you sign, with no surprise add-ons.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {/* Path 1: Sprint */}
-            <div className="rounded-3xl border border-white/12 bg-white/[0.025] p-7 sm:p-9 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-                    FIXED-SCOPE SPRINT
-                  </span>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-mono font-semibold text-white">
-                    From ₹45,000
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-white font-primary mb-2">
-                  KOB Strategy &amp; Shoot Sprint
-                </h3>
-                <p className="text-sm text-neutral-400 font-primary mb-6">
-                  Ideal for teams with internal editors or brands that want a 90-day roadmap plus a month of cinema assets shot in one day.
-                </p>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "KOB Analysis matrix (50 to 200 prioritized topics & hooks)",
-                    "Competitor & content hub UX recommendations",
-                    "1-day art-directed shoot (15 to 30 Reels + 50+ stills)",
-                    "Post outlines & editorial QA for your internal team",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-200 font-primary">
-                      <Check className="w-4 h-4 text-[#fdbb11] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <Link
-                href="#service-booking-form"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3.5 text-sm font-semibold text-white hover:border-[#fdbb11] hover:text-[#fdbb11] transition-colors font-primary"
-              >
-                <span>Book a Strategy Sprint</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Path 2: Monthly Programme */}
-            <div className="rounded-3xl border border-[#fdbb11]/40 bg-gradient-to-br from-[#fdbb11]/[0.1] via-white/[0.02] to-transparent p-7 sm:p-9 flex flex-col justify-between shadow-[0_0_40px_rgba(253,187,17,0.08)]">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="text-xs font-mono uppercase tracking-widest text-[#fdbb11]">
-                    FULL-SERVICE ENGINE
-                  </span>
-                  <span className="rounded-full bg-[#fdbb11] px-3 py-1 text-xs font-mono font-bold text-black">
-                    ₹65K to ₹1.5L+/mo
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-white font-primary mb-2">
-                  Monthly Content &amp; Strategy Programme
-                </h3>
-                <p className="text-sm text-neutral-300 font-primary mb-6">
-                  End-to-end KOB strategy, recurring shoot days, post-production, GEO optimization, and monthly pipeline ROI reporting.
-                </p>
-                <ul className="space-y-3 mb-8">
-                  {[
-                    "Dedicated Strategist, Creative Director, Shoot Crew & Editors",
-                    "Monthly KOB topic refreshes & AI/GEO optimization",
-                    "Recurring studio/on-location shoots + 5 to 7d edit turnaround",
-                    "Conversion-focused content hub & landing page tweaks",
-                    "Monthly traffic value & pipeline attribution dashboard",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-100 font-primary">
-                      <Check className="w-4 h-4 text-[#fdbb11] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <Link
-                href="#service-booking-form"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fdbb11] px-6 py-3.5 text-sm font-bold text-black hover:bg-[#e5a70b] transition-colors shadow-[0_0_24px_rgba(253,187,17,0.28)] font-primary"
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+        eyebrow="TRANSPARENT ENGAGEMENTS"
+        headline="Start with a Strategy & Shoot Sprint, or go full-retainer."
+        subtitle="Both options are scoped clearly in your proposal before you sign, with no surprise add-ons."
+        gstNote="Excl. 18% GST"
+        tiers={[
+          {
+            name: "KOB Strategy and Shoot Sprint",
+            badge: "One-Time",
+            price: "From ₹45,000",
+            billingCycle: "fixed sprint",
+            ctaLabel: "Book Strategy Sprint →",
+            ctaHref: "/contact?service=content-creation&tier=KOB+Strategy+Sprint",
+          },
+          {
+            name: "Monthly Content and Strategy Programme",
+            badge: "Full-Service Engine",
+            price: "₹65,000 to ₹1,50,000+",
+            billingCycle: "/ month",
+            highlighted: true,
+            ctaLabel: "Get Custom Programme Quote →",
+            ctaHref: "/contact?service=content-creation&tier=Monthly+Content+Programme",
+          },
+        ]}
+        rows={[
+          {
+            label: "Investment",
+            values: ["From ₹45,000 (fixed sprint)", "₹65,000 to ₹1,50,000+ / month"],
+          },
+          {
+            label: "Best For",
+            values: [
+              "Brands with internal editors needing a one-day shoot and roadmap",
+              "Growing brands outsourcing end to end shoots, edits, and search optimization",
+            ],
+          },
+          {
+            label: "Topic and Hook Matrix",
+            values: [
+              "50 to 200 prioritized buyer topics and hooks",
+              "Monthly refreshes plus AI search optimization",
+            ],
+          },
+          {
+            label: "Shoot Production",
+            values: ["1 full shoot day (studio or on location)", "1 to 2 full shoot days per month"],
+          },
+          {
+            label: "Reels and Stills",
+            values: [
+              "15 to 30 Reels plus 50+ retouched stills",
+              "20 to 40+ Reels plus 80+ stills / month",
+            ],
+          },
+          {
+            label: "Turnaround and Ownership",
+            values: [
+              "5 to 7 working days, 100% raw and edited files",
+              "5 to 7 working days, dedicated creative director",
+            ],
+          },
+        ]}
+        riskReversal={[
+          "15 to 30 Reels + 50+ Stills Guaranteed in One Shoot Day",
+          "100% Raw Media Ownership",
+          "Fixed Scope with Zero Surprise Add-Ons",
+        ]}
+      />
 
       {/* 6. PROCESS + WHO DOES WHAT (RACI) TABLE */}
       <section
