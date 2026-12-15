@@ -89,7 +89,7 @@ export function AboutHero() {
             {/* Bottom Proof Strip */}
             <div className="mt-9 pt-6 border-t border-white/10 w-full max-w-xl grid grid-cols-3 gap-4 sm:gap-6">
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-[#fdbb11] font-primary">
+                <p className="text-xl sm:text-2xl font-bold text-white font-primary">
                   120+
                 </p>
                 <p className="text-[11px] sm:text-xs text-neutral-400 font-primary mt-0.5">

@@ -32,14 +32,14 @@ export function AboutStats() {
               className="bg-[#0e0e15] rounded-2xl p-7 sm:p-8 border border-white/10 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.7)] flex flex-col justify-between hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.9)] transition-all duration-300 group"
             >
               <div>
-                <div className="text-4xl sm:text-5xl font-bold tracking-tight text-[#fdbb11] font-primary flex items-baseline drop-shadow-[0_0_12px_rgba(253,187,17,0.35)]">
-                  {stat.prefix && <span>{stat.prefix}</span>}
+                <div className="text-4xl sm:text-5xl font-bold tracking-tight text-white font-primary flex items-baseline">
+                  {stat.prefix && <span className="text-white">{stat.prefix}</span>}
                   <NumberTicker
                     value={stat.value}
                     delay={idx * 0.1}
-                    className="text-[#fdbb11] tracking-tight font-primary"
+                    className="text-white dark:text-white tracking-tight font-primary"
                   />
-                  <span>{stat.suffix}</span>
+                  <span className="text-[#fdbb11]">{stat.suffix}</span>
                 </div>
                 <h3 className="text-sm sm:text-base font-semibold text-neutral-200 mt-3 font-primary">
                   {stat.label}

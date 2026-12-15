@@ -14,7 +14,7 @@ export interface AboutContent {
 export const ABOUT_CONTENT: AboutContent = {
   tag: "ABOUT",
   headline:
-    "The Digital Pillar is a Pune-based marketing agency helping businesses grow through clear strategy, creative production, and measurable performance.",
+    "The Digital Pillar is a Pune based marketing agency helping businesses grow through clear strategy, creative production, and measurable performance.",
   leftStatements: [
     "CLEAR STRATEGY.",
     "IN-HOUSE PRODUCTION.",

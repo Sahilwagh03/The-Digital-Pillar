@@ -301,7 +301,7 @@ export function ThreeCardsShowcase() {
                 />
                 <circle cx="142" cy="12" r="4" fill="#07080d" stroke="#fdbb11" strokeWidth="2" />
                 <rect x="108" y="46" width="46" height="18" rx="9" fill="#07080d" />
-                <text x="131" y="58" textAnchor="middle" fill="#fdbb11" fontSize="7.5" fontWeight="800" fontFamily="monospace">₹120Cr+</text>
+                <text x="131" y="58" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="800" fontFamily="monospace">₹120Cr+</text>
               </svg>
             </div>
 
