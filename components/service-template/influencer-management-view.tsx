@@ -31,8 +31,8 @@ import { ServiceProofBar } from "./service-proof-bar";
 import { ServiceFaq } from "./service-faq";
 import { RiskReversalStrip } from "./risk-reversal-strip";
 import { ServiceData } from "@/constants/services";
-import { LEAD_WEBHOOK_URL } from "@/constants/contact";
 import { FOOTER_CONTENT } from "@/constants/footer";
+import { submitLead, type LeadAudience } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 interface InfluencerManagementViewProps {
@@ -269,32 +269,33 @@ export function InfluencerManagementView({ data }: InfluencerManagementViewProps
     e.preventDefault();
     setIsSubmitting(true);
 
-    const formattedDetails = [
-      `Type: ${repType}`,
-      `Budget: ${selectedBudget}`,
-      formData.email ? `Email: ${formData.email}` : "",
-      formData.brandUrl ? `Brand/URL: ${formData.brandUrl}` : "",
-      formData.goal ? `Goal: ${formData.goal}` : "",
-    ]
-      .filter(Boolean)
-      .join(" | ");
+    const audienceMap: Record<RepType, LeadAudience> = {
+      Brand: "brands",
+      Creator: "creator",
+      Agency: "agency",
+    };
 
     try {
-      const response = await fetch(LEAD_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          whatsapp: formData.whatsapp,
-          service: "Influencer Management",
-          goal: formattedDetails,
-          source: "service_page_influencer_management",
-        }),
+      await submitLead({
+        audience: audienceMap[repType],
+        service: "Influencer Management",
+        budget: selectedBudget,
+        businessType: repType,
+        goal: formData.goal,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.whatsapp,
+        websiteOrHandle: formData.brandUrl,
+        message: [
+          `Type: ${repType}`,
+          `Budget: ${selectedBudget}`,
+          formData.brandUrl ? `Brand/URL: ${formData.brandUrl}` : "",
+          formData.goal ? `Goal: ${formData.goal}` : "",
+        ]
+          .filter(Boolean)
+          .join(" | "),
+        sourcePage: "/services/influencer-management",
       });
-
-      if (!response.ok) {
-        throw new Error(`Submission failed: ${response.status}`);
-      }
       setIsSubmitted(true);
     } catch (error) {
       console.error("Influencer lead submission failed:", error);

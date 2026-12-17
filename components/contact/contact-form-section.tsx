@@ -11,6 +11,7 @@ import {
   PROJECT_TIMELINES,
 } from "@/constants/contact";
 import { contactSectionVariants } from "@/animation/contact";
+import { findServiceOption, submitLead } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 type AudienceType = "brands" | "creator";
@@ -61,31 +62,22 @@ export function ContactFormSection() {
     setSubmitError(false);
 
     try {
-      const res = await fetch(
-        "https://script.google.com/macros/s/AKfycbyTYrkxE6VcvM3yJLwdHDH3k9QgQa3-uchW-riMMv4Ui0iJnr6EdTazqpo1A-4vFk1x/exec",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            audience,
-            ...formData,
-            message: effectiveMessage,
-            tier: selectedTier || undefined,
-            submittedAt: new Date().toISOString(),
-          }),
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`Server responded with ${res.status}`);
-      }
-
-      const data = await res.json().catch(() => null);
-      if (data && data.result === "error") {
-        throw new Error(data.error || "Submission failed");
-      }
+      const matchedService = findServiceOption(urlService);
+      await submitLead({
+        audience,
+        service:
+          audience === "creator"
+            ? "Creator / Talent"
+            : matchedService?.label || urlService || "",
+        planTier: selectedTier,
+        timeline: formData.projectTimeline,
+        businessType: formData.businessType,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.contact,
+        message: effectiveMessage,
+        sourcePage: "/contact",
+      });
 
       setIsSubmitted(true);
       setTimeout(() => {

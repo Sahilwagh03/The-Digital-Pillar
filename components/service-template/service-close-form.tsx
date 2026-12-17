@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { ServiceCloseData } from "@/constants/services";
-import { LEAD_WEBHOOK_URL } from "@/constants/contact";
 import { FOOTER_CONTENT } from "@/constants/footer";
+import { LEAD_SERVICE_OPTIONS, submitLead } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 interface ServiceCloseAndFormProps {
@@ -23,20 +23,7 @@ interface ServiceCloseAndFormProps {
   defaultSampleClip?: boolean;
 }
 
-const SERVICE_OPTIONS = [
-  { slug: "social-media-marketing", label: "Social Media Marketing", type: "retainer" as const },
-  { slug: "performance-marketing", label: "Performance Marketing", type: "retainer" as const },
-  { slug: "meta-google-ads", label: "Meta and Google Ads", type: "retainer" as const },
-  { slug: "local-seo", label: "GMB and Local SEO", type: "retainer" as const },
-  { slug: "video-editing", label: "Video Editing", type: "retainer" as const },
-  { slug: "personal-branding", label: "Personal Branding", type: "retainer" as const },
-  { slug: "ugc", label: "AI UGC", type: "retainer" as const },
-  { slug: "influencer-management", label: "Influencer Management", type: "retainer" as const },
-  { slug: "website-development", label: "Website Development", type: "project" as const },
-  { slug: "ai-automation", label: "AI Automation", type: "project" as const },
-  { slug: "branding-design", label: "Branding and Design", type: "project" as const },
-  { slug: "content-creation", label: "Content Strategy", type: "project" as const },
-] as const;
+const SERVICE_OPTIONS = LEAD_SERVICE_OPTIONS;
 
 const GOAL_CARDS = [
   { id: "leads", code: "A", label: "Generate qualified leads" },
@@ -102,6 +89,7 @@ export function ServiceCloseAndForm({
   const [budget, setBudget] = useState<string>("");
   const [websiteOrHandle, setWebsiteOrHandle] = useState<string>("");
   const [name, setName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
   const [whatsapp, setWhatsapp] = useState<string>("");
   const [brief, setBrief] = useState<string>("");
   const [sampleClipSelected, setSampleClipSelected] = useState<boolean>(
@@ -170,46 +158,32 @@ export function ServiceCloseAndForm({
     setIsSubmitting(true);
 
     try {
-      const res = await fetch(LEAD_WEBHOOK_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          audience: "brands",
-          name: name.trim(),
-          contact: `+91${normalizedDigits}`,
-          businessType: selectedService,
-          tier: selectedTier || undefined,
-          goal,
-          budget,
-          websiteOrHandle: websiteOrHandle.trim(),
-          sampleClipRequested: serviceSlug === "video-editing" ? sampleClipSelected : undefined,
-          message: [
-            selectedTier ? `Tier: ${selectedTier}` : null,
-            `Goal: ${goal}`,
-            `Budget: ${budget}`,
-            `URL/Handle: ${websiteOrHandle.trim()}`,
-            serviceSlug === "video-editing" && sampleClipSelected
-              ? "Free 1-clip sample edit requested"
-              : null,
-            brief.trim() ? `Brief: ${brief.trim()}` : null,
-          ]
-            .filter(Boolean)
-            .join(" | "),
-          sourcePage: `/services/${serviceSlug}`,
-          submittedAt: new Date().toISOString(),
-        }),
+      await submitLead({
+        audience: "brands",
+        service: selectedService,
+        planTier: selectedTier,
+        budget,
+        goal,
+        name,
+        email,
+        phone: `+91${normalizedDigits}`,
+        websiteOrHandle,
+        sampleClipRequested:
+          serviceSlug === "video-editing" ? sampleClipSelected : false,
+        message: [
+          selectedTier ? `Tier: ${selectedTier}` : null,
+          `Goal: ${goal}`,
+          `Budget: ${budget}`,
+          `URL/Handle: ${websiteOrHandle.trim()}`,
+          serviceSlug === "video-editing" && sampleClipSelected
+            ? "Free 1-clip sample edit requested"
+            : null,
+          brief.trim() ? `Brief: ${brief.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join(" | "),
+        sourcePage: `/services/${serviceSlug}`,
       });
-
-      if (!res.ok) {
-        throw new Error(`Request failed with status ${res.status}`);
-      }
-
-      const json = await res.json().catch(() => null);
-      if (json && json.result === "error") {
-        throw new Error(json.error || "Unable to save your enquiry.");
-      }
 
       setIsSubmitted(true);
     } catch {
@@ -443,23 +417,43 @@ export function ServiceCloseAndForm({
                         </div>
                       </div>
 
-                      <div className="flex flex-col">
-                        <label
-                          htmlFor={`url-${serviceSlug}`}
-                          className="text-xs font-medium text-neutral-300 mb-1.5 font-primary"
-                        >
-                          Website URL or Instagram Handle *
-                        </label>
-                        <input
-                          id={`url-${serviceSlug}`}
-                          name="websiteOrHandle"
-                          type="text"
-                          required
-                          placeholder="https://yourbrand.com or @yourbrand"
-                          value={websiteOrHandle}
-                          onChange={(e) => setWebsiteOrHandle(e.target.value)}
-                          className="w-full bg-[#0b0e17] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary"
-                        />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="flex flex-col">
+                          <label
+                            htmlFor={`email-${serviceSlug}`}
+                            className="text-xs font-medium text-neutral-300 mb-1.5 font-primary"
+                          >
+                            Work Email (Optional)
+                          </label>
+                          <input
+                            id={`email-${serviceSlug}`}
+                            name="email"
+                            type="email"
+                            placeholder="you@brand.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full bg-[#0b0e17] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary"
+                          />
+                        </div>
+
+                        <div className="flex flex-col">
+                          <label
+                            htmlFor={`url-${serviceSlug}`}
+                            className="text-xs font-medium text-neutral-300 mb-1.5 font-primary"
+                          >
+                            Website URL or Instagram Handle *
+                          </label>
+                          <input
+                            id={`url-${serviceSlug}`}
+                            name="websiteOrHandle"
+                            type="text"
+                            required
+                            placeholder="https://yourbrand.com or @yourbrand"
+                            value={websiteOrHandle}
+                            onChange={(e) => setWebsiteOrHandle(e.target.value)}
+                            className="w-full bg-[#0b0e17] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary"
+                          />
+                        </div>
                       </div>
 
                       {serviceSlug === "video-editing" && (

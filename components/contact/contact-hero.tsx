@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { ChevronDown, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from "react";
+import { ChevronDown, ArrowRight, CheckCircle2, Loader2, Sparkles, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "@/components/ui/container";
 import {
@@ -9,6 +9,11 @@ import {
   BUSINESS_TYPES,
   PROJECT_TIMELINES,
 } from "@/constants/contact";
+import {
+  LEAD_SERVICE_OPTIONS,
+  findServiceOption,
+  submitLead,
+} from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 type AudienceType = "brands" | "creator";
@@ -16,7 +21,19 @@ type AudienceType = "brands" | "creator";
 export function ContactHero() {
   const { tag, headline, description } = CONTACT_HERO_DATA;
 
+  const searchString = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => ""
+  );
+  const urlParams = new URLSearchParams(searchString);
+  const urlServiceParam = urlParams.get("service");
+  const urlTierParam = urlParams.get("tier") || "";
+  const matchedUrlService = findServiceOption(urlServiceParam);
+
   const [audience, setAudience] = useState<AudienceType>("brands");
+  const [selectedServiceOverride, setSelectedServiceOverride] = useState<string | null>(null);
+  const [clearedUrlTier, setClearedUrlTier] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,6 +42,18 @@ export function ContactHero() {
     projectTimeline: "",
     message: "",
   });
+
+  const activeService =
+    selectedServiceOverride !== null
+      ? selectedServiceOverride
+      : matchedUrlService?.label || urlServiceParam || "";
+  const activeTier = clearedUrlTier ? "" : urlTierParam;
+
+  const effectiveMessage =
+    formData.message ||
+    (activeService || activeTier
+      ? `Interested in ${activeService || "service"}${activeTier ? ` — ${activeTier}` : ""}`
+      : "");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -45,29 +74,18 @@ export function ContactHero() {
     setSubmitError(false);
 
     try {
-      const res = await fetch(
-        "https://script.google.com/macros/s/AKfycbyTYrkxE6VcvM3yJLwdHDH3k9QgQa3-uchW-riMMv4Ui0iJnr6EdTazqpo1A-4vFk1x/exec",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            audience,
-            ...formData,
-            submittedAt: new Date().toISOString(),
-          }),
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error(`Server responded with ${res.status}`);
-      }
-
-      const data = await res.json().catch(() => null);
-      if (data && data.result === "error") {
-        throw new Error(data.error || "Submission failed");
-      }
+      await submitLead({
+        audience,
+        service: audience === "creator" ? "Creator / Talent" : activeService,
+        planTier: activeTier,
+        timeline: formData.projectTimeline,
+        businessType: formData.businessType,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.contact,
+        message: effectiveMessage,
+        sourcePage: "/contact",
+      });
 
       setIsSubmitted(true);
       setTimeout(() => {
@@ -135,7 +153,7 @@ export function ContactHero() {
             className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c0e17]/80 p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
           >
             {/* Pill Selector (FOR BRANDS / FOR CREATOR) */}
-            <div className="flex items-center gap-3 mb-6 sm:mb-8">
+            <div className="flex flex-wrap items-center gap-3 mb-6 sm:mb-8">
               <button
                 type="button"
                 onClick={() => setAudience("brands")}
@@ -160,6 +178,20 @@ export function ContactHero() {
               >
                 FOR CREATORS
               </button>
+              {activeTier && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fdbb11]/40 bg-[#fdbb11]/10 px-3.5 py-1.5 text-xs font-mono font-semibold text-[#fdbb11]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Plan: {activeTier}</span>
+                  <button
+                    type="button"
+                    aria-label="Clear selected plan"
+                    onClick={() => setClearedUrlTier(true)}
+                    className="ml-1 rounded-full p-0.5 hover:bg-[#fdbb11]/20 transition-colors cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
             </div>
 
             {/* Form */}
@@ -261,36 +293,73 @@ export function ContactHero() {
                 </div>
               </div>
 
-              {/* Field: Project Timeline */}
-              <div className="flex flex-col">
-                <label
-                  htmlFor="contact-timeline"
-                  className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
-                >
-                  Project Timeline
-                </label>
-                <div className="relative">
-                  <select
-                    id="contact-timeline"
-                    name="projectTimeline"
-                    value={formData.projectTimeline}
-                    onChange={handleChange}
-                    className="w-full appearance-none bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 pr-10 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary cursor-pointer"
-                  >
-                    <option value="" className="bg-[#07080d] text-neutral-500">
-                      When do you want to start?
-                    </option>
-                    {PROJECT_TIMELINES.map((time) => (
-                      <option
-                        key={time}
-                        value={time}
-                        className="bg-[#111118] text-white"
+              {/* Row: Service Interested In & Project Timeline */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {audience === "brands" && (
+                  <div className="flex flex-col">
+                    <label
+                      htmlFor="contact-service"
+                      className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                    >
+                      Service Interested In
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="contact-service"
+                        name="service"
+                        value={activeService}
+                        onChange={(e) => setSelectedServiceOverride(e.target.value)}
+                        className="w-full appearance-none bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 pr-10 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary cursor-pointer"
                       >
-                        {time}
+                        <option value="" className="bg-[#07080d] text-neutral-500">
+                          General Enquiry / Not Sure Yet
+                        </option>
+                        {LEAD_SERVICE_OPTIONS.map((svc) => (
+                          <option
+                            key={svc.slug}
+                            value={svc.label}
+                            className="bg-[#111118] text-white"
+                          >
+                            {svc.label}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-neutral-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                    </div>
+                  </div>
+                )}
+
+                {/* Field: Project Timeline */}
+                <div className={cn("flex flex-col", audience === "creator" && "sm:col-span-2")}>
+                  <label
+                    htmlFor="contact-timeline"
+                    className="text-xs sm:text-sm font-medium text-neutral-200 mb-1.5 font-primary"
+                  >
+                    Project Timeline
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="contact-timeline"
+                      name="projectTimeline"
+                      value={formData.projectTimeline}
+                      onChange={handleChange}
+                      className="w-full appearance-none bg-[#07080d] border border-white/10 rounded-xl px-4 py-3 pr-10 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#fdbb11] focus:ring-1 focus:ring-[#fdbb11]/30 transition-all font-primary cursor-pointer"
+                    >
+                      <option value="" className="bg-[#07080d] text-neutral-500">
+                        When do you want to start?
                       </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-neutral-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                      {PROJECT_TIMELINES.map((time) => (
+                        <option
+                          key={time}
+                          value={time}
+                          className="bg-[#111118] text-white"
+                        >
+                          {time}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-neutral-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+                  </div>
                 </div>
               </div>
 
